@@ -1,0 +1,60 @@
+<main id="main-content" tabindex="-1" class="methodology-main writing-article">
+  <div class="page-hero band-dark gh-page-header">
+    <p class="contact-kicker"><a href="/es/escritos/">Blog</a> &middot; Congelamientos de la plataforma</p>
+    <h1>¿Qué hilo en segundo plano congeló la interfaz? Cómo mido las esperas del lock de escritura desde un test</h1>
+    <p class="contact-lead" style="margin-bottom:0">Cada tecla que pulsas en un IDE basado en IntelliJ necesita el lock de escritura. Cuando un hilo en segundo plano retiene una acción de lectura larga, la tecla espera y el editor se congela. Un reporte de congelamiento muestra al hilo de la interfaz esperando. Casi nunca muestra a quién esperaba, así que eso lo mido desde un test.</p>
+    <p class="writing-byline">Joel D&iacute;az &middot; <time datetime="2026-11-29">29&nbsp;de&nbsp;noviembre&nbsp;de&nbsp;2026</time></p>
+  </div>
+
+  <div class="disclosure-list">
+    <section class="disclosure" aria-labelledby="w-question">
+      <h2 id="w-question">La pregunta que un reporte de congelamiento no responde</h2>
+      <p>El Platform Blog de JetBrains describe bien el mecanismo: una acción de lectura no cancelable en un hilo en segundo plano retiene el lock de lectura hasta terminar, y la plataforma no puede interrumpirla (<a href="https://blog.jetbrains.com/platform/2026/03/ui-freezes-and-the-dangers-of-non-cancellable-read-actions-in-background-threads/" target="_blank" rel="noopener">UI freezes and the dangers of non-cancellable read actions</a>, marzo de 2026). En un volcado de hilos, el hilo de la interfaz solo aparece detenido en el lock de escritura. El lector que lo retiene puede ser cualquiera de decenas de hilos del pool, y para cuando alguien mira el volcado, puede que ya haya terminado.</p>
+      <p>Por eso la pregunta útil no es «¿se congeló la interfaz?», sino «¿qué acción de lectura, de qué código, hizo esperar a esta tecla, y cuánto?».</p>
+    </section>
+
+    <section class="disclosure" aria-labelledby="w-measure">
+      <h2 id="w-measure">Qué mido</h2>
+      <p>Escribo un test sin interfaz con el framework de pruebas de IntelliJ Platform, sobre los jars reales de la versión que reviso, y mido dos cosas:</p>
+      <ul>
+        <li><b>La espera de cada acción de escritura.</b> Registro cuándo se pide una acción de escritura y cuándo empieza de verdad. La diferencia es lo que habría esperado una tecla. Si la espera pasa un umbral, tomo la pila de cada hilo en segundo plano que en ese momento retiene una acción de lectura. Esa pila nombra al lector.</li>
+        <li><b>En qué gasta su tiempo el hilo de la interfaz.</b> Mientras corre una operación, muestreo la pila del hilo de la interfaz cada pocos milisegundos y agrupo las muestras por pila, igual que el reporte de congelamientos del IDE.</li>
+      </ul>
+      <p>Después aplico en el mismo test el arreglo que propongo y vuelvo a medir. Un reporte sale solo con los dos números.</p>
+    </section>
+
+    <section class="disclosure" aria-labelledby="w-found">
+      <h2 id="w-found">Qué encontró</h2>
+      <p>Cinco tickets que presenté a JetBrains salieron de este método. Cada uno nombra el código que retenía el lock o que mantenía ocupado al hilo de la interfaz:</p>
+      <ul>
+        <li><a href="https://youtrack.jetbrains.com/issue/IJPL-257836" target="_blank" rel="noopener">IJPL-257836</a>, Dependency Viewer: en un proyecto de 2.000 archivos, una acción de escritura esperó hasta 4,8&nbsp;s. El lector era la búsqueda de usos completa de <code>DependenciesUsagesPanel.findUsages</code>, en una sola acción de lectura bloqueante. Con una acción de lectura no bloqueante, la espera fue de 1&nbsp;ms. Mi pull request espera revisión.</li>
+        <li><a href="https://youtrack.jetbrains.com/issue/IJPL-257854" target="_blank" rel="noopener">IJPL-257854</a>, Auto-test: en un archivo de 50.000 líneas, la tecla que retoma la escritura esperó 436&nbsp;ms detrás de la comprobación de errores de <code>DelayedDocumentWatcher</code>. Con una acción de lectura no bloqueante, 73&nbsp;ms. Mi pull request espera revisión.</li>
+        <li><a href="https://youtrack.jetbrains.com/issue/IJPL-257919" target="_blank" rel="noopener">IJPL-257919</a>, Package File: con un JAR de 40&nbsp;MB dentro de un WAR, una tecla esperó de 2.219 a 2.508&nbsp;ms. La pila del lector terminaba en <code>PackageFileWorker.packFile</code>, <code>JBZipEntry.writeDataTo</code> y <code>FileUtil.copy</code>: E/S de archivos bajo el lock de lectura. Con la E/S fuera de la acción de lectura, 0&nbsp;ms. JetBrains integró el cambio en <code>master</code> el 19&nbsp;de&nbsp;octubre&nbsp;de&nbsp;2026.</li>
+        <li><a href="https://youtrack.jetbrains.com/issue/IJPL-257908" target="_blank" rel="noopener">IJPL-257908</a>, ajustes de Live Templates: después de cada clic o tecla, la página comparaba 1.295 plantillas contra 336 tipos de contexto en el hilo de la interfaz, 157&nbsp;ms cada vez. Mi pull request espera revisión.</li>
+        <li><a href="https://youtrack.jetbrains.com/issue/IJPL-257909" target="_blank" rel="noopener">IJPL-257909</a>, Settings &rsaquo; Plugins: con 158 plugins cargados, la página tardaba de 689 a 931&nbsp;ms en abrir en el hilo de la interfaz. Calculando el conjunto requerido una vez por conjunto de plugins, de 8 a 22&nbsp;ms. Mi pull request espera revisión.</li>
+      </ul>
+      <p>Los tres primeros salieron de la espera del lock de escritura; los dos últimos, del muestreo del hilo de la interfaz.</p>
+    </section>
+
+    <section class="disclosure" aria-labelledby="w-notfile">
+      <h2 id="w-notfile">También me dice cuándo no reportar</h2>
+      <p>El visor de diff unificado parecía un candidato: arma el texto unificado y su resaltado en acciones de lectura bloqueantes. Cuando medí el tecleo durante un recálculo del diff en archivos de 10.000 y 50.000 líneas, la mediana fue de 7&nbsp;ms, menos que con el visor lado a lado y menos que tecleando sin ningún visor abierto. No lo reporté. Un patrón sospechoso en el código no es un congelamiento hasta que un test muestra la espera.</p>
+    </section>
+
+    <section class="disclosure disclosure-warn" aria-labelledby="w-limits">
+      <h2 id="w-limits">Límites</h2>
+      <ul>
+        <li><b>Solo código de test.</b> JetBrains marca como internos o experimentales los listeners del lock que usa (revisé las anotaciones en los jars de 2025.2), así que pueden cambiar entre versiones. Ya cambiaron una vez: desde 2025.3 algunas acciones de escritura corren en hilos en segundo plano, y tuve que seguir la espera por cada hilo que escribe.</li>
+        <li><b>El modo de test unitario infla los tiempos.</b> El framework de pruebas agrega comprobaciones de consistencia que hacían que algunas páginas pasaran de 1&nbsp;s a 3,5&nbsp;s, así que mido en modo stress.</li>
+        <li><b>Un punto ciego conocido.</b> Ignora las acciones de lectura que retiene el propio hilo de la interfaz. Eso es correcto cuando quien espera es el hilo de la interfaz, pero una acción de escritura en segundo plano bloqueada por una lectura en el hilo de la interfaz saldría reportada sin su lector.</li>
+        <li><b>Proyectos sintéticos.</b> Los números salen de proyectos generados, de tamaño fijo, en mi máquina. Muestran el orden de magnitud y el efecto del arreglo, no lo que ve cada usuario.</li>
+      </ul>
+    </section>
+
+    <section class="disclosure" aria-labelledby="w-next">
+      <h2 id="w-next">Si tu plugin congela el IDE</h2>
+      <p>Corro esta misma medición sobre plugins de terceros como parte de una <a href="/es/auditoria-de-rendimiento/">auditoría de rendimiento</a>: las acciones, páginas de ajustes y ventanas de herramientas que tocan tus usuarios, con el lector nombrado y un arreglo medido para cada espera. El conjunto completo de tickets de la plataforma está en <a href="/es/ingenieria-y-evidencia/tickets-jetbrains-platform/">Ingeniería y evidencia</a>.</p>
+      <p>Para el lado estático del mismo problema, <a href="/es/catalogo/background-readaction-freeze-companion/">Background ReadAction Freeze Companion</a> marca en tu propio código las acciones de lectura bloqueantes alcanzables desde un hilo en segundo plano. Si te sirvió, una estrella en GitHub ayuda a que otros lo encuentren: <a href="https://github.com/GapHunterLabs/background-readaction-freeze-companion" target="_blank" rel="noopener">github.com/GapHunterLabs/background-readaction-freeze-companion</a>. También puedes <a href="https://www.buymeacoffee.com/gaphunterl1" target="_blank" rel="noopener">invitarme un café</a>.</p>
+    </section>
+  </div>
+</main>

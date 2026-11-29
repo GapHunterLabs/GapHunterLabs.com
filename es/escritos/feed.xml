@@ -4,8 +4,15 @@
   <link href="https://gaphunterlabs.com/es/escritos/feed.xml" rel="self"/>
   <link href="https://gaphunterlabs.com/es/escritos/"/>
   <id>https://gaphunterlabs.com/es/escritos/</id>
-  <updated>2026-11-03T00:00:00Z</updated>
+  <updated>2026-11-29T00:00:00Z</updated>
   <author><name>Joel Díaz</name></author>
+  <entry>
+    <title>¿Qué hilo en segundo plano congeló la interfaz? Esperas del lock de escritura | Gap Hunter Labs</title>
+    <link href="https://gaphunterlabs.com/es/escritos/edt-write-lock-waits/"/>
+    <id>https://gaphunterlabs.com/es/escritos/edt-write-lock-waits/</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>Cómo mido, desde un test sin interfaz de IntelliJ Platform, qué acción de lectura en segundo plano hace esperar a una tecla por el lock de escritura, y los cinco tickets de JetBrains que salieron de ahí.</summary>
+  </entry>
   <entry>
     <title>Una acción de lectura no cancelable en el ejecutor de pruebas de IntelliJ | Gap Hunter Labs</title>
     <link href="https://gaphunterlabs.com/es/escritos/background-readaction-freeze/"/>
