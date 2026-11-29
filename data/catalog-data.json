@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28 13:46:08 UTC",
+  "generatedAt": "2026-11-29 02:46:26 UTC",
   "totalPlugins": 147,
   "totalDownloads": 16013,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-11-22",
-      "totalDownloads": 15410
-    },
     {
       "date": "2026-11-23",
       "totalDownloads": 15500
@@ -34,45 +30,13 @@
     {
       "date": "2026-11-28",
       "totalDownloads": 16013
+    },
+    {
+      "date": "2026-11-29",
+      "totalDownloads": 16013
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-11-28",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 15
-    },
-    {
-      "date": "2026-11-28",
-      "type": "growth",
-      "name": "API Security Companion",
-      "niche": "API Security",
-      "delta": 13
-    },
-    {
-      "date": "2026-11-28",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 3
-    },
-    {
-      "date": "2026-11-28",
-      "type": "growth",
-      "name": "Error Lens Companion",
-      "niche": "Inline Diagnostics",
-      "delta": 3
-    },
-    {
-      "date": "2026-11-28",
-      "type": "growth",
-      "name": "AWS SDK Client Reuse Companion",
-      "niche": "Cloud SDK Client Reuse",
-      "delta": 3
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
