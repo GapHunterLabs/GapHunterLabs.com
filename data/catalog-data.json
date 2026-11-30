@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29 13:52:47 UTC",
+  "generatedAt": "2026-11-30 03:05:53 UTC",
   "totalPlugins": 147,
   "totalDownloads": 16073,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-11-23",
-      "totalDownloads": 15500
-    },
     {
       "date": "2026-11-24",
       "totalDownloads": 15559
@@ -34,45 +30,13 @@
     {
       "date": "2026-11-29",
       "totalDownloads": 16073
+    },
+    {
+      "date": "2026-11-30",
+      "totalDownloads": 16073
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-11-29",
-      "type": "growth",
-      "name": "API Security Companion",
-      "niche": "API Security",
-      "delta": 9
-    },
-    {
-      "date": "2026-11-29",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 5
-    },
-    {
-      "date": "2026-11-29",
-      "type": "growth",
-      "name": "AWS S3 Public ACL via SDK Companion",
-      "niche": "AWS Security",
-      "delta": 3
-    },
-    {
-      "date": "2026-11-29",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 2
-    },
-    {
-      "date": "2026-11-29",
-      "type": "growth",
-      "name": "Exception-Escape Chain Companion",
-      "niche": "Exception Handling",
-      "delta": 2
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
