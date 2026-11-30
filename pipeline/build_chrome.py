@@ -53,6 +53,7 @@ PAGES = (
     ("sponsors/index.html", None, "/sponsors/"),
     ("writing/index.html", "/writing/", None),
     ("writing/background-readaction-freeze/index.html", "/writing/", None),
+    ("writing/edt-write-lock-waits/index.html", "/writing/", None),
 )
 
 # Un item con submenu es (etiqueta, [(href, texto), ...]); el resto (href, texto).
@@ -129,6 +130,7 @@ ES_PATHS = {
     "/sponsors/": "/es/patrocinadores/",
     "/writing/": "/es/escritos/",
     "/writing/background-readaction-freeze/": "/es/escritos/background-readaction-freeze/",
+    "/writing/edt-write-lock-waits/": "/es/escritos/edt-write-lock-waits/",
 }
 PLUGIN_PATH_RE = re.compile(r"^/catalog/((?:vscode/|atlassian/)?[a-z0-9][a-z0-9-]*)/$")
 

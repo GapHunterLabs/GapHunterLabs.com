@@ -2,6 +2,18 @@
   "note": "Cases shown on /writing/ (Blog). Every date was checked against its public source on 2026-11-04: YouTrack (created, resolved, my comments as Joel_Diaz.ybjx), GitHub (issue/PR created, closed, merged) and the fixing commit. Texts summarize the entries on /engineering-evidence/; change both together. Run pipeline/build_blog.py after editing.",
   "posts": [
     {
+      "id": "post-edt-write-lock-waits",
+      "href": "/writing/edt-write-lock-waits/",
+      "title": "Which background thread froze the UI? Measuring write-lock waits from a test",
+      "summary": "How I measure which background read action makes a key press wait, the five JetBrains tickets that came out of it, and the limits of the method.",
+      "events": [
+        {
+          "t": "published",
+          "d": "2026-11-29"
+        }
+      ]
+    },
+    {
       "id": "post-readaction-freeze",
       "href": "/writing/background-readaction-freeze/",
       "title": "A non-cancellable read action in IntelliJ&rsquo;s own test runner, and how it got fixed",

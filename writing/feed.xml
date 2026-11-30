@@ -4,8 +4,15 @@
   <link href="https://gaphunterlabs.com/writing/feed.xml" rel="self"/>
   <link href="https://gaphunterlabs.com/writing/"/>
   <id>https://gaphunterlabs.com/writing/</id>
-  <updated>2026-11-03T00:00:00Z</updated>
+  <updated>2026-11-29T00:00:00Z</updated>
   <author><name>Joel Díaz</name></author>
+  <entry>
+    <title>Which background thread froze the UI? Measuring write-lock waits | Gap Hunter Labs</title>
+    <link href="https://gaphunterlabs.com/writing/edt-write-lock-waits/"/>
+    <id>https://gaphunterlabs.com/writing/edt-write-lock-waits/</id>
+    <updated>2026-11-29T00:00:00Z</updated>
+    <summary>How I measure, from a headless IntelliJ Platform test, which background read action makes a key press wait for the write lock, and the five JetBrains tickets that came out of it.</summary>
+  </entry>
   <entry>
     <title>A non-cancellable read action in IntelliJ’s test runner | Gap Hunter Labs</title>
     <link href="https://gaphunterlabs.com/writing/background-readaction-freeze/"/>

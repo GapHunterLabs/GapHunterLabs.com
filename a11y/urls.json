@@ -7,6 +7,7 @@
     "/methodology/",
     "/writing/",
     "/writing/background-readaction-freeze/",
+    "/writing/edt-write-lock-waits/",
     "/contact/",
     "/services/",
     "/plugin-performance-audit/",
@@ -27,6 +28,7 @@
     "/es/metodologia/",
     "/es/escritos/",
     "/es/escritos/background-readaction-freeze/",
+    "/es/escritos/edt-write-lock-waits/",
     "/es/contacto/",
     "/es/servicios/",
     "/es/ingenieria-y-evidencia/"
