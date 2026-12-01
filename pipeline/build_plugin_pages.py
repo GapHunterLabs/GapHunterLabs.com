@@ -427,6 +427,26 @@ def pitch_prose(value) -> str:
 
 QUOTED_RE = re.compile(r'("[^"\n]*"|\u201c[^\u201d]*\u201d|`[^`\n]*`)')
 
+# The gap section says which problem the plugin solves. It never judges another product: no prices, ratings, review
+# counts or quotes, downloads, complaints or "abandoned" labels about someone else's plugin (2026-11-30). Installs of
+# an equivalent tool in another editor are allowed: they describe demand, not a rival's faults.
+GAP_CLAIMS = {
+    "en": re.compile(
+        r"\$\s?\d|/\s?year\b|\b\d(\.\d+)?\s*/\s*5\b|\bstars?\b|\u2605|\brated\b|\bratings?\b|\bdownloads\b"
+        r"|\b(reviews|reviewers)\b|\bincumbents?\b|\bcompetitor'?s\b|paid competitor|competitor-complaint"
+        r"|\bcomplain(ts|ing|ed)\b|\babandoned\b|\bunmaintained\b|\bfreemium\b"
+        r"|\bpaid (plan|tier|subscription|alternative|option|plugin|version)s?\b"
+        r"|\bpaid-adjacent\b|\bpaid [\w ]{0,30}licen[cs]e\b", re.I),
+    "es": re.compile(
+        r"\$\s?\d|\bestrellas?\b|\u2605|\bcalificaci[o\u00f3]n(es)?\b|\bdescargas\b|\brese[n\u00f1]as\b|\bquejas\b"
+        r"|\babandonad[oa]s?\b|\bfreemium\b|competidor(es)? de pago|\bplugin de pago\b", re.I),
+}
+
+
+def gap_claims(text: str, lang: str = "en") -> list[str]:
+    """The phrases in a gap text that judge another product (empty list when the text is clean)."""
+    return [m.group(0) for m in GAP_CLAIMS[lang].finditer(text or "")]
+
 
 def prose_without_dashes(value) -> str:
     """Our own prose without dashes (2026-11-24), with the same rules as pitch_prose(): a pair becomes parentheses, a
@@ -764,7 +784,12 @@ class PluginRenderer:
                 "PAID": ("paid", "Paid")}.get(pricing, ("free", pricing or EMPTY))
 
     def gap_text(self, p):
-        return prose_without_dashes(self.src.gap_overrides.get(p["repo"]) or p.get("why")) or EMPTY
+        text = prose_without_dashes(self.src.gap_overrides.get(p["repo"]) or p.get("why")) or EMPTY
+        found = gap_claims(text)
+        if found:
+            die("the gap text of %s judges another product (%s): describe the problem it solves instead"
+                % (p["repo"], ", ".join(sorted(set(found)))))
+        return text
 
     def platform_of(self, p):
         m = re.match(r"^(IntelliJ[^.]*?plugin)\s*[.(]", p.get("pitch") or "")
