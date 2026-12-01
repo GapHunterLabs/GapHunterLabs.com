@@ -484,8 +484,13 @@ def _gap_tables():
     global _GAPS
     if _GAPS is not None:
         return _GAPS
-    from build_plugin_pages import Sources, PluginRenderer, md_block  # noqa: WPS433
+    from build_plugin_pages import Sources, PluginRenderer, md_block, gap_claims  # noqa: WPS433
     stored = json.loads(GAPS_FILE.read_text(encoding="utf-8")) if GAPS_FILE.exists() else {}
+    judged = {k: sorted(set(gap_claims(v.get("es", ""), "es"))) for k, v in stored.items()}
+    judged = {k: v for k, v in judged.items() if v}
+    if judged:
+        sys.exit("[build_i18n] la brecha en espanol juzga a otro producto: %s"
+                 % "; ".join("%s (%s)" % (k, ", ".join(v)) for k, v in sorted(judged.items())))
     src = Sources()
     renderer = PluginRenderer(src)
     by_path, stale = {}, []

@@ -6,7 +6,7 @@
       "xmlId": "dev.gaphunter.ansiblecompanion",
       "name": "Ansible Companion",
       "pitch": "IntelliJ/PyCharm plugin. **Encrypt and decrypt Ansible Vault (1.1/AES256 format) directly in the editor**, without depending on `ansible-vault` being installed.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews, not assumptions: this niche's incumbents (paid and free) have concrete, repeated complaints about price, YAML they shouldn't touch, and badly parsed Jinja2. Vault encrypt/decrypt in particular is one of the features users value most in the paid incumbent — and one of the few pieces that can be built without depending on an external language server.",
+      "why": "Encrypting or decrypting an Ansible Vault value usually means leaving the IDE for the `ansible-vault` CLI, which also has to be installed on the machine. Vault encrypt and decrypt is one of the Ansible features developers value most inside the IDE, and it can be built without an external language server. This plugin does it in the editor, in the Vault 1.1/AES256 format.",
       "niche": "Ansible / DevOps",
       "githubUrl": "https://github.com/GapHunterLabs/ansible-companion",
       "firstPublished": "2026-08-27"
@@ -33,7 +33,7 @@
       "xmlId": "dev.gaphunter.apisecuritycompanion",
       "name": "API Security Companion",
       "pitch": "IntelliJ/Android Studio plugin. Lightweight, 100% local API-security checks for Java and Kotlin — hardcoded secrets, plaintext HTTP, TLS misconfiguration, and OWASP API Security Top 10 patterns.",
-      "why": "Built after reviewing real, recent reviews of the market-leading security scanners, not assumptions:\n\n- **Snyk Security** (759K downloads, 85% ≤3★): recurring 2024-2026 reports of IDE freezes and crashes during scans (\"Freezes Rider on scans. Have to kill process in TaskManager\"), broken suppression/ignore logic, and background processes flagged by antivirus software.\n- **Qodana Security Analysis** (JetBrains' own, 88% ≤3★): the \"Taint Analysis\" button is disabled out of the box with no clear way to enable it, and using it at all turns out to require a $180/year \"Ultimate Plus\" subscription that isn't disclosed until checkout.\n- **OpenAPI Specifications** (JetBrains' own, 8M downloads, 70% ≤3★): \"catastrophically slow... turned into torture\" editing/rendering OpenAPI documents, IDE hangs even on small 10-15-endpoint files.\n\nNone of these are financially beatable — they're free or backed by well-funded vendors. The gap isn't \"cheaper than Snyk,\" it's \"actually works, never freezes the IDE, and never phones home.\"",
+      "why": "Hardcoded secrets, plaintext HTTP and weak TLS settings usually surface late, in a CI scan or a security review, far from the line that caused them. This plugin checks Java and Kotlin for those patterns and for the OWASP API Security Top 10 as you write, 100% locally, with no code sent anywhere.",
       "niche": "API Security",
       "githubUrl": "https://github.com/GapHunterLabs/api-security-companion",
       "firstPublished": "2026-08-31"
@@ -51,7 +51,7 @@
       "xmlId": "dev.gaphunter.asyncapicompanion",
       "name": "AsyncAPI Companion",
       "pitch": "IntelliJ-family plugin. Reliable go-to-definition for `$ref` values in AsyncAPI documents (JSON and YAML) — 100% local, no network calls, and it never breaks when a new JetBrains IDE version ships.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews, not assumptions: the leading AsyncAPI plugin in this space (FREEMIUM, actively developed) has 55% of its reviews at 3 stars or fewer — higher than the negative-review rate that anchored several other plugins in this catalog. Paying and free users alike report:\n\n- *\"Suddenly no longer works in PyCharm. Says the java plugin is required.\"* — breaks on a routine update, no code change on the user's end.\n- *\"Does not work with IntelliJ 2024.2.4. The install does not complete and just reverts back to not being installed without any errors or error messages.\"*\n- *\"I'm getting error when I try to load the preview. I'm getting blank white screen with this: Error: The asyncapi field is missing. I have a valid asyncapi.yaml file.\"* — a real bug, not user error.\n\nRe-verified 2026-09-23: still 55% (11/20), same reviews, unchanged. Worth noting honestly: that competitor shipped a full rewrite of its own `$ref` resolution engine in 2026-08 (after the most recent review above), including free cross-format resolution — which is why this plugin added the same capability in 0.3.0. All three cited reviews predate that rewrite, and this plugin makes no claim about whether it fixed them.",
+      "why": "In an AsyncAPI document, `$ref` values tie channels, messages and schemas together across JSON and YAML files. Following one by hand means searching for its target, and navigation that depends on other IDE plugins can stop working after a routine update. This plugin resolves `$ref` locally, with no network calls, and is built to keep working when a new JetBrains IDE version ships.",
       "niche": "AsyncAPI Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/asyncapi-companion",
       "firstPublished": "2026-08-31"
@@ -78,7 +78,7 @@
       "xmlId": "dev.gaphunter.backgroundreadactionfreezecompanion",
       "name": "Background ReadAction Freeze Companion",
       "pitch": "Flags a background-thread entry point in your plugin's own code that can reach a blocking, non-cancellable read-lock call -- the pattern JetBrains' own Platform team has publicly named as a real, recurring cause of IDE freezes, with no static tooling to catch it today.",
-      "why": "Not the usual \"a paid competitor's users are complaining\" story this catalog is built around -- this one is motivated directly by JetBrains' own Platform Blog:\n\n- [\"Investigating IntelliJ Platform UI Freezes\"](https://blog.jetbrains.com/platform/2025/09/investigating-intellij-platform-ui-freezes/) (Sept 2025): detecting a freeze today is manual, post-mortem thread-dump analysis, after it already happened in a real user's IDE.\n- [\"UI Freezes and the Dangers of Non-Cancellable Read Actions in Background Threads\"](https://blog.jetbrains.com/platform/2026/03/ui-freezes-and-the-dangers-of-non-cancellable-read-actions-in-background-threads/) (March 2026): *\"many reports actually show problems in plugins that contain that single erroneous pattern\"* -- a background thread calling `ReadAction.compute()`/`ReadAction.run()`/`Application#runReadAction()`, none of them cancellable, blocking the write lock and freezing the UI. The post gives a real code example and names a real plugin (\"Package Checker\") affected by it. It states plainly that there's no static tool for this today.\n\nVerified independently (not just taken on the blog's word): neither the official Plugin Verifier (bytecode compatibility, not locking semantics) nor any of the 8 new Kotlin coroutine inspections shipped in IDEA 2025.2-2026.1 cover this pattern.",
+      "why": "JetBrains' Platform team has written that many UI freeze reports trace back to one pattern in plugin code: a background thread calling a non-cancellable read action (`ReadAction.compute()`, `ReadAction.run()`, `Application#runReadAction()`), which blocks the write lock and freezes the UI ([UI Freezes and the Dangers of Non-Cancellable Read Actions in Background Threads](https://blog.jetbrains.com/platform/2026/03/ui-freezes-and-the-dangers-of-non-cancellable-read-actions-in-background-threads/)). Today it is found after the fact, from thread dumps of a frozen IDE. I found no static check for it in the Plugin Verifier or in the platform's inspections. This plugin flags the entry point in your own code before it ships.",
       "niche": "Concurrency / Async Bugs",
       "githubUrl": "https://github.com/GapHunterLabs/background-readaction-freeze-companion",
       "firstPublished": null
@@ -87,7 +87,7 @@
       "xmlId": "dev.gaphunter.beancopycompanion",
       "name": "Bean Copy Companion",
       "pitch": "Generates a real, compiling object-copy method between two Java or Kotlin classes. Select exactly two class files in the Project view, right-click → **Generate Bean Copy Method**, pick the copy direction, and get a new copier file with fields matched by name and type.",
-      "why": "The closest existing competitor in this space, **Simple Object Copy** (32,992 downloads, PAID, JetBrains Marketplace id 18151), has real, verbatim user complaints:\n\n- `java.lang.NullPointerException: Cannot invoke \"com.intellij.psi.PsiMethod.getProject()\" because \"psiMethod\" is null` — a real crash, with stack trace, from a real user.\n- *\"不支持kotlin。。。\"* — \"Doesn't support Kotlin...\"\n- *\"直接报错不能用，真是xswl，就这还收费\"* — \"Straight up errors, unusable, and this still costs money\"\n- Abandoned since 2022-05 (no release in 4+ years), no bugtracker link on the listing.\n\n62% of its reviews are ≤3 stars. The positive reviews confirm the core function is genuinely wanted (one user describes saving a full day of work migrating off a hand-rolled `beancopy` utility) — the complaints are about *how* it's built, not *whether* the feature is useful.",
+      "why": "Copying one object into another (a DTO into an entity, an API model into a domain class) is usually a hand-written method that drifts as fields are added, or a reflection utility whose mismatches show up only at runtime. It also has to work for Kotlin, not only Java. This plugin generates a real copy method between two Java or Kotlin classes, with fields matched by name, as code you can read and compile.",
       "niche": "Java/Kotlin Codegen",
       "githubUrl": "https://github.com/GapHunterLabs/bean-copy-companion",
       "firstPublished": "2026-08-27"
@@ -123,7 +123,7 @@
       "xmlId": "dev.gaphunter.certcompanion",
       "name": "Cert Companion",
       "pitch": "IntelliJ-family plugin. A native, client-side viewer for X.509 certificates and keystores — decode a `.pem`, `.crt`, `.cer`, `.der`, `.jks`, `.p12`, or `.pfx` file without leaving the IDE.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews of a paid certificate/keystore explorer plugin (308K downloads, 83% of reviews at 3 stars or fewer), not assumptions:\n\n- \"This is the only plugin I pay for, and it never works properly... Details of the certs never get opened\" — the plugin's core feature, broken, for a paying user.\n- Multiple reviews compare it unfavorably to the free standalone KeyStore Explorer tool, saying the paid plugin offers only \"10-20%\" of that functionality and \"no benefit at all\" over it.\n- \"I have dark theme in IDE and the status bar is white and text there cannot be read\" — an illegible UI in dark theme.\n- \"I can't copy the raw cert/key content\" — a basic, expected feature, missing.\n- Ugly rendering of PEM bundles with multiple certificates.\n- A severe bug report of the plugin crashing the IDE, and complaints that it \"hangs around under plugins\" even after trying to uninstall it.",
+      "why": "Inspecting a certificate or a keystore usually means leaving the IDE for `keytool`, `openssl` or an online decoder, and a web page is the wrong place to paste a production certificate. This plugin decodes `.pem`, `.crt`, `.cer`, `.der`, `.jks`, `.p12` and `.pfx` files inside the IDE, on your machine.",
       "niche": "Certificates / X.509",
       "githubUrl": "https://github.com/GapHunterLabs/cert-companion",
       "firstPublished": "2026-07-30"
@@ -132,7 +132,7 @@
       "xmlId": "dev.gaphunter.changecasecompanion",
       "name": "Change Case Companion",
       "pitch": "IntelliJ-family plugin. Select an identifier (or just place the caret on one — no selection needed) and instantly convert it between `camelCase`, `PascalCase`, `snake_case`, `kebab-case`, and `CONSTANT_CASE`.",
-      "why": "Ports a pattern that's genuinely popular elsewhere — VS Code has multiple \"change case\" extensions with millions of combined installs — with no real equivalent anywhere in JetBrains Marketplace (confirmed by search before building this, not assumed). A deliberate \"port a proven concept\" bet, not a competitor-complaint-driven build — the same documented-exception discipline this follows (same treatment as Refactor Simulator/Bean Copy Companion/ Turbo Log Companion).",
+      "why": "Converting an identifier between camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE is a daily task, and change-case extensions are among the most installed in VS Code. JetBrains Marketplace had no direct equivalent when I checked, so this plugin brings it to the caret, with no selection needed.",
       "niche": "Editor Productivity",
       "githubUrl": "https://github.com/GapHunterLabs/change-case-companion",
       "firstPublished": "2026-08-27"
@@ -159,7 +159,7 @@
       "xmlId": "dev.gaphunter.cmakecompanion",
       "name": "CMake Companion",
       "pitch": "Syntax highlighting, known-command highlighting, and an unmatched-paren inspection for `CMakeLists.txt`/`*.cmake` files.",
-      "why": "**CMake Plus** (JetBrains Marketplace id 12869), 57,780 downloads, paid subscription, vendor Artsiom Chapialiou. The same vendor's free sibling plugin (\"CMake simple highlighter\", 254k downloads) had its command-argument highlighting moved behind the paid plugin, which drew complaints about the business model on top of real bugs. Verbatim reviewer complaints:\n\n- *\"The new version makes the IDE unresponsive and is really slow.\"* (Jacob Hatami, 2023-11)\n- Two separate reviews (2021-12, 2022-10) from the same user reporting **\"License not found\"** after repeated reactivation.\n- A real GitHub issue against the vendor's own repo: the plugin crashes on startup after purchasing a license, \"Access Denied\" -- *\"Plugin 'artsiomch.cmake.plus' failed to initialize and will be disabled\"*.\n- An upsell notification on every IDE boot, \"with the intent to annoy you/influence you psychologically.\"",
+      "why": "CMake files build the whole project, yet a typo in them shows up only when CMake fails at configure time. This plugin adds syntax and known-command highlighting and an unmatched-parenthesis inspection for `CMakeLists.txt` and `*.cmake` files, so the mistake is visible while you type.",
       "niche": "CMake / Build Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/cmake-companion",
       "firstPublished": "2026-08-27"
@@ -222,7 +222,7 @@
       "xmlId": "dev.gaphunter.deadlocklockordercompanion",
       "name": "Deadlock Lock-Order Companion",
       "pitch": "IntelliJ-family plugin. Flags a real lock acquisition-order cycle inside a single Java class -- the classic static-deadlock shape -- before it ever happens at runtime.",
-      "why": "Static deadlock detection with a lock-order graph and a cycle search is well-established research (MIT/ECOOP 2005 \"Static Deadlock Detection for Java Libraries\"; refined for scale by Peahen, FSE 2022), but I found no JetBrains Marketplace plugin that does it ahead of time, inline, as you write code. IntelliJ IDEA's own tooling only shows a deadlock *after* it happens, through thread dumps of a running or hung process (Help > Diagnostic Tools > Analyze/Capture Thread Dump). There is no built-in or third-party static check that a lock-order cycle exists in your own code before you ever run it. No paid competitor with real complaints motivated this one: it is a deliberate bet on a real, well-known correctness problem, solved with a real static-analysis mechanism rather than text pattern matching.",
+      "why": "Static deadlock detection with a lock-order graph and a cycle search is well-established research (MIT/ECOOP 2005 \"Static Deadlock Detection for Java Libraries\"; refined for scale by Peahen, FSE 2022), but I found no JetBrains Marketplace plugin that does it ahead of time, inline, as you write code. IntelliJ IDEA's own tooling only shows a deadlock after it happens, through thread dumps of a running or hung process (Help > Diagnostic Tools > Analyze/Capture Thread Dump). There is no built-in or third-party static check that a lock-order cycle exists in your own code before you ever run it. This plugin runs that check inline, as you write code, with a real lock-order graph rather than text pattern matching.",
       "niche": "Concurrency / Async Bugs",
       "githubUrl": "https://github.com/GapHunterLabs/deadlock-lock-order-companion",
       "firstPublished": "2026-09-02"
@@ -231,7 +231,7 @@
       "name": "Dependency Vulnerability Companion",
       "niche": "Dependency / SCA Security",
       "pitch": "IntelliJ-family plugin. Flags known-vulnerable dependency versions directly in `pom.xml`, `build.gradle(.kts)`, `package.json`, and `requirements.txt`, matched against a vulnerability database bundled inside the plugin — zero account, zero token, zero network call, ever.",
-      "why": "Real evidence, not assumptions:\n\n- **Aikido Security** (JetBrains Marketplace id 24993, 30,010 downloads, vendor Aikido Security) bundles SAST, secrets, and dependency scanning in one plugin -- but per Aikido's own official docs, *\"After installation, users are asked to add their personal access token through Aikido's JetBrains IDE Integration Screen\"* before it works at all. Xygeni and JFrog's Marketplace plugins follow the same pattern: real functionality, gated behind a cloud account.\n- **Snyk has a cloud-only architecture** -- confirmed across multiple 2026 SAST-tooling comparisons -- which makes it a non-starter for any environment that can't send code to a third-party cloud.\n- **Semgrep changed its open-source terms in December 2024**: its maintained rules moved to a new, more restrictive license and the OSS edition was renamed \"Community Edition\" (the engine itself stays LGPL 2.1, per Semgrep's own announcement), with some engine features kept for the commercial tier. A consortium of competing AppSec vendors (Aikido, Endor Labs, Orca Security and others) answered by forking the engine as Opengrep, with first releases in January 2025 -- the market itself confirms this is a real, felt gap, not a niche preference.\n- **Google's own OSV-Scanner** proves an offline, account-free vulnerability database is technically real and current (its own docs state \"will not download or update the local database, nor send any project or dependency information anywhere\" in offline mode) -- but it's a CLI tool with no native IDE integration; nothing brings that same offline-database idea into an IntelliJ editor as inline warnings.\n- **CMMC 2.0** (the US defense-contractor cybersecurity certification) requires any cloud tool touching Controlled Unclassified Information to meet FedRAMP Moderate -- a bar essentially no commercial SCA/SAST cloud tool clears -- so an entire real, growing buyer segment structurally cannot use any of the plugins above no matter how good their detection is.",
+      "why": "Dependency scanning in the IDE usually depends on an account, a token or a cloud service before it shows a single result. That rules it out where code and dependency lists cannot leave the machine: air-gapped networks, regulated environments, and teams under rules such as CMMC 2.0 that restrict cloud tools. Offline vulnerability databases already exist as command-line tools, but none of them works inside the editor. This plugin flags known-vulnerable versions in `pom.xml`, `build.gradle(.kts)`, `package.json` and `requirements.txt` against a database bundled inside it: no account, no token, no network.",
       "xmlId": "dev.gaphunter.dependencyvulnerabilitycompanion",
       "githubUrl": "https://github.com/GapHunterLabs/dependency-vulnerability-companion",
       "firstPublished": null
@@ -240,7 +240,7 @@
       "name": "Disposed Project Callback Companion",
       "niche": "IntelliJ Platform Pitfalls",
       "pitch": "IntelliJ-family plugin, for people who write IntelliJ Platform plugins. Flags a callback that the IDE will run later when it uses a captured `Project` with no disposal guard and no expiry on the scheduling call -- the shape behind the \"Already disposed\" errors users report against plugins.",
-      "why": "Not the usual \"a paid competitor's users are complaining\" story this catalog is built around. This one comes from JetBrains' own fixes and docs:\n\n- The [Disposer and Disposable](https://plugins.jetbrains.com/docs/intellij/disposers.html) page of the SDK docs: \"Use `Disposer.isDisposed()` to check whether a `Disposable` has already been disposed. This check is useful, for example, for an asynchronous callback to a `Disposable` that may be disposed before the callback is executed.\"\n- The canonical answer on the JetBrains support forum to \"What does `java.lang.AssertionError: Already disposed` mean?\": an `invokeLater()` whose project was closed before the runnable ran; pass a disposed condition to `invokeLater()`.\n- JetBrains' own history: since 2024, 86 commits in `intellij-community` whose fix adds an `isDisposed` check. The exact shape this plugin flags is the one fixed in IDEA-394513 (`UnknownJdkInstallerListener`) and IJPL-253421 (`ActionTracker`), both in October and September 2026.\n\nVerified before building (DevKit source on `master`, Marketplace search, two web search passes): Plugin DevKit has inspections about the wrong parent `Disposable`, listeners that implement `Disposable` and extensions that hold state, and nothing about a callback that uses a project after it was disposed. The only existing defense is the exception itself.",
+      "why": "A callback the IDE runs later often captures a `Project` that may be closed before it runs, and the result is the familiar \"Already disposed\" error. The [SDK docs](https://plugins.jetbrains.com/docs/intellij/disposers.html) recommend checking `Disposer.isDisposed()` or passing an expiry condition, and since 2024 there are 86 commits in intellij-community whose fix adds exactly that check (IDEA-394513 and IJPL-253421 among the recent ones). Plugin DevKit has no inspection for this shape. This plugin flags it before the exception does.",
       "xmlId": "dev.gaphunter.disposedprojectcallbackcompanion",
       "githubUrl": "https://github.com/GapHunterLabs/disposed-project-callback-companion",
       "firstPublished": null
@@ -294,7 +294,7 @@
       "xmlId": "dev.gaphunter.envdiffcompanion",
       "name": "Env Diff Companion",
       "pitch": "IntelliJ-family plugin. Select exactly two env-style files in the Project view — `.env` vs `.env.example`, `.env.development` vs `.env.production`, anything with `KEY=VALUE` lines — run **Compare Env Files**, and get a real report of which keys are missing from each side.",
-      "why": "Ports a pattern that's genuinely popular elsewhere — env-diff/env-sync tooling exists across other editors and CLI tools — with no real equivalent anywhere in JetBrains Marketplace (confirmed by search before building this, not assumed). A deliberate \"port a proven concept\" bet — the same documented-exception discipline this follows (same treatment as Refactor Simulator/Bean Copy Companion/Turbo Log Companion/Change Case Companion/JSON to Code Companion).",
+      "why": "A key added to `.env.development` but missing from `.env.example` or `.env.production` is a classic deploy-day surprise. Env-diff tools are common in other editors and on the command line, but JetBrains Marketplace had no direct equivalent when I checked. This plugin compares two env-style files and reports which keys each one is missing.",
       "niche": "Env Config Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/env-diff-companion",
       "firstPublished": "2026-08-27"
@@ -357,7 +357,7 @@
       "xmlId": "dev.gaphunter.firestorecompanion",
       "name": "Firestore Companion",
       "pitch": "Browse and edit Firestore collections, documents, and subcollections in a tool window, authenticating with a GCP service account key via simple REST calls.",
-      "why": "**Firebase Firestore** (JetBrains Marketplace id 23609), 14,735 downloads, paid, vendor Anton Shuvaev (also the author of JetClient/ DynamoDB/Elasticsearch companions -- not Google). Rated 3.80, notably the lowest among that vendor's ~6 database plugins (DynamoDB 4.41, Elasticsearch 4.62), confirming this is a problem specific to this plugin, not general vendor reputation. Real, verbatim reviewer complaints (same exact error, 3 users, 8+ months):\n\n- *\"fails with the error NoSuchElementException whenever trying to connect to Firestore\"* (2026-05-09)\n- *\"'Connection test failed: java.util.NoSuchElementException: Collection contains no element matching the predicate.'\"* (2024-09-07)\n- *\"Can neither connect with service account nor application default credentials JSON. The only feedback I get is 'Connection test failed: java.util.NoSuchElementException...'\"* (2024-09-06)\n- *\"it works very poorly with sub-collections. I would like to see these sub-collections in tabular form as well, not just in JSON.\"* (4 stars, 2026-01-29)",
+      "why": "Browsing Firestore data usually means switching to the Firebase console in a browser, away from the code that reads and writes those documents. This plugin browses and edits collections, documents and subcollections in a tool window, authenticating with a GCP service account key over plain REST calls.",
       "niche": "Firestore / Database",
       "githubUrl": "https://github.com/GapHunterLabs/firestore-companion",
       "firstPublished": "2026-08-27"
@@ -375,7 +375,7 @@
       "xmlId": "dev.gaphunter.formatconvertercompanion",
       "name": "Format Converter Companion",
       "pitch": "Converts JSON, YAML, and XML directly in the editor -- select text (or convert the whole file) and pick a target format from the right-click menu.",
-      "why": "**JSON-YAML-XML Converter** (JetBrains Marketplace id 20297), 10,062 downloads, paid, vendor Syncro Soft: rated 2.9/5, the lowest of any competitor I evaluated for this plugin. Real, verbatim reviewer complaints:\n\n- *\"Not usable with IntelliJ 2024.2.1 (Ultimate Edition)\"* / *\"Not usable with IntelliJ 2021.2.2\"*: recurring compatibility breaks.\n- *\"Works okay, but has problems with UTF-8 characters\"*\n- *\"the tool is not able to convert BIG Files (> 1GB)\"*\n- *\"I was expecting that I can convert editor content without extra dialog that asks me to enter two file paths... it was easier to open a chrome tab with some online converter and copy-paste stuff there\"*",
+      "why": "Converting between JSON, YAML and XML often ends with pasting the content into an online converter, which is a poor place for configuration that may contain internal hosts or credentials. This plugin converts the selection or the whole file in the editor, from the right-click menu.",
       "niche": "Data Format Conversion",
       "githubUrl": "https://github.com/GapHunterLabs/format-converter-companion",
       "firstPublished": "2026-08-27"
@@ -393,7 +393,7 @@
       "xmlId": "dev.gaphunter.githygienecompanion",
       "name": "Git Hygiene Companion",
       "pitch": "IntelliJ-family plugin. Lightweight inline git blame — author and date at the end of the current line — designed from the ground up to never block the editor.",
-      "why": "Born from real evidence in GitToolBox's own public issue tracker (~10.2M downloads, 4.7★ freemium — the largest install base found while researching this niche), not assumptions:\n\n- \"Extreme slowdown on startup\" — the mouse pointer became unresponsive for roughly a minute on a real 35-module repository.\n- IDE freezes tied to the plugin's own rebase/workspace-update hook, reported across multiple releases.\n- A user who had *purchased* the paid tier reporting IntelliJ stuck/hung because of the plugin (2026-02): \"Pls fix this problem when you have time. I have purchased your plugin.\"",
+      "why": "Inline git blame runs on every caret move, so any work it does on the UI thread is felt as typing lag, or a freeze on large repositories. This plugin shows the author and date at the end of the current line and is designed from the ground up to never block the editor.",
       "niche": "Git Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/git-hygiene-companion",
       "firstPublished": "2026-08-03"
@@ -411,7 +411,7 @@
       "xmlId": "dev.gaphunter.gitlabcicompanion",
       "name": "GitLab CI Companion",
       "pitch": "IntelliJ-family plugin. Static syntax and structural checks for `.gitlab-ci.yml` — catch mistakes before running a real pipeline, not after.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews of \"GitLab CICD — Pipelines & Jobs, Builds Run Cancel Retry View Log\" (26,891 downloads, paid), not assumptions:\n\n- `org.gitlab4j.api.GitLabApiException: Field 'kind' doesn't exist on type 'CiJob', Field 'downstreamPipeline' doesn't exist on type 'CiJob'...` — the plugin breaks against newer self-hosted GitLab instances after API schema changes, reported repeatedly across different GitLab versions (14.6.1, 14.10.5).\n- \"each time I need to add PAT to this plugin. And when I'm adding the PAT for the second gitlab, then the first becomes useless\" — no per-project/multi-instance credential scoping.",
+      "why": "A mistake in `.gitlab-ci.yml` usually shows up only after you push: the pipeline fails or never starts, and the fix is another commit and another wait. Checking the file against a live GitLab instance needs a token and network access. This plugin runs static syntax and structural checks locally, before you push.",
       "niche": "GitLab CI/CD",
       "githubUrl": "https://github.com/GapHunterLabs/gitlab-ci-companion",
       "firstPublished": "2026-08-31"
@@ -438,7 +438,7 @@
       "xmlId": "dev.gaphunter.graphqlcompanion",
       "name": "GraphQL Companion",
       "pitch": "IntelliJ-family plugin. Fast syntax highlighting for `.graphql`/`.graphqls` files, and multi-schema discovery that works out of the box — with or without a `.graphqlconfig` file.",
-      "why": "Born from real evidence in JetBrains's own official GraphQL plugin (millions of downloads), not assumptions:\n\n- \"Basically does not work in projects with multiple schemas. The documentation for setting up scopes is terrible and it straight up does not work at all.\" — multi-schema/multi-endpoint support has been an open, unresolved request since 2016.\n- Performance degrades to roughly 1 character per 1.2-1.4 seconds, with no syntax highlighting at all, on large (3000+ line) `.graphqls` files.\n- A recent regression: schema discovery reported broken after upgrading to a newer IDE version.",
+      "why": "Large schemas and projects with several schemas or endpoints are where GraphQL editor support gets hard: highlighting has to stay fast on files of 3,000+ lines, and schema discovery has to work without a hand-written `.graphqlconfig`. This plugin provides fast syntax highlighting for `.graphql` and `.graphqls` files and multi-schema discovery that works out of the box.",
       "niche": "GraphQL Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/graphql-companion",
       "firstPublished": "2026-08-03"
@@ -474,7 +474,7 @@
       "xmlId": "dev.gaphunter.highlightcompanion",
       "name": "Highlight Companion",
       "pitch": "IntelliJ-family plugin. A cognitive-complexity gutter icon for Java and Kotlin methods/functions — a colored badge with the real number, computed with SonarSource's documented Cognitive Complexity algorithm, never blocking the UI thread.",
-      "why": "Born from real, independent, recent (2026-02) evidence in JetBrains Marketplace reviews of Better Highlights (1.03M downloads, FREEMIUM) — not the raw aggregate rating, which is contaminated by unrelated products sharing the word \"better\", but the actual review text once filtered:\n\n- Multiple independent reports of IDE freezes on macOS, GoLand, and PyCharm: \"IntelliJ freezes while analyzing source code. Disabling the plugin restores normal functionality\" and \"PyCharm application may become unresponsive, and the only solution is to force quit it.\"\n- The competitor's own changelog admits the same root cause three releases in a row without fully fixing it: \"(Bug Fix) Move slow checks out of EDT thread to decrease amount of freezes\" (2025.3.2, 2025.3.3, 2025.3.4).\n- A Freemium-tier complaint: \"Many settings are silently disabled... blocker to me... features as simple as moving inlay hints to the RIGHT\" and \"I hate that I cannot disable Cognitive Complexity. Even after unchecking all checkboxes all code is underlined.\"",
+      "why": "Cognitive complexity is the measure many teams use to decide which methods need a refactor, but it is usually read in a CI report, not while editing. Computing it in the editor has to stay off the UI thread, or the IDE stalls on large files. This plugin shows a colored gutter badge with the real number for every Java and Kotlin method, computed with SonarSource's documented Cognitive Complexity algorithm, without blocking the UI thread.",
       "niche": "Code Complexity",
       "githubUrl": "https://github.com/GapHunterLabs/highlight-companion",
       "firstPublished": "2026-08-04"
@@ -501,7 +501,7 @@
       "xmlId": "dev.gaphunter.importcostcompanion",
       "name": "Import Cost Companion",
       "pitch": "IntelliJ-family plugin. Run **Check Import Sizes** on a JS/TS file and get a real report of every `node_modules` package it imports, sorted by on-disk size, with unusually large ones flagged.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews of the closest existing plugin in this space (135K downloads, 75% of reviews at 3 stars or fewer): a documented, years-long pattern of severe CPU spikes and IDE freezes.\n\n- *\"drains 100% CPU... My notebook becomes hot... battery lasts for one hour\"*\n- *\"freezes my IDE and I cannot work!\"*\n- *\"caused significant performance issues in WebStorm, making the IDE almost unusable\"*\n\nThe cause is recalculating package sizes continuously, inline, on every keystroke.",
+      "why": "A single import can pull a large package into a JavaScript or TypeScript bundle, and the size is invisible from the source. Recalculating sizes inline on every keystroke is expensive and slows the IDE, so this plugin runs on demand: Check Import Sizes reports every `node_modules` package a file imports, sorted by size on disk, with the unusually large ones flagged.",
       "niche": "JS/TS Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/import-cost-companion",
       "firstPublished": "2026-08-14"
@@ -564,7 +564,7 @@
       "xmlId": "dev.gaphunter.jenkinsfilecompanion",
       "name": "Jenkinsfile Companion",
       "pitch": "IntelliJ-family plugin. Real Groovy syntax highlighting for `Jenkinsfile` plus two genuine structural checks — 100% local, zero network calls, never a live Jenkins server connection.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews, not assumptions. Two independent signals in this exact space:\n\n- The leading PAID Jenkinsfile plugin (actively updated) has 31% of its reviews at 3 stars or fewer: *\"Just by installing the plugin the pop-ups on hover in the editor stopped working for any language\"*, *\"code formatting in the Jenkinsfile doesn't work\"*, and one paying user cancelled their subscription over it: *\"it was, ironically, causing more problems with Jenkinsfiles... than it was solving.\"*\n- A separate, abandoned FREE competitor (\"Jenkins Pipeline Linter\") has a real design flaw at its core: it validates by connecting to a **live Jenkins server**, requiring credentials, before it will even check syntax — *\"All I wanted was to validate a jenkinsBuild file but that won't work without a connection and credentials to a jenkins instance. Why does it need that?\"* Exactly the class of fragility gitlab-ci-companion (elsewhere in this catalog) already exists to avoid, applied here to a different CI system.",
+      "why": "A Jenkinsfile is usually checked only when the pipeline runs, and validating it beforehand often requires a connection and credentials to a live Jenkins server. This plugin gives Jenkinsfiles real Groovy syntax highlighting and two structural checks that run 100% locally, with no network calls and no Jenkins connection.",
       "niche": "Jenkins CI/CD",
       "githubUrl": "https://github.com/GapHunterLabs/jenkinsfile-companion",
       "firstPublished": "2026-08-31"
@@ -582,7 +582,7 @@
       "xmlId": "dev.gaphunter.jsonschemacompanion",
       "name": "JSON Schema Companion",
       "pitch": "Go-to-definition (Ctrl+Click) for `$ref` values inside JSON Schema files, resolved entirely against local files.",
-      "why": "**JSON Schema Visualizer/Editor** (JetBrains Marketplace id 23554), 3,340 downloads, paid, vendor Syncro Soft -- confirmed independently by two separate investigations. Real, verbatim reviewer complaints:\n\n- *\"the plugin seems not to be able to resolve the references via an internal database but tries to download them from the URI used as ID. This makes references unusable in local development.\"* (2024-09-05, with a link to a JetBrains YouTrack issue confirming the underlying bug on the platform side too)\n- *\"Activates if you figure out the file extension it triggers on... the plugin randomly recognizes JSON schemas\"* -- broken file detection\n- *\"when the schema holds a reference to another type or element, this element is just referenced... not appended to the graph. This makes this plugin more of a JSON viewer, not a full JSON schema visualizer.\"*",
+      "why": "In a JSON Schema split across files, `$ref` is how types point at each other. In local development those references have to resolve against files on disk, not by downloading the URI used as the schema ID, which may not exist or may not be reachable. This plugin adds Ctrl+Click go-to-definition for `$ref` values, resolved entirely against local files.",
       "niche": "JSON Schema Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/json-schema-companion",
       "firstPublished": "2026-08-31"
@@ -600,7 +600,7 @@
       "xmlId": "dev.gaphunter.jwtcompanion",
       "name": "JWT Companion",
       "pitch": "IntelliJ-family plugin. Decode and verify JSON Web Tokens directly in a dedicated tool window — no browser round-trip, no data leaving the IDE.",
-      "why": "JWT decoding in the IDE is not a new idea -- the long-standing option is JWT (JSON Web Token) Analyzer (75,144 downloads, free). Two things led to this plugin, checked again in September 2026:\n\n- **Algorithm coverage.** The incumbent verifies HS256, HS384 and RS256. This plugin verifies all twelve JWS algorithms the JDK implements: HS256/384/512, RS256/384/512, PS256/384/512 and ES256/384/512. ECDSA (the `ES*` family, used by most OIDC providers that moved off RSA) and RSA-PSS are the practical gaps.\n- **A token with many claims stays readable.** Header and payload each get their own scrolling panel with one row per claim, checked by an automated test (`JwtDecoderPanelTest`) that decodes a real 17-claim token and asserts every claim gets a row.\n\nWhat the incumbent has and this plugin does not: editing claim values, a default keypair stored in Preferences, and relative-time rendering. If those matter more than algorithm coverage, it is the better tool.",
+      "why": "Decoding a JWT on a website means pasting a live token, often with personal data or access rights, into a third-party page. Verifying it in the IDE needs the algorithms real providers use, including ECDSA (ES256, ES384, ES512), common among OIDC providers that moved off RSA, and RSA-PSS. This plugin decodes and verifies all twelve JWS algorithms the JDK implements, in a tool window with one row per claim, so a token with many claims stays readable.",
       "niche": "JWT / Auth Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/jwt-companion",
       "firstPublished": "2026-08-27"
@@ -627,7 +627,7 @@
       "xmlId": "dev.gaphunter.k6companion",
       "name": "k6 Companion",
       "pitch": "A Run Configuration for [k6](https://k6.io) load test scripts, plus a tool window for k6's `--summary-export` JSON.",
-      "why": "**k6** (JetBrains Marketplace id 16141), 81,065 downloads, freemium with a real paid license tier, vendor Mikhail Bolotov. Real, verbatim reviewer complaints (5 independent reviewers over ~2 years):\n\n- *\"it doesn't respect Macros (despite allowing macros to be used)... configuration errors saying the file does not exist\"* (2024-05-28)\n- *\"Does not work with WSL at all... caused severe performance issues... right click a file/directory... would freeze phpstorm for a few seconds\"* (2023-10-02)\n- *\"the terminal output for the 'animated progress bar' has been an issue for 2 years... [there have been] no updates on this project for 2 years, [this plugin] is dead\"* (2023-09-20) -- **stale as of 2026-09-24**: the vendor has since shipped 5+ releases (2025-07 through 2026-07, most recently platform-2026.2 support), so \"dead\" no longer holds. Kept here only as the origin of the progress-bar complaint, which this plugin still fixes differently (see below).\n- *\"it only supports debugging javascript\"* despite advertising TypeScript debugging support (2025-05) -- **re-verified 2026-09-24, still current**: the same complaint is the plugin's most recent review on file.",
+      "why": "Running a k6 load test from the IDE usually means a command typed by hand in a terminal, and reading the result means scrolling through console output. This plugin adds a Run Configuration for k6 scripts and a tool window that reads k6's `--summary-export` JSON, so the results stay readable inside the IDE.",
       "niche": "Load Testing",
       "githubUrl": "https://github.com/GapHunterLabs/k6-companion",
       "firstPublished": "2026-08-27"
@@ -735,7 +735,7 @@
       "xmlId": "dev.gaphunter.loginjectioncompanion",
       "name": "Log Injection Companion",
       "pitch": "Flags an unsanitized logging call reachable from an HTTP endpoint parameter, anywhere in the project's real call graph.",
-      "why": "CWE-117 (Log Injection): an attacker injects a CRLF sequence to forge fake log entries. SEI CERT IDS03-J (\"Do not log unsanitized user input\"). AWS CodeGuru Reviewer has a dedicated detector -- CI/batch, not an inline IDE inspection. Qodana's own taint analysis covers OWASP A01/A03/A07/A08/A10 -- A09 (Security Logging and Monitoring Failures, which Log Injection falls under) is confirmed NOT among them, and Qodana taint analysis requires a paid Ultimate Plus license regardless (not Community Edition). No dedicated Marketplace plugin found.",
+      "why": "CWE-117 (Log Injection): an attacker injects a CRLF sequence to forge fake log entries. SEI CERT IDS03-J says \"Do not log unsanitized user input\". Existing detectors for it run in CI or batch scans, not inline while you write code, and I found no dedicated Marketplace plugin. This plugin flags an unsanitized logging call reachable from an HTTP endpoint parameter, anywhere in the project's real call graph.",
       "niche": "Log Injection Detection",
       "githubUrl": "https://github.com/GapHunterLabs/log-injection-companion",
       "firstPublished": null
@@ -753,7 +753,7 @@
       "xmlId": "dev.gaphunter.materialcompanion",
       "name": "Material Companion",
       "pitch": "IntelliJ-family plugin. A Material Design-inspired dark editor color scheme — cool greys, blues, teals, and purples — with zero forced UI elements, zero paywalled customization, and zero performance cost.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews of the leading Material-style theme plugin (18.6M downloads, 80% of recent reviews at 3 stars or fewer despite active development), not assumptions:\n\n- A recent update added a floating action button directly on top of the editor that free users cannot disable without paying — \"Forcing this intrusive UI element on users is a terrible design choice.\"\n- Repeated performance complaints — \"my Idea even becomes unresponsive at times.\"\n- Basic customization (choosing accent colors, disabling UI chrome) locked behind a paid subscription tier.\n- This is the same shape of complaint Theme Companion's own \"Gap Hunter Monokai\" scheme was built to fix in a different aesthetic family — intrusive forced UI, paywalled basics — just against a Material-style competitor instead of a Monokai-style one. It is a distinct niche: different audience, different palette family, different competitor, confirmed by checking this evidence against Theme Companion's own README before starting so as to not duplicate an existing product under a new name.",
+      "why": "An editor color scheme is something you look at all day: it should be fully configurable, add nothing on top of the editor and cost nothing in performance. This plugin is a Material Design-inspired dark color scheme, with cool greys, blues, teals and purples, with zero forced UI elements and zero paywalled customization.",
       "niche": "Editor Theme",
       "githubUrl": "https://github.com/GapHunterLabs/material-companion",
       "firstPublished": "2026-08-06"
@@ -771,7 +771,7 @@
       "xmlId": "dev.gaphunter.mermaidcompanion",
       "name": "Mermaid Companion",
       "pitch": "Syntax highlighting and real syntax validation for `.mmd`/`.mermaid` diagram source files (flowchart, sequence, and class diagrams).",
-      "why": "**Mermaid Studio** (JetBrains Marketplace id 29870), 11,168 downloads, paid, vendor Tachi Labs. Real, verbatim reviewer complaints:\n\n- *\"the plugin shows false warnings for valid non-ASCII subgraph identifiers... e.g. for subgraph á it warns for 'Subgraph identifier á contains special characters...'\"* (2026-02-16, 2026-02-23 -- the same bug persisted across two separate reviews)\n- *\"shows false errors for valid node shapes where the node contains non-ASCII characters\"* -- valid nested quotes, accepted by mermaid.live, marked as an error\n- *\"It opens and shows me a bunch of icons on page. That's it. No other functionality at all.\"* (1 star, 2026-03-30)",
+      "why": "Mermaid diagrams in documentation are code, and a syntax error usually shows up only when the diagram fails to render, in a pull request or on a published page. This plugin adds syntax highlighting and real syntax validation for `.mmd` and `.mermaid` files: flowchart, sequence and class diagrams.",
       "niche": "Diagrams",
       "githubUrl": "https://github.com/GapHunterLabs/mermaid-companion",
       "firstPublished": "2026-08-27"
@@ -834,7 +834,7 @@
       "xmlId": "dev.gaphunter.nplusonequerycompanion",
       "name": "N+1 Query Companion",
       "pitch": "Gutter icon on any Java/Kotlin `for` loop whose body accesses a lazy-loaded JPA association directly on the raw loop variable — the classic N+1 query shape: fetch a collection, then trigger one extra query per element while iterating it.",
-      "why": "Static N+1 detection already has a real, paid-adjacent competitor in this exact niche: **JPA Fetch Lens** (JetBrains Marketplace, real installs). Reading its published feature list and source confirms it is 100% hover and visualization: it shows you where an association *might* fire an extra query, but nothing in it marks the loop itself or gives you a fix-oriented tooltip at the exact site where the extra query happens. N+1 Query Companion covers the same underlying JPA-annotation signal but anchors the warning on the loop (not the field declaration), so the place to fix is obvious without cross-referencing two places in the file.",
+      "why": "The N+1 query is one of the most common JPA performance bugs: fetch a collection, then trigger one extra query per element while iterating it. It is invisible in the code, and a warning on the field declaration still leaves you looking for the loop that triggers it. This plugin puts the warning on the loop itself, with a fix-oriented tooltip at the exact place where the extra query happens.",
       "niche": "Database Performance",
       "githubUrl": "https://github.com/GapHunterLabs/n-plus-one-query-companion",
       "firstPublished": "2026-09-01"
@@ -843,7 +843,7 @@
       "xmlId": "dev.gaphunter.nginxcompanion",
       "name": "Nginx Companion",
       "pitch": "IntelliJ-family plugin. Syntax highlighting and directive completion for nginx config files.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews, not assumptions: the leading nginx plugin's paid tier (254K+ downloads) has recent complaints of locking up the IDE \"even on non-nginx related edits,\" and of the free tier repeatedly prompting for analytics/tracking consent on every startup regardless of how many times the user declines. The historical free alternative has been abandoned since 2019.",
+      "why": "A typo in an nginx config file can take a site down, and without a plugin the IDE treats those files as plain text. This plugin adds syntax highlighting and directive completion for nginx config files.",
       "niche": "Nginx Config",
       "githubUrl": "https://github.com/GapHunterLabs/nginx-companion",
       "firstPublished": "2026-08-27"
@@ -879,7 +879,7 @@
       "xmlId": "dev.gaphunter.openapicompanion",
       "name": "OpenAPI Companion",
       "pitch": "IntelliJ-family plugin. Reliable go-to-definition (Ctrl+Click / Ctrl+B) for `$ref` values in OpenAPI/Swagger specs written in JSON or YAML, resolved entirely against local files, plus a warning on any `$ref` that doesn't actually resolve.",
-      "why": "Built from real, current evidence across four independent sources in this exact space, not assumptions:\n\n- **OpenAPI Editor** (Sebastian Monte, paid, 47,670 downloads): a multi-year, recurring pattern across real reviews (2021 through 2025) of falling two or more JetBrains releases behind after every new IDE version -- \"Not worth buying until its fixed,\" \"the fix requires several weeks\" -- plus a direct functional gap: *\"Doesn't support external references; not usable.\"*\n- **OpenAPI (Swagger) Editor** (42Crunch, freemium, ~700K downloads): *\"please fix the high memory usage when the live preview is open... it keep on growing until the IDE crashes,\"* plus incomplete OAS 3.1 support despite advertising it.\n- **Zalando OpenAPI Editor** (free, abandoned since 2023, ~722K downloads): *\"Makes the whole IDE pretty much unusable on large openapi files. We have like 10+ seconds lags every couple seconds.\"*\n- JetBrains's own bundled OpenAPI plugin -- independently documented elsewhere in this catalog (`api-security-companion`'s own evidence trail) as *\"catastrophically slow... turned into torture\"* even on small 10-15-endpoint files.\n\nFour different vendors, four different pricing models, the same real gap: nobody in this space reliably resolves external references without freezing the IDE.",
+      "why": "In an OpenAPI spec split across files, `$ref` is how paths, schemas and responses point at each other, and resolving external references reliably on large specs, without slowing the IDE, is the hard part. A broken `$ref` usually surfaces only when code generation or the docs build fails. This plugin adds Ctrl+Click / Ctrl+B go-to-definition for `$ref` values in JSON or YAML specs, resolved entirely against local files, and warns on any `$ref` that doesn't resolve.",
       "niche": "OpenAPI/Swagger Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/openapi-companion",
       "firstPublished": "2026-08-31"
@@ -1023,7 +1023,7 @@
       "xmlId": "dev.gaphunter.reactnativecompanion",
       "name": "React Native Companion",
       "pitch": "IntelliJ/WebStorm/PhpStorm plugin. Run React Native commands (`run-android`, `run-ios`, Metro) from a tool window without freezing the IDE.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews, not assumptions: the leading paid alternative in this space (React Native Console, ~430K downloads, $19-24/year) has a recent, severe, reproducible complaint — \"severely impacting IDE performance... frequently becomes unresponsive... thread dumps are required\" — plus older reports of buggy iOS simulator integration and unreliable buttons. The same vendor's own free tier is rated higher than their paid one, suggesting the problem is implementation quality in the paid tier's extra features, not something inherent to the feature set.",
+      "why": "Running `run-android`, `run-ios` or Metro from a terminal while the IDE is open means juggling windows, and running them inside the IDE only helps if the editor stays responsive while those long processes stream output. This plugin runs React Native commands from a tool window without freezing the IDE.",
       "niche": "React Native Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/react-native-companion",
       "firstPublished": "2026-08-27"
@@ -1059,7 +1059,7 @@
       "xmlId": "dev.gaphunter.refactorsimulator",
       "name": "Refactor Simulator",
       "pitch": "IntelliJ IDEA (Community + Ultimate) plugin. **Preview every refactoring before committing it.** Simulates a rename in an isolated, in-memory sandbox — using IntelliJ's own PSI, Find Usages, and refactoring processors, never a custom engine — and shows a full impact report, deterministic validation, and a native side-by-side diff before anything touches a real file.",
-      "why": "Most plugins in this catalog started from a documented backlog of real competitor reviews; this one did not. An evidence check on 2026-07-28 found no direct competitor with real, citable paid-tier complaints in this exact space: refactor previews already exist natively in IntelliJ, and the closest paid product I found (Parasoft Jtest) is an unrelated enterprise test-impact-analysis suite that runs tests *after* a change is applied, not a pre-commit simulation. This is an original idea, not validated by the market the way the review-driven plugins were: treat it accordingly.",
+      "why": "Before a large rename, the real question is what it will touch. This plugin simulates the rename in an isolated, in-memory sandbox, using IntelliJ's own PSI, Find Usages and refactoring processors, never a custom engine, and shows the full result before anything is committed. It is an original idea, so treat it as a new tool rather than a proven category.",
       "niche": "Refactoring Tools",
       "githubUrl": "https://github.com/GapHunterLabs/refactor-simulator",
       "firstPublished": "2026-08-27"
@@ -1068,7 +1068,7 @@
       "xmlId": "dev.gaphunter.regexnamedgroupcompanion",
       "name": "Regex Named Group Companion",
       "pitch": "IntelliJ-family plugin. Shows the name of every named group (`(?<year>\\d{4})`) inline, right on the line of any Java or Kotlin regex literal that has one — no need to open a separate tool window just to remember what a pattern's groups are called. A companion tool window (reusing Regex Preview Companion's own matching engine) lets you test a pattern against real sample text and see every named gro",
-      "why": "An original idea, not a port of an existing competitor. Before building it I confirmed that no plugin in JetBrains Marketplace does exactly this: the closest, \"Regex Tool\" (17,961 downloads), is a generic tester with nothing shown inline in the source code. It combines two techniques already proven in this catalog: walking the Java/Kotlin PSI and an `EditorCustomElementRenderer` inlay, plus a tool window. It is free.",
+      "why": "Remembering what each named group in a regex is called means reading the pattern again or opening a separate tester. This plugin shows the name of every named group inline, on the line of any Java or Kotlin regex literal, plus a tool window. It is free.",
       "niche": "Regex Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/regex-named-group-companion",
       "firstPublished": "2026-08-25"
@@ -1104,7 +1104,7 @@
       "xmlId": "dev.gaphunter.reviewcompanion",
       "name": "Review Companion",
       "pitch": "IntelliJ-family plugin. Local, rule-based code review hints for Java and Kotlin — no account, no rate limit, no cloud call.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews of Bito AI Code Reviews (~864K downloads, freemium), not assumptions:\n\n- \"Only 20 request per day for paid plan?\" — rate-limited even on a plan users already pay for.\n- \"DO NOT SUBSCRIBE! There is nothing free here, then you cannot close your account.\" — billing and cancellation friction.\n- \"It keeps asking for verification... It keeps sending a code.\" — broken auth flow blocking use entirely.",
+      "why": "Code review hints that depend on a cloud service come with an account, a rate limit and code leaving the machine. This plugin gives local, rule-based review hints for Java and Kotlin, so the common review comments are caught before a reviewer sees them: no account, no rate limit, no cloud call.",
       "niche": "Code Review",
       "githubUrl": "https://github.com/GapHunterLabs/review-companion",
       "firstPublished": "2026-08-31"
@@ -1176,7 +1176,7 @@
       "xmlId": "dev.gaphunter.spelinjectionsinkcompanion",
       "name": "SpEL Injection Sink Companion",
       "pitch": "Flags a Spring `ExpressionParser.parseExpression(...)` call whose argument is built from an HTTP endpoint parameter, or is a hardcoded constant referencing a dangerous `T(...)` type.",
-      "why": "CWE-917 (Expression Language Injection) -- the exact mechanism CVE-2022-22963 (Spring Cloud Function) exploited: an attacker's raw HTTP input becomes SpEL SOURCE TEXT, re-parsed and evaluated. Real competitors exist for the general category, stated honestly rather than claiming zero competition: CodeQL (batch/CI only, not inline IDE), Datadog Code Security (a real JetBrains plugin, but one rule among 500+ in an enterprise SAST requiring a Datadog account/ subscription), Qodana taint analysis (a real JetBrains plugin, requires a paid Ultimate Plus license -- does not run on Community Edition). ",
+      "why": "CWE-917 (Expression Language Injection), the mechanism CVE-2022-22963 (Spring Cloud Function) exploited: an attacker's raw HTTP input becomes SpEL source text, parsed and evaluated. Existing detectors for it run in CI scans or inside broad SAST suites, not as a focused inline check. This plugin flags a `parseExpression(...)` call whose argument is built from an HTTP endpoint parameter, or a hardcoded constant that references a dangerous `T(...)` type.",
       "niche": "SpEL Injection Detection",
       "githubUrl": "https://github.com/GapHunterLabs/spel-injection-sink-companion",
       "firstPublished": null
@@ -1185,7 +1185,7 @@
       "xmlId": "dev.gaphunter.spreadsheetcompanion",
       "name": "Spreadsheet Companion",
       "pitch": "IntelliJ-family plugin. Edit CSV/TSV files in a real table and view XLSX workbooks — without leaving the IDE, and without the plugin taking over your files.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews, not assumptions: the leading paid spreadsheet plugin in this space ($39/year, ~307K downloads) has 50% of its reviews at 3 stars or fewer, with paying users reporting that they cannot add or delete rows, cannot copy/paste cells, that the plugin forcibly takes over CSV files with no way to opt out, that its license prompt freezes the whole IDE, and that it corrupted XLSX files on save.",
+      "why": "CSV and TSV files are tables, but in the IDE they open as plain text, and editing them as a table usually means leaving the IDE. A table editor must also never take over files you want to keep editing as text. This plugin edits CSV and TSV in a real table and views XLSX workbooks inside the IDE, without taking over your files.",
       "niche": "CSV/XLSX Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/spreadsheet-companion",
       "firstPublished": "2026-08-06"
@@ -1194,7 +1194,7 @@
       "xmlId": "dev.gaphunter.sqlconcatenationcompanion",
       "name": "SQL String Concatenation Companion",
       "pitch": "IntelliJ-family plugin. Flags SQL queries built by **unparameterized string concatenation or interpolation** — the classic SQL-injection shape — across Java, Kotlin, and Python, and offers a real quick-fix toward parameterization. Deliberately narrow (not a full SAST scanner like Qodana): one specific pattern, near-zero configuration, tuned hard against false positives.",
-      "why": "An original idea, not a port of an existing competitor. Before building it I confirmed that no other plugin does exactly this: Qodana (968K downloads) is a full general-purpose SAST scanner, much heavier and broader than a single, zero-configuration pattern check. The check itself is a plain-text and regex scan of the source, the same principle behind the source scanners of `env-var-missing-companion` and `dockerfile-layer-size-companion`.",
+      "why": "SQL built by string concatenation or interpolation is the classic SQL-injection shape, and general-purpose SAST scanners that catch it are heavy and need setup. This plugin is a single, zero-configuration check across Java, Kotlin and Python, with a quick-fix toward parameterized queries.",
       "niche": "SQL Injection Detection",
       "githubUrl": "https://github.com/GapHunterLabs/sql-concatenation-companion",
       "firstPublished": "2026-08-31"
@@ -1239,7 +1239,7 @@
       "xmlId": "dev.gaphunter.testscaffoldcompanion",
       "name": "Test Scaffold Companion",
       "pitch": "IntelliJ-family plugin (IntelliJ IDEA, Android Studio, and any IntelliJ-based IDE that bundles the Java and Kotlin plugins). Generates a real, compiling JUnit test skeleton for a Java or Kotlin class — one empty test method per public method, with your project's own test framework detected and imported correctly.",
-      "why": "The free alternatives in this space have the same defect, reported by their own users: generated code that doesn't compile or a test that \"passes\" without asserting anything real. From those plugins' own JetBrains Marketplace reviews:\n\n- Squaretest: *\"I installed this app in a hope it will allow us to get our Unit test up to date but after generating a allot of useless, non working tests I have very little hope that this tool is of any use.\"*\n- TestMe: *\"No tests generated. Tests generated didn't pass at all...\"*\n- JUnitGenerator V2.0: abandoned since 2009–2010, incompatibility and encoding bugs never fixed.\n\nNone of the free competitors verify the code they generate before writing it to disk. This plugin does — every generated skeleton is parsed into an in-memory copy and checked for real syntax errors *before* it's ever offered as something to write. If it can't generate something safely, it says so with an honest `TODO` comment instead of handing you a broken test.",
+      "why": "Generated test code is only useful if it compiles and doesn't pretend to test something it doesn't: a skeleton that breaks the build costs more than writing it by hand. This plugin generates a JUnit skeleton for a Java or Kotlin class, one empty test method per public method, and checks every generated file for syntax errors in an in-memory copy before offering to write it. If it can't generate something safely, it says so with a TODO comment instead of handing you a broken test.",
       "niche": "Testing / Codegen",
       "githubUrl": "https://github.com/GapHunterLabs/test-scaffold-companion",
       "firstPublished": "2026-08-27"
@@ -1248,7 +1248,7 @@
       "xmlId": "dev.gaphunter.themecompanion",
       "name": "Theme Companion",
       "pitch": "IntelliJ-family plugin. A dark, high-contrast editor color scheme plus a folder-icon provider that keeps source/test/resource root icons showing up, always.",
-      "why": "Born from real evidence in JetBrains Marketplace reviews of a paid Monokai theme plugin (2.47M downloads, 85%+ of reviews at 3 stars or below), not assumptions:\n\n- Users who already paid still got purchase/license popups pushing them to the lifetime tier — \"Totally unacceptable,\" in their own words.\n- Directories marked as source or test roots stopped showing their icon after an update — \"Folders no longer have icons.\"\n- A UI redesign (\"Island Theme\") was forced on everyone with no setting to turn it off, drawing repeated complaints asking for an opt-out.\n- The Light variant of the theme was only available on some JetBrains IDEs and not others — inconsistent across the product line.\n- The free alternatives that exist have been unmaintained since 2019.",
+      "why": "Folder icons are how you tell source, test and resource roots apart at a glance, and they can disappear after a theme or IDE update. This plugin is a dark, high-contrast color scheme plus a folder-icon provider that keeps those root icons showing, always.",
       "niche": "Editor Theme",
       "githubUrl": "https://github.com/GapHunterLabs/theme-companion",
       "firstPublished": "2026-07-30"
@@ -1320,7 +1320,7 @@
       "xmlId": "dev.gaphunter.xsdcompanion",
       "name": "XSD Companion",
       "pitch": "IntelliJ-family plugin. Go-to-definition and a real structure tree for XSD/WSDL schemas split across multiple files.",
-      "why": "Multi-file schemas are where XSD/WSDL tooling tends to give up. The long-standing paid option in this niche, XSD / WSDL Visualizer (36,897 downloads, freemium), collected reviews saying so:\n\n- *\"Pretty useless tool, not recognizing correlations between multiple xsd files in same folder...\"* (June 2025)\n- *\"I need to visualize complex wsdl (xsd was splitted to more files) and this was not able to parse it.\"*\n- *\"Not optimized at all on big WSDL files as it is REALLY slow.\"*\n\nChecked again on 2026-09-22: 9 of its 13 reviews are 3 stars or fewer, and its 2026.1 release (March 2026) says \"Tree View now supports multi-file schemas\" and \"Single-file schemas are now free\" -- so those complaints are being worked on, and the comparison is dated on purpose rather than left to imply a current state.\n\nWhat this plugin does, regardless of that: the whole include/import graph, `.xsd` and `.wsdl` alike, free, with no network access.",
+      "why": "Multi-file schemas are the hard case for XSD and WSDL tooling: understanding one type means following `xs:include` and `xs:import` across files, and large WSDL files have to stay fast. This plugin adds go-to-definition and a structure tree over the whole include and import graph, `.xsd` and `.wsdl` alike, free and with no network access.",
       "niche": "XSD/WSDL Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/xsd-companion",
       "firstPublished": "2026-08-31"
