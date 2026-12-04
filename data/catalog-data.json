@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03 21:19:29 UTC",
+  "generatedAt": "2026-12-04 05:40:03 UTC",
   "totalPlugins": 147,
   "totalDownloads": 17072,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-11-27",
-      "totalDownloads": 15953
-    },
     {
       "date": "2026-11-28",
       "totalDownloads": 16013
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-03",
       "totalDownloads": 17072
+    },
+    {
+      "date": "2026-12-04",
+      "totalDownloads": 17072
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-03",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 29
-    },
-    {
-      "date": "2026-12-03",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 13
-    },
-    {
-      "date": "2026-12-03",
-      "type": "growth",
-      "name": "OpenAPI Companion",
-      "niche": "OpenAPI/Swagger Tooling",
-      "delta": 13
-    },
-    {
-      "date": "2026-12-03",
-      "type": "growth",
-      "name": "Highlight Companion",
-      "niche": "Code Complexity",
-      "delta": 12
-    },
-    {
-      "date": "2026-12-03",
-      "type": "growth",
-      "name": "Cert Companion",
-      "niche": "Certificates / X.509",
-      "delta": 12
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
