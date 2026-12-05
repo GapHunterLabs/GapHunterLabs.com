@@ -43454,16 +43454,16 @@
       "date": "2026-12-05",
       "plugins": {
         "dev.gaphunter.ansiblecompanion": {
-          "downloads": 447
+          "downloads": 448
         },
         "dev.gaphunter.apachehttpclientreusecompanion": {
-          "downloads": 93
+          "downloads": 94
         },
         "dev.gaphunter.apideprecationheadercompanion": {
           "downloads": 74
         },
         "dev.gaphunter.apisecuritycompanion": {
-          "downloads": 413
+          "downloads": 415
         },
         "dev.gaphunter.asyncselfinvocationcompanion": {
           "downloads": 73
@@ -43472,10 +43472,10 @@
           "downloads": 183
         },
         "dev.gaphunter.awss3publicaclsdkcompanion": {
-          "downloads": 133
+          "downloads": 134
         },
         "dev.gaphunter.awssdkclientreusecompanion": {
-          "downloads": 145
+          "downloads": 147
         },
         "dev.gaphunter.backgroundreadactionfreezecompanion": {
           "downloads": 109
@@ -43529,7 +43529,7 @@
           "downloads": 66
         },
         "dev.gaphunter.dependencyvulnerabilitycompanion": {
-          "downloads": 263
+          "downloads": 267
         },
         "dev.gaphunter.disposedprojectcallbackcompanion": {
           "downloads": 15
@@ -43538,7 +43538,7 @@
           "downloads": 147
         },
         "dev.gaphunter.dockerfilemissingusercompanion": {
-          "downloads": 95
+          "downloads": 96
         },
         "dev.gaphunter.dockerfileunusedstagecompanion": {
           "downloads": 125
@@ -43559,7 +43559,7 @@
           "downloads": 67
         },
         "dev.gaphunter.errorlenscompanion": {
-          "downloads": 159
+          "downloads": 162
         },
         "dev.gaphunter.exceptionescapechaincompanion": {
           "downloads": 65
@@ -43595,7 +43595,7 @@
           "downloads": 96
         },
         "dev.gaphunter.gradletaskgraphcompanion": {
-          "downloads": 91
+          "downloads": 92
         },
         "dev.gaphunter.graphqlcompanion": {
           "downloads": 120
@@ -43619,7 +43619,7 @@
           "downloads": 98
         },
         "dev.gaphunter.importcostcompanion": {
-          "downloads": 189
+          "downloads": 190
         },
         "dev.gaphunter.integeroverflowwideningcompanion": {
           "downloads": 61
@@ -43661,7 +43661,7 @@
           "downloads": 77
         },
         "dev.gaphunter.k6companion": {
-          "downloads": 145
+          "downloads": 146
         },
         "dev.gaphunter.k8slabelselectorexposurecompanion": {
           "downloads": 82
@@ -43673,13 +43673,13 @@
           "downloads": 88
         },
         "dev.gaphunter.kafkaprematureoffsetcommitcompanion": {
-          "downloads": 78
+          "downloads": 80
         },
         "dev.gaphunter.kafkaproducerreusecompanion": {
-          "downloads": 100
+          "downloads": 102
         },
         "dev.gaphunter.kafkatopicfeedbackloopcompanion": {
-          "downloads": 106
+          "downloads": 107
         },
         "dev.gaphunter.kafkatopicschemacompanion": {
           "downloads": 116
@@ -43709,7 +43709,7 @@
           "downloads": 133
         },
         "dev.gaphunter.mermaidcompanion": {
-          "downloads": 1747
+          "downloads": 1782
         },
         "dev.gaphunter.micrometertimersamplecompanion": {
           "downloads": 65
@@ -43733,19 +43733,19 @@
           "downloads": 117
         },
         "dev.gaphunter.nginxcompanion": {
-          "downloads": 124
+          "downloads": 125
         },
         "dev.gaphunter.npmpeerdependencycompanion": {
           "downloads": 83
         },
         "dev.gaphunter.objectmapperreusecompanion": {
-          "downloads": 57
+          "downloads": 59
         },
         "dev.gaphunter.okhttpclientreusecompanion": {
           "downloads": 61
         },
         "dev.gaphunter.openapicompanion": {
-          "downloads": 337
+          "downloads": 339
         },
         "dev.gaphunter.otelspannamingcompanion": {
           "downloads": 64
@@ -43793,7 +43793,7 @@
           "downloads": 54
         },
         "dev.gaphunter.reactnativecompanion": {
-          "downloads": 629
+          "downloads": 635
         },
         "dev.gaphunter.redislockmissingttlcompanion": {
           "downloads": 83
@@ -43823,7 +43823,7 @@
           "downloads": 105
         },
         "dev.gaphunter.rubygemfilegroupcompanion": {
-          "downloads": 91
+          "downloads": 93
         },
         "dev.gaphunter.rubynethttpreusecompanion": {
           "downloads": 65
