@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04 10:54:53 UTC",
+  "generatedAt": "2026-12-05 03:17:51 UTC",
   "totalPlugins": 147,
   "totalDownloads": 17189,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-11-28",
-      "totalDownloads": 16013
-    },
     {
       "date": "2026-11-29",
       "totalDownloads": 16073
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-04",
       "totalDownloads": 17189
+    },
+    {
+      "date": "2026-12-05",
+      "totalDownloads": 17189
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-04",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 88
-    },
-    {
-      "date": "2026-12-04",
-      "type": "growth",
-      "name": "OpenAPI Companion",
-      "niche": "OpenAPI/Swagger Tooling",
-      "delta": 6
-    },
-    {
-      "date": "2026-12-04",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 4
-    },
-    {
-      "date": "2026-12-04",
-      "type": "growth",
-      "name": "Format Converter Companion",
-      "niche": "Data Format Conversion",
-      "delta": 3
-    },
-    {
-      "date": "2026-12-04",
-      "type": "growth",
-      "name": "Test Scaffold Companion",
-      "niche": "Testing / Codegen",
-      "delta": 2
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
