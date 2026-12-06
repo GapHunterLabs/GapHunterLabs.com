@@ -58,6 +58,17 @@ class FingerprintTest(unittest.TestCase):
         self.assertSameDate(page("<p>1,234 downloads. Data as of 2026-11-30. Version 0.5.1</p>"),
                             page("<p>98,765 downloads. Data as of 2026-12-06. Version 12.0.10</p>"))
 
+    def test_a_count_that_crosses_a_thousand_does_not_count(self):
+        # found by simulating the daily data refresh: 285 -> 12,630 moved 76 pages before the separators were folded in
+        for before, after in (("285", "12,630"), ("285", "12.630"), ("999", "1,000,000"), ("7", "12\u00a0630"),
+                              ("7", "12\u202f630"), ("0.5", "12.0.10")):
+            with self.subTest(before=before, after=after):
+                self.assertSameDate(page("<p>%s downloads</p>" % before), page("<p>%s downloads</p>" % after))
+
+    def test_separators_outside_a_number_still_count(self):
+        self.assertMoved(page("<p>a, b</p>"), page("<p>a. b</p>"))
+        self.assertMoved(page("<p>3 apps</p>"), page("<p>3, apps</p>"))
+
     def test_scripts_styles_svg_templates_and_comments_do_not_count(self):
         self.assertSameDate(page("<p>Text</p><script>var a=1</script><style>p{}</style><svg><text>A</text></svg>"),
                             page("<p>Text</p><script>var a=2</script><style>a{}</style><svg><text>B</text></svg>"

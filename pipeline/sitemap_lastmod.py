@@ -12,7 +12,8 @@ when its template did. A lastmod that does not follow the content teaches Google
 How the date is decided:
   - fingerprint = sha256 of the page's visible text: its <title>, its meta description and its <main>, without
     <script>, <style>, <svg>, <template>, comments, tags or attributes (so ?v= hashes and URLs do not count), with HTML
-    entities decoded, every run of digits replaced by "#" (download counts, install counts, snapshot dates and versions
+    entities decoded, every number (with its separators) replaced by "#" (download counts, install counts, snapshot
+    dates and versions
     are refreshed twice a day and are not a content change) and whitespace collapsed;
   - same fingerprint as the one stored for that URL in _review/page_lastmod.json -> keeps the stored date;
   - different fingerprint, or a URL the store does not have yet -> today;
@@ -55,7 +56,9 @@ TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S | re.I)
 DESC_RE = re.compile(r'<meta name="description" content="([^"]*)"', re.I)
 DROP_RE = re.compile(r"<(script|style|svg|template)\b[^>]*>.*?</\1\s*>|<!--.*?-->", re.S | re.I)
 TAG_RE = re.compile(r"<[^>]+>")
-DIGITS_RE = re.compile(r"\d+")
+# a whole number, with its thousands or decimal separators (12,630 in English, 12.630 in Spanish, 0.5.1): "285" and
+# "12,630" are the same "#", or a count that crosses a thousand would move the date
+DIGITS_RE = re.compile(r"\d+(?:[.,\u00a0\u202f]\d+)*")
 SPACE_RE = re.compile(r"\s+")
 
 
