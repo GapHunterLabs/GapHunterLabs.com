@@ -206,6 +206,30 @@ test('catalog: platform tabs switch panels and keep the VS Code blue', async ({ 
   equal(await b.evaluate("document.getElementById('vsxSection').hidden"), true, 'VS Code panel hidden');
 });
 
+// 2026-12-06 (Search Console): each platform has its own page; the tab writes that page's path, not ?platform=.
+test('catalog: each platform has its own page, and the tabs write its path', async ({ b, base }) => {
+  await b.navigate(base + '/catalog/?category=devops');
+  await b.evaluate("document.querySelector('.platform-tab[data-platform=vscode]').click()");
+  await delay(300);
+  equal(await b.evaluate('location.pathname + location.search'), '/catalog/vscode/?category=devops', 'tab writes the VS Code path, keeps other parameters');
+  await b.evaluate("document.querySelector('.platform-tab[data-platform=jetbrains]').click()");
+  await delay(300);
+  equal(await b.evaluate('location.pathname'), '/catalog/', 'JetBrains tab writes /catalog/');
+  for (const [path, key, panel, grid] of [
+    ['/catalog/vscode/', 'vscode', 'vsxSection', 'vsxGrid'], ['/es/catalogo/vscode/', 'vscode', 'vsxSection', 'vsxGrid'],
+    ['/catalog/atlassian/', 'atlassian', 'atlassianSection', 'atlassianGrid'],
+    ['/es/catalogo/atlassian/', 'atlassian', 'atlassianSection', 'atlassianGrid']]) {
+    await b.navigate(base + path);
+    equal(await b.evaluate("document.querySelectorAll('.platform-panel').length"), 1, path + ': only its own panel');
+    equal(await b.evaluate("document.getElementById('" + panel + "').hidden"), false, path + ': panel shown');
+    equal(await b.evaluate("document.querySelector('.platform-tab[aria-current=page]').dataset.platform"), key, path + ': current link');
+    equal(await b.evaluate("document.querySelectorAll('[role=tab],[role=tablist]').length"), 0, path + ': links, not tabs');
+    assert((await b.evaluate("document.querySelectorAll('#" + grid + " > a:not([hidden])').length")) > 0, path + ': cards shown');
+  }
+  await b.navigate(base + '/catalog/?platform=vscode');
+  equal(await b.evaluate("document.getElementById('vsxSection').hidden"), false, 'old ?platform=vscode links still open the VS Code panel');
+});
+
 test('catalog and home keep working when /data/*.json is unreachable', async ({ b, base }) => {
   await b.send('Network.enable');
   await b.send('Network.setBlockedURLs', { urls: ['*/data/*.json'] });

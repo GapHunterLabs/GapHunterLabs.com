@@ -181,7 +181,7 @@ jobs:
           # 2026-11-09: js/contact.js and writing (the Blog feeds) can also be rebuilt by regenerate.py, and the VS
           # Code data is refreshed by this job too.
           TRACKED=(data/catalog-data.json data/vscode-catalog-data.json css/plugin.css js/slug-shim.js sitemap.xml
-            _review/plugin_lastmod.json pipeline/catalog_daily_history.json
+            _review/plugin_lastmod.json _review/page_lastmod.json pipeline/catalog_daily_history.json
             pipeline/catalog_latest_data.json es feed.xml writing ':(glob)**/*.html'
             js/search-data.js js/site-search.js js/site-chrome.js js/contact.js)
           git add -A -- "${TRACKED[@]}"

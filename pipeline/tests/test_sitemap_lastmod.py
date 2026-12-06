@@ -1,0 +1,232 @@
+"""Tests for pipeline/sitemap_lastmod.py: the <lastmod> of a URL moves with its visible text and nothing else.
+
+    python -m unittest discover -s pipeline/tests -v
+"""
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import regenerate as R  # noqa: E402
+import sitemap_lastmod as L  # noqa: E402
+
+ROOT = L.ROOT
+S = L.SITE
+OLD, TODAY = "2026-10-01", "2026-12-06"
+
+
+def page(main="<p>Text</p>", title="Title", desc="Description", head_extra="", body_extra=""):
+    return ('<!DOCTYPE html><html><head><title>%s</title><meta name="description" content="%s">%s</head>'
+            '<body><header>Nav</header><main class="wrap">%s</main>%s<footer>Footer 2026</footer></body></html>'
+            % (title, desc, head_extra, main, body_extra))
+
+
+def sitemap(*locs):
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>\n  </url>\n" % (l, OLD) for l in locs)
+            + "</urlset>\n")
+
+
+def run(pages, store, today=TODAY):
+    """pages: {loc: html}; store: {loc: html of the stored version} -> {loc: new lastmod}."""
+    stored = {loc: {"fingerprint": L.fingerprint(h, loc), "lastmod": OLD} for loc, h in store.items()}
+    entries = [(loc, OLD) for loc in pages]
+    new_entries, new_store = L.decide(entries, stored, today, lambda loc: pages[loc])
+    return dict(new_entries), new_store
+
+
+class FingerprintTest(unittest.TestCase):
+    def assertSameDate(self, before, after):
+        dates, _ = run({S + "/a/": after}, {S + "/a/": before})
+        self.assertEqual(dates[S + "/a/"], OLD)
+
+    def assertMoved(self, before, after):
+        dates, _ = run({S + "/a/": after}, {S + "/a/": before})
+        self.assertEqual(dates[S + "/a/"], TODAY)
+
+    def test_identical_page_keeps_its_date(self):
+        self.assertSameDate(page(), page())
+
+    def test_asset_hash_and_attributes_do_not_count(self):
+        self.assertSameDate(page('<p><a href="/x/?v=aaaa1111" class="a">Text</a></p>'),
+                            page('<p><a href="/y/?v=bbbb2222" class="b" data-x="1">Text</a></p>'))
+
+    def test_live_metrics_dates_and_versions_do_not_count(self):
+        self.assertSameDate(page("<p>1,234 downloads. Data as of 2026-11-30. Version 0.5.1</p>"),
+                            page("<p>98,765 downloads. Data as of 2026-12-06. Version 12.0.10</p>"))
+
+    def test_scripts_styles_svg_templates_and_comments_do_not_count(self):
+        self.assertSameDate(page("<p>Text</p><script>var a=1</script><style>p{}</style><svg><text>A</text></svg>"),
+                            page("<p>Text</p><script>var a=2</script><style>a{}</style><svg><text>B</text></svg>"
+                                 "<!-- note --><template><b>x</b></template>"))
+
+    def test_json_ld_outside_main_does_not_count(self):
+        self.assertSameDate(page(head_extra='<script type="application/ld+json">{"n":1}</script>'),
+                            page(head_extra='<script type="application/ld+json">{"n":"changed"}</script>'))
+
+    def test_header_and_footer_do_not_count(self):
+        self.assertSameDate(page(body_extra="<aside>A</aside>"), page(body_extra="<aside>B</aside>"))
+
+    def test_entities_and_whitespace_are_normalized(self):
+        self.assertSameDate(page("<p>Tom &amp; Jerry</p>"), page("<p>Tom   &#38;\n Jerry</p>"))
+
+    def test_changed_text_moves_the_date(self):
+        self.assertMoved(page("<p>Text</p>"), page("<p>Text, now longer</p>"))
+
+    def test_changed_title_moves_the_date(self):
+        self.assertMoved(page(title="Old"), page(title="New"))
+
+    def test_changed_description_moves_the_date(self):
+        self.assertMoved(page(desc="Old"), page(desc="New"))
+
+    def test_shortest_text_change_moves_the_date(self):
+        # one letter, at the boundary of what the normalization keeps
+        self.assertMoved(page("<p>a</p>"), page("<p>b</p>"))
+
+    def test_a_number_that_appears_or_disappears_moves_the_date(self):
+        # "#" replaces a run of digits, it does not erase it: a number added to a sentence is a text change
+        self.assertMoved(page("<p>plugins</p>"), page("<p>3 plugins</p>"))
+
+    def test_a_tag_between_words_still_separates_them(self):
+        self.assertMoved(page("<p>ab</p>"), page("<p>a</p><p>b</p>"))
+
+
+class DecideTest(unittest.TestCase):
+    def test_new_url_gets_today(self):
+        dates, store = run({S + "/new/": page()}, {})
+        self.assertEqual(dates[S + "/new/"], TODAY)
+        self.assertEqual(store[S + "/new/"]["lastmod"], TODAY)
+
+    def test_removed_url_leaves_the_store(self):
+        _, store = run({S + "/a/": page()}, {S + "/a/": page(), S + "/gone/": page()})
+        self.assertEqual(sorted(store), [S + "/a/"])
+
+    def test_page_without_main_names_the_url(self):
+        with self.assertRaises(L.LastmodError) as cm:
+            run({S + "/a/": "<html><title>x</title><body>no main</body></html>"}, {})
+        self.assertIn(S + "/a/", str(cm.exception))
+
+    def test_empty_page_fails(self):
+        with self.assertRaises(L.LastmodError):
+            run({S + "/a/": ""}, {})
+
+    def test_malformed_today_fails(self):
+        for bad in ("", "06-12-2026", "2026-12-6", "today", None):
+            with self.subTest(today=bad), self.assertRaises((L.LastmodError, TypeError)):
+                run({S + "/a/": page()}, {}, today=bad)
+
+    def test_round_trip_through_the_store_file_changes_nothing(self):
+        pages = {S + "/a/": page("<p>A</p>"), S + "/b/": page("<p>B</p>")}
+        entries = [(loc, OLD) for loc in pages]
+        first, store = L.decide(entries, {}, TODAY, lambda loc: pages[loc])
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "store.json"
+            f.write_text(L.store_text(store), encoding="utf-8")
+            second, store2 = L.decide(first, L.read_store(f), "2027-01-01", lambda loc: pages[loc])
+        self.assertEqual(second, first)
+        self.assertEqual(store2, store)
+
+
+class StoreTest(unittest.TestCase):
+    def read(self, text):
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "page_lastmod.json"
+            if text is not None:
+                f.write_text(text, encoding="utf-8")
+            return L.read_store(f)
+
+    def test_missing_store_fails_and_points_to_seed(self):
+        with self.assertRaises(L.LastmodError) as cm:
+            self.read(None)
+        self.assertIn("--seed", str(cm.exception))
+
+    def test_empty_and_blank_store_fail(self):
+        for text in ("", "  \n"):
+            with self.subTest(text=text), self.assertRaises(L.LastmodError):
+                self.read(text)
+
+    def test_corrupt_store_fails(self):
+        for text in ("{", "not json", '{"a": }'):
+            with self.subTest(text=text), self.assertRaises(L.LastmodError):
+                self.read(text)
+
+    def test_store_of_the_wrong_type_fails(self):
+        for text in ("[]", '"x"', "1", "null"):
+            with self.subTest(text=text), self.assertRaises(L.LastmodError):
+                self.read(text)
+
+    def test_bad_records_name_the_url(self):
+        for rec in ('"x"', "{}", '{"fingerprint": "f"}', '{"lastmod": "2026-12-06"}',
+                    '{"fingerprint": 1, "lastmod": "2026-12-06"}', '{"fingerprint": "f", "lastmod": "yesterday"}'):
+            with self.subTest(rec=rec), self.assertRaises(L.LastmodError) as cm:
+                self.read('{"%s/a/": %s}' % (S, rec))
+            self.assertIn(S + "/a/", str(cm.exception))
+
+    def test_empty_object_is_a_valid_store(self):
+        self.assertEqual(self.read("{}"), {})
+
+
+class SitemapTest(unittest.TestCase):
+    def test_only_the_dates_change_and_the_order_stays(self):
+        text = sitemap(S + "/", S + "/b/", S + "/a/")
+        out = L.write_sitemap_text(text, [(S + "/", "2026-12-01"), (S + "/b/", "2026-12-02"), (S + "/a/", "2026-12-03")])
+        self.assertEqual(re.findall(r"<loc>([^<]+)</loc>", out), [S + "/", S + "/b/", S + "/a/"])
+        self.assertEqual(re.findall(r"<lastmod>([^<]+)</lastmod>", out), ["2026-12-01", "2026-12-02", "2026-12-03"])
+        self.assertEqual(re.sub(r"<lastmod>[^<]+</lastmod>", "", out), re.sub(r"<lastmod>[^<]+</lastmod>", "", text))
+
+    def test_empty_sitemap_fails(self):
+        with self.assertRaises(L.LastmodError):
+            L.read_sitemap(sitemap())
+
+    def test_url_without_lastmod_fails(self):
+        text = sitemap(S + "/a/").replace("</urlset>", "  <url>\n    <loc>%s/b/</loc>\n  </url>\n</urlset>" % S)
+        with self.assertRaises(L.LastmodError):
+            L.read_sitemap(text)
+
+    def test_repeated_loc_fails(self):
+        with self.assertRaises(L.LastmodError):
+            L.read_sitemap(sitemap(S + "/a/", S + "/a/"))
+
+    def test_loc_must_be_a_clean_url_of_this_site(self):
+        for loc in ("https://example.com/a/", "http://gaphunterlabs.com/a/", S + "/a", S + "/a/?x=1", S + "/a/#top",
+                    S + "/a.html", S):
+            with self.subTest(loc=loc), self.assertRaises(L.LastmodError):
+                L.file_for(loc)
+
+    def test_loc_maps_to_its_index_file(self):
+        self.assertEqual(L.file_for(S + "/", Path("R")), Path("R") / "index.html")
+        self.assertEqual(L.file_for(S + "/es/catalogo/vscode/", Path("R")),
+                         Path("R") / "es" / "catalogo" / "vscode" / "index.html")
+
+    def test_loc_without_built_page_names_it(self):
+        with self.assertRaises(L.LastmodError) as cm:
+            L.built_page(S + "/this-page-does-not-exist-2026/")
+        self.assertIn("this-page-does-not-exist-2026", str(cm.exception))
+
+
+class SiteTest(unittest.TestCase):
+    def test_the_committed_sitemap_and_store_agree(self):
+        text = L.SITEMAP.read_text(encoding="utf-8")
+        entries = L.read_sitemap(text)
+        store = L.read_store()
+        self.assertEqual(sorted(loc for loc, _ in entries), sorted(store))
+        for loc, lastmod in entries:
+            self.assertEqual(lastmod, store[loc]["lastmod"], loc)
+
+    def test_it_runs_after_every_sitemap_writer_and_before_the_asset_hashes(self):
+        order = [s[0] for s in R.STEPS]
+        i = order.index("sitemap_lastmod.py")
+        for writer in ("build_plugin_pages.py", "build_i18n.py", "build_search_index.py"):
+            self.assertLess(order.index(writer), i, writer)
+        self.assertEqual(order[-1], "version_assets.py")
+
+    def test_the_catalog_workflow_commits_the_store(self):
+        wf = (ROOT / ".github" / "workflows" / "update-catalog.yml").read_text(encoding="utf-8")
+        self.assertIn("_review/page_lastmod.json", wf)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -714,7 +714,7 @@ def translate_jsonld_text(text, table):
             return um.group(1) + SITE + es + frag + '"'
         block = re.sub(r'("(?:url|@id)":\s*")(https://[^"#]+)(#[^"]*)?"', url_sub, block)
 
-        # A breadcrumb "item" goes to the Spanish page, home included (/es/), and keeps its query (?platform=vscode).
+        # A breadcrumb "item" goes to the Spanish page, home included (/es/), and keeps its query, if any.
         def item_sub(im):
             url = im.group(2)
             if not url.startswith(SITE):

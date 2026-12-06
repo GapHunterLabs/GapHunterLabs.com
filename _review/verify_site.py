@@ -284,7 +284,7 @@ def _tabs(env: Env):
             eq(p.locator(".platform-tab[data-platform=vscode]").get_attribute("aria-selected"), "true", "VS Code tab selected")
             eq(color("vscode"), blue, "VS Code icon color when selected (%s)" % theme)
             expect(p.locator("#vsxSection").is_visible() and not p.locator("#jetbrains").is_visible(), "panels should switch")
-            expect("platform=vscode" in p.url, "the URL should record the platform: " + p.url)
+            expect(p.url.split("?")[0].endswith("/catalog/vscode/"), "the URL should become the VS Code page: " + p.url)
             expect(p.locator("#vsxGrid > *:not([hidden])").count() > 0, "no VS Code cards are visible")
             env.shot(p, "catalog-vscode-" + theme)
             # Atlassian: official neutral before, brand blue (light) or inverse white (dark) when selected (see css/catalog.css).
@@ -294,16 +294,46 @@ def _tabs(env: Env):
             eq(p.locator(".platform-tab[data-platform=atlassian]").get_attribute("aria-selected"), "true", "Atlassian tab selected")
             eq(color("atlassian"), "rgb(255, 255, 255)" if theme == "dark" else "rgb(24, 104, 219)", "Atlassian icon color when selected (%s)" % theme)
             expect(p.locator("#atlassianSection").is_visible() and not p.locator("#vsxSection").is_visible(), "the Atlassian panel should replace the VS Code one")
-            expect("platform=atlassian" in p.url, "the URL should record the platform: " + p.url)
+            expect(p.url.split("?")[0].endswith("/catalog/atlassian/"), "the URL should become the Atlassian page: " + p.url)
             eq(p.locator(".platform-tab[data-platform=atlassian] svg path").count(), 1, "the Atlassian tab icon is a single logomark path")
             env.shot(p, "catalog-atlassian-" + theme)
 
 
-@check("catalog", "opening ?platform=vscode shows the VS Code panel")
+@check("catalog", "opening ?platform=vscode (old shared links) shows the VS Code panel")
 def _tab_url(env: Env):
     with env.page() as p:
         env.go(p, "/catalog/?platform=vscode")
         expect(p.locator("#vsxSection").is_visible(), "VS Code panel should be open from the URL")
+        env.go(p, "/catalog/?platform=eclipse")
+        expect(p.locator("#jetbrains").is_visible(), "an unknown platform falls back to JetBrains")
+
+
+def _platform_page_checks(lang):
+    base = "/es/catalogo/" if lang == "es" else "/catalog/"
+
+    @check("catalog", "platform pages: own panel, current link, search, way back [%s]" % lang)
+    def _platform_pages(env: Env):
+        for key, panel, search in (("vscode", "#vsxSection", "#vsxSearch"), ("atlassian", "#atlassianSection", "#atlassianSearch")):
+            with env.page() as p:
+                env.go(p, base + key + "/")
+                expect(p.locator(panel).is_visible(), "%s panel visible on its own page" % key)
+                eq(p.locator(".platform-panel").count(), 1, "only the %s panel is on its page" % key)
+                eq(p.locator(".platform-tab[aria-current=page]").get_attribute("data-platform"), key, "current platform link")
+                eq(p.locator("[role=tab], [role=tablist]").count(), 0, "plain links, not a tab list")
+                cards = p.locator(panel + " .plugin-grid > a:not([hidden])").count()
+                expect(cards >= 1, "%s cards visible" % key)
+                p.fill(search, "zzzz-no-such-extension")
+                p.wait_for_timeout(300)
+                eq(p.locator(panel + " .plugin-grid > a:not([hidden])").count(), 0, "search filters the %s cards" % key)
+                eq(p.rec.errors, [], "uncaught page errors on the %s page" % key)
+                p.locator(".platform-tab[data-platform=jetbrains]").click()
+                p.wait_for_load_state("networkidle")
+                expect(p.url.split("?")[0].endswith(base), "the JetBrains link goes back to the catalog: " + p.url)
+                expect(p.locator("#jetbrains").is_visible(), "the JetBrains panel is shown back on the catalog")
+
+
+for _lang in ("en", "es"):
+    _platform_page_checks(_lang)
 
 
 # 2026-11-09: the home checks moved to _review/site-behavior.test.js, which runs in CI ('home: hero, profile card, figures, investigations, tools, stack').

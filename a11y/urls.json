@@ -3,6 +3,8 @@
   "paths": [
     "/",
     "/catalog/",
+    "/catalog/vscode/",
+    "/catalog/atlassian/",
     "/catalog/ansible-companion/",
     "/methodology/",
     "/writing/",
@@ -24,6 +26,8 @@
     "/engineering-evidence/third-party-plugin-audits/",
     "/es/",
     "/es/catalogo/",
+    "/es/catalogo/vscode/",
+    "/es/catalogo/atlassian/",
     "/es/catalogo/ansible-companion/",
     "/es/metodologia/",
     "/es/escritos/",

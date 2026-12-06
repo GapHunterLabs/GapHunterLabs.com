@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://gaphunterlabs.com"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 from site_config import OG_VERSION  # noqa: E402  (version of the og:image URLs)
+from platform_pages import PLATFORMS  # noqa: E402  (/catalog/vscode/ and /catalog/atlassian/ are not plugin pages)
 MIN_WORDS = 110          # contenido real en el HTML crudo, sin JS
 TITLE_MAX = 70
 DESC_MAX = 160
@@ -91,6 +92,58 @@ def check_home(home_text: str) -> None:
             fail("index.html", "herramienta destacada con href no canonico: %s" % tool_href)
 
 
+BREADCRUMB_SKIP = ("pipeline/", "_review/", "a11y/", "node_modules/")
+
+
+def breadcrumb_problems(rel: str, page_html: str) -> list:
+    """Problems of the BreadcrumbList items of one page (rel: its path from the site root, for the messages)."""
+    out = []
+    for raw in re.findall(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', page_html, re.S):
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError:
+            continue  # an invalid block is reported by the page's own checks
+        nodes = data.get("@graph", [data]) if isinstance(data, dict) else data if isinstance(data, list) else []
+        stack = list(nodes)
+        while stack:
+            node = stack.pop()
+            if isinstance(node, list):
+                stack.extend(node)
+                continue
+            if not isinstance(node, dict):
+                continue
+            stack.extend(v for v in node.values() if isinstance(v, (dict, list)))
+            if node.get("@type") != "BreadcrumbList":
+                continue
+            for el in node.get("itemListElement", []):
+                item = el.get("item") if isinstance(el, dict) else None
+                if item is None:
+                    continue  # the last crumb (the page itself) may omit it
+                if not isinstance(item, str) or not item.startswith(SITE + "/"):
+                    out.append("%s: miga fuera del sitio: %r" % (rel, item))
+                    continue
+                path = item[len(SITE):]
+                if "?" in path or "#" in path:
+                    out.append("%s: miga con parametros o ancla (Google la indexa aparte): %s" % (rel, item))
+                    continue
+                if not path.endswith("/"):
+                    out.append("%s: miga sin barra final: %s" % (rel, item))
+                    continue
+                target = ROOT / path.strip("/") / "index.html" if path.strip("/") else ROOT / "index.html"
+                if not target.exists():
+                    out.append("%s: miga a una pagina que no existe: %s" % (rel, item))
+    return out
+
+
+def check_breadcrumbs() -> None:
+    for f in sorted(ROOT.rglob("*.html")):
+        rel = f.relative_to(ROOT).as_posix()
+        if rel.startswith(BREADCRUMB_SKIP) or "/node_modules/" in rel:
+            continue
+        for problem in breadcrumb_problems(rel, f.read_text(encoding="utf-8", errors="replace")):
+            fail("migas", problem)
+
+
 def main() -> int:
     data = json.loads((ROOT / "data" / "catalog-data.json").read_text(encoding="utf-8"))
     plugins = data["plugins"]
@@ -104,8 +157,12 @@ def main() -> int:
         fail("data", "totalPlugins=%s pero hay %d plugins" % (data.get("totalPlugins"), len(plugins)))
 
     # ---- 1. una ficha por plugin, y ninguna de mas ------------------------
+    platform_dirs = {cfg["folder"] for cfg in PLATFORMS.values()}
     present = {d.name for d in (ROOT / "catalog").iterdir()
-               if d.is_dir() and (d / "index.html").exists()}
+               if d.is_dir() and (d / "index.html").exists() and d.name not in platform_dirs}
+    for folder in sorted(platform_dirs):
+        if folder in slugs:
+            fail("fichas", "el plugin %r choca con la pagina de plataforma /catalog/%s/" % (folder, folder))
     missing = sorted(set(slugs) - present)
     orphan = sorted(present - set(slugs))
     if missing:
@@ -424,6 +481,12 @@ def main() -> int:
         d = meta_of(ptext, "name", "description") or ""
         if re.search(r"\]\(|\*\*|`", d):
             fail("catalog/%s/" % slug, "la description arrastra sintaxis markdown cruda: %r" % d[:80])
+
+    # ---- 9. migas JSON-LD de todo el sitio (2026-12-06) -----------------------
+    # Search Console: the VS Code and Atlassian plugin pages named /catalog/?platform=vscode as their breadcrumb parent,
+    # a URL whose canonical is /catalog/, and Google indexed it as a page of its own. Every breadcrumb "item" is a
+    # clean URL of this site that exists as a page.
+    check_breadcrumbs()
 
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
     if "Sitemap: %s/sitemap.xml" % SITE not in robots:
