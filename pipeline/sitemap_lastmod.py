@@ -13,8 +13,9 @@ How the date is decided:
   - fingerprint = sha256 of the page's visible text: its <title>, its meta description and its <main>, without
     <script>, <style>, <svg>, <template>, comments, tags or attributes (so ?v= hashes and URLs do not count), with HTML
     entities decoded, every number (with its separators) replaced by "#" (download counts, install counts, snapshot
-    dates and versions
-    are refreshed twice a day and are not a content change) and whitespace collapsed;
+    dates and versions are refreshed twice a day and are not a content change), count nouns without their plural,
+    whitespace collapsed, grid cards counted as a set (their order follows the downloads) and the related-plugin cards
+    of a plugin page left out (they describe other pages);
   - same fingerprint as the one stored for that URL in _review/page_lastmod.json -> keeps the stored date;
   - different fingerprint, or a URL the store does not have yet -> today;
   - a URL that left the sitemap leaves the store.
@@ -60,11 +61,26 @@ TAG_RE = re.compile(r"<[^>]+>")
 # "12,630" are the same "#", or a count that crosses a thousand would move the date
 DIGITS_RE = re.compile(r"\d+(?:[.,\u00a0\u202f]\d+)*")
 SPACE_RE = re.compile(r"\s+")
-# Plugin cards (catalog grid, related plugins, VS Code and Atlassian cards) are sorted by downloads, which change twice a
-# day: a card moving up a place is not new content. They count as a set, so adding, removing or editing a card still
-# moves the date, and reordering them does not. Found by simulating the daily data refresh: one plugin's downloads
-# going up moved 72 pages through the related-plugins order alone.
-CARD_RE = re.compile(r'<a\b[^>]*\bclass="[^"]*\b(?:plugin-card|rel-card|vsx-card)\b[^"]*"[^>]*>.*?</a>', re.S)
+# Found by simulating the twice-daily data refresh (only downloads and installs changing):
+#  - the grids of the catalog and of the platform pages are sorted by downloads: a card moving up a place is not new
+#    content. Their cards count as a set, so adding, removing or editing a card still moves the date;
+#  - the "related" cards of a plugin page are the top few other plugins by downloads: they describe other pages and
+#    their order and membership follow the counts, so they are left out of that plugin page's fingerprint;
+#  - "1 install" becoming "3 installs" is a count, not a text change: the count nouns lose their plural.
+CARD_RE = re.compile(r'<a\b[^>]*\bclass="[^"]*\b(?:plugin-card|vsx-card)\b[^"]*"[^>]*>.*?</a>', re.S)
+RELATED_RE = re.compile(r'<a\b[^>]*\bclass="[^"]*\brel-card\b[^"]*"[^>]*>.*?</a>', re.S)
+COUNT_NOUNS = (("installs?", "install"), ("downloads?", "download"), ("extensions?", "extension"), ("apps?", "app"),
+               ("plugins?", "plugin"), ("instalaci(?:ón|ones)", "instalación"), ("descargas?", "descarga"),
+               ("extensi(?:ón|ones)", "extensión"))
+COUNT_RE = re.compile(r"# (%s)\b" % "|".join(p for p, _ in COUNT_NOUNS), re.I)
+
+
+def _count_noun(m) -> str:
+    word = m.group(1)
+    for pattern, base in COUNT_NOUNS:
+        if re.fullmatch(pattern, word, re.I):
+            return "# " + base
+    return m.group(0)
 
 
 class LastmodError(Exception):
@@ -72,9 +88,10 @@ class LastmodError(Exception):
 
 
 def _normalize(fragment: str) -> str:
-    text = TAG_RE.sub(" ", DROP_RE.sub(" ", fragment))
-    text = DIGITS_RE.sub("#", htmllib.unescape(text))
-    return SPACE_RE.sub(" ", text).strip()
+    """fragment: text already without <script>, <style>, <svg>, <template> and comments (see visible_text)."""
+    text = TAG_RE.sub(" ", fragment)
+    text = SPACE_RE.sub(" ", DIGITS_RE.sub("#", htmllib.unescape(text))).strip()
+    return COUNT_RE.sub(_count_noun, text)
 
 
 def visible_text(page: str, where: str) -> str:
@@ -84,11 +101,12 @@ def visible_text(page: str, where: str) -> str:
     parts = []
     t = TITLE_RE.search(page)
     if t:
-        parts.append(t.group(1))
+        parts.append(DROP_RE.sub(" ", t.group(1)))
     d = DESC_RE.search(page)
     if d:
         parts.append(d.group(1))
-    main = DROP_RE.sub(" ", m.group(1))
+    # dropped first, so a card inside a <template> or a <script> is neither text nor a card
+    main = RELATED_RE.sub(" ", DROP_RE.sub(" ", m.group(1)))
     cards = sorted(_normalize(c.group(0)) for c in CARD_RE.finditer(main))
     parts.append(CARD_RE.sub(" ", main))
     text = _normalize("\n".join(parts))

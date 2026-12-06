@@ -1,38 +1,38 @@
 {
  "https://gaphunterlabs.com/": {
-  "fingerprint": "806d946c65670b2a4985",
+  "fingerprint": "da2f52f228a9a432a81b",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/": {
-  "fingerprint": "4cb5172b4db0587f8870",
+  "fingerprint": "2bf30941573efa36d8f2",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/catalog/ansible-companion/": {
-  "fingerprint": "96bf3c75719719fa9155",
-  "lastmod": "2026-12-01"
+  "fingerprint": "166beb280681ec58e3f4",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/apache-httpclient-reuse-companion/": {
-  "fingerprint": "ad1f42a25b103c13df5a",
-  "lastmod": "2026-12-01"
+  "fingerprint": "d35275fbd80f5108264b",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/api-deprecation-header-companion/": {
-  "fingerprint": "a64744ceebb393deaeea",
+  "fingerprint": "f5c5ffa50efe302ff498",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/api-security-companion/": {
-  "fingerprint": "01bf49e9c8628635b301",
+  "fingerprint": "c4bb01a64a6d2727afc7",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/async-self-invocation-companion/": {
-  "fingerprint": "9b7508b0014113ffc258",
+  "fingerprint": "8222205a1133023b7add",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/asyncapi-companion/": {
-  "fingerprint": "762c362591dc9e54f220",
+  "fingerprint": "a4ae7e4047054323be1f",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/atlassian/": {
-  "fingerprint": "d70b0eb37fded04e5047",
+  "fingerprint": "ad24e81abd3cdc9999f5",
   "lastmod": "2026-12-06"
  },
  "https://gaphunterlabs.com/catalog/atlassian/workflow-gap-companion/": {
@@ -40,703 +40,703 @@
   "lastmod": "2026-11-24"
  },
  "https://gaphunterlabs.com/catalog/aws-s3-public-acl-sdk-companion/": {
-  "fingerprint": "a50324b1f940076de920",
+  "fingerprint": "2d7863dfeb4302345167",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/aws-sdk-client-reuse-companion/": {
-  "fingerprint": "951b751b9aaa76e717d0",
-  "lastmod": "2026-12-01"
+  "fingerprint": "7280b690bf508a19a054",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/background-readaction-freeze-companion/": {
-  "fingerprint": "693fc6fddadace37fe6d",
+  "fingerprint": "9af4b9110b7094e4209f",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/bean-copy-companion/": {
-  "fingerprint": "a018a713b4ba050e4c53",
+  "fingerprint": "0d30ab331bbe4ff62399",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/binding-result-position-companion/": {
-  "fingerprint": "e85f20b0b2b4b52526c0",
+  "fingerprint": "0aad973e3c723f628d5a",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/cache-invalidation-companion/": {
-  "fingerprint": "70c7e7ff66694e082d00",
+  "fingerprint": "db4c0e00e22d6aeb8427",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/cassandra-cqlsession-reuse-companion/": {
-  "fingerprint": "142afe9de05ba24b4a91",
-  "lastmod": "2026-12-01"
+  "fingerprint": "4da9a78805a07a0bcb64",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/cert-companion/": {
-  "fingerprint": "70ea5ae2e6b9a207a386",
+  "fingerprint": "ad7811c22e85102cc271",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/change-case-companion/": {
-  "fingerprint": "c969db04b003a6fc2fce",
+  "fingerprint": "80b6dcd8c7a5a2b26daf",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/changelog-fragment-companion/": {
-  "fingerprint": "a35426aba46abdefdede",
-  "lastmod": "2026-12-01"
+  "fingerprint": "dfc90a0c6f0a0c165e5c",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/circular-dependency-companion/": {
-  "fingerprint": "baad6a1a0fe7d94805af",
+  "fingerprint": "0fa489e7dc982e57941b",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/catalog/cmake-companion/": {
-  "fingerprint": "4d05ea8d5b2c5b0c7844",
-  "lastmod": "2026-12-01"
+  "fingerprint": "2e2a3e0051d12c38e99c",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/commit-message-convention-companion/": {
-  "fingerprint": "822974c045423ac8657a",
+  "fingerprint": "4e605ee9b14a9f20e63c",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/catalog/completablefuture-cancellation-companion/": {
-  "fingerprint": "7cc723728caee4c0cd72",
+  "fingerprint": "6a83b205c9071619cf81",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/config-secrets-file-companion/": {
-  "fingerprint": "45af654565df6523942b",
+  "fingerprint": "082e6098dcf1eaa2516f",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/connection-pool-config-companion/": {
-  "fingerprint": "913e5afd61e071ea0713",
-  "lastmod": "2026-12-01"
+  "fingerprint": "0d81d65665bdedd91815",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/correlation-id-propagation-companion/": {
-  "fingerprint": "e652a9d232029986567b",
-  "lastmod": "2026-12-01"
+  "fingerprint": "ed55363723200757f908",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/cors-policy-companion/": {
-  "fingerprint": "4d918d1ac5fb8fd2dfb8",
+  "fingerprint": "90f7646d934a9bc06f94",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/deadlock-lock-order-companion/": {
-  "fingerprint": "701021bc69056736c4c7",
+  "fingerprint": "d911576d5cbb84ff6306",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/dependency-vulnerability-companion/": {
-  "fingerprint": "98b04ae20bff4136c1fd",
+  "fingerprint": "40096639d2cce0161d55",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/disposed-project-callback-companion/": {
-  "fingerprint": "0ea5e57007aa4a1b2301",
+  "fingerprint": "c9fe6a1f072da5fd8406",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/dockerfile-layer-size-companion/": {
-  "fingerprint": "14213bc7c56d982371c6",
+  "fingerprint": "408a29b9ada341e039a9",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/catalog/dockerfile-missing-user-companion/": {
-  "fingerprint": "6ed5ab67e1cb517d1da0",
-  "lastmod": "2026-12-01"
+  "fingerprint": "d610887b1c609c1b1a6a",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/dockerfile-unused-stage-companion/": {
-  "fingerprint": "a373f3e726c6d46df4da",
-  "lastmod": "2026-12-01"
+  "fingerprint": "b32a90cc119b3baeea74",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/elasticsearch-client-reuse-companion/": {
-  "fingerprint": "ed440c3545f397616854",
-  "lastmod": "2026-12-01"
+  "fingerprint": "02cab45c6eb8f97cc25d",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/enum-ordinal-persistence-companion/": {
-  "fingerprint": "7aa4174feac943f02845",
+  "fingerprint": "2ebd5b1868be3d353689",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/env-diff-companion/": {
-  "fingerprint": "f83bc14b87ba3f9f90b6",
-  "lastmod": "2026-12-01"
+  "fingerprint": "532e8e3f1047f693edf7",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/env-var-missing-companion/": {
-  "fingerprint": "67530c8c1e213e2dc59c",
+  "fingerprint": "7f0210b723b5b6612363",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/catalog/environment-specific-constant-companion/": {
-  "fingerprint": "958d934adb728083926d",
-  "lastmod": "2026-12-01"
+  "fingerprint": "26f22269afb7f66dc478",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/error-lens-companion/": {
-  "fingerprint": "434576a0a1ed18506001",
-  "lastmod": "2026-12-02"
+  "fingerprint": "198b13f9709899bb5c01",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/exception-escape-chain-companion/": {
-  "fingerprint": "75e3c22fbe71c45d5e6b",
+  "fingerprint": "05cc24c80970e1dfc033",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/feature-flag-reference-companion/": {
-  "fingerprint": "449e49344cc8a80d3760",
-  "lastmod": "2026-12-02"
- },
- "https://gaphunterlabs.com/catalog/feign-fallback-config-companion/": {
-  "fingerprint": "c241f4f190ec88ab71e7",
+  "fingerprint": "4722aef03ee72d9042de",
   "lastmod": "2026-12-01"
  },
+ "https://gaphunterlabs.com/catalog/feign-fallback-config-companion/": {
+  "fingerprint": "06fd41fdb7d352a8e02d",
+  "lastmod": "2026-11-26"
+ },
  "https://gaphunterlabs.com/catalog/firestore-companion/": {
-  "fingerprint": "ee943f27377eda933101",
+  "fingerprint": "386b15b23c89e2f3d6ad",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/flaky-test-marker-companion/": {
-  "fingerprint": "a00d79a60d93c1de97ad",
+  "fingerprint": "7ba3d586b7c1e089ef2f",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/format-converter-companion/": {
-  "fingerprint": "5eca2dcb359e12370e44",
+  "fingerprint": "405075faacb427b9cab0",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/gcp-client-reuse-companion/": {
-  "fingerprint": "b7c9ac47cd6d9bd2e09f",
-  "lastmod": "2026-12-01"
+  "fingerprint": "fae6ed457b645510fdc9",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/git-hygiene-companion/": {
-  "fingerprint": "a18cf0f8e37547f45e51",
-  "lastmod": "2026-12-01"
+  "fingerprint": "c06f6b01fed3e9f1e581",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/github-actions-pwn-request-companion/": {
-  "fingerprint": "25434f3464ae7d83977b",
+  "fingerprint": "d542e4486bc40226f893",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/gitlab-ci-companion/": {
-  "fingerprint": "d8a0e884a14b99f1cabe",
-  "lastmod": "2026-12-01"
+  "fingerprint": "37eef8fbd131ae615e5c",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/go-timer-leak-companion/": {
-  "fingerprint": "8da779e3aebf474a0e5c",
+  "fingerprint": "7431e5b8a95c8469c92d",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/gradle-task-graph-companion/": {
-  "fingerprint": "a472baf1287ee758eb85",
-  "lastmod": "2026-12-01"
+  "fingerprint": "90d97171ff765be1e0cf",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/graphql-companion/": {
-  "fingerprint": "032ec47019d19ef35f2b",
+  "fingerprint": "2b29eb4264b83d3f14d4",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/grpc-error-status-companion/": {
-  "fingerprint": "fd2282a24afbbf3f94ca",
+  "fingerprint": "49df042306143073205e",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/grpc-missing-deadline-companion/": {
-  "fingerprint": "352cad14a005755d0e9c",
+  "fingerprint": "a260d1db2aef59c55c0f",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/grpc-streamobserver-contract-companion/": {
-  "fingerprint": "ab956dd158c9caf84ccd",
+  "fingerprint": "61d04acc96db7ba9537b",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/highlight-companion/": {
-  "fingerprint": "896124ff27cc0946994e",
-  "lastmod": "2026-12-02"
+  "fingerprint": "6e8b694362e0f4309ae2",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/http-status-inline-companion/": {
-  "fingerprint": "38011e9adc954941ac79",
+  "fingerprint": "e51a26937dabf72430fe",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/catalog/idempotency-key-companion/": {
-  "fingerprint": "034d5251316e2425b828",
+  "fingerprint": "0bd09fe72a074f64a01a",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/import-cost-companion/": {
-  "fingerprint": "9cfd6f41fcd1000eaacd",
+  "fingerprint": "06f23ee2f612d0bbe0bc",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/integer-overflow-widening-companion/": {
-  "fingerprint": "c1e25ddb853bc5c0fd4b",
+  "fingerprint": "1f92a05d7048ec746670",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/interface-exception-divergence-companion/": {
-  "fingerprint": "e1aae8a94e90468585b1",
+  "fingerprint": "b9f3a619fa29481b2311",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/interface-resource-close-divergence-companion/": {
-  "fingerprint": "268c1c7800f0ce10d460",
+  "fingerprint": "2c171615ac4801bb11f4",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/interface-sink-divergence-companion/": {
-  "fingerprint": "64f0c14df0086249bcf1",
+  "fingerprint": "e4e2e0ed520773225889",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/interprocedural-resource-leak-companion/": {
-  "fingerprint": "90ef2d73396b537cb05d",
+  "fingerprint": "8c32d77ab808a1da3ef7",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/jdbc-double-close-companion/": {
-  "fingerprint": "cbe09288210980296c11",
+  "fingerprint": "afa600f9eda36a307b02",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/jenkinsfile-companion/": {
-  "fingerprint": "45f2dc8ecd3703de218b",
-  "lastmod": "2026-12-01"
+  "fingerprint": "4372b8cdbc3cec9389f5",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/json-path-builder-companion/": {
-  "fingerprint": "0f3e1604088b467ecf91",
+  "fingerprint": "8a144db1078d6f4add33",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/json-schema-companion/": {
-  "fingerprint": "5bd712ce5b19d00b9be2",
+  "fingerprint": "52c28b2b40e748029bc5",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/json-to-code-companion/": {
-  "fingerprint": "d174c655165a12854d63",
+  "fingerprint": "c17276867f4dcdadb798",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/jwt-companion/": {
-  "fingerprint": "9861f9d913d55d16551c",
+  "fingerprint": "2f9f4308e17f92592f85",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/jwt-signature-verification-companion/": {
-  "fingerprint": "bfc439c591fb211995fd",
+  "fingerprint": "79898ef2e54efe1dded4",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/jwt-webhook-timing-safe-companion/": {
-  "fingerprint": "95939819bfbb0ec5d7f7",
+  "fingerprint": "cfe22edfb2a5a37c99ce",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/k6-companion/": {
-  "fingerprint": "b349ef55974166e4a576",
+  "fingerprint": "444e86c9ed056f6be76b",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/k8s-label-selector-exposure-companion/": {
-  "fingerprint": "351b1d0546063ba9b7a0",
+  "fingerprint": "ce5c79d9e27a4e2de0b1",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/k8s-readiness-liveness-probe-companion/": {
-  "fingerprint": "eddfc2173e7c98093220",
-  "lastmod": "2026-12-01"
+  "fingerprint": "6f18a5885f4259da3910",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/k8s-resource-limit-companion/": {
-  "fingerprint": "da8b86e6570bca0f6e1e",
-  "lastmod": "2026-12-01"
+  "fingerprint": "0c81d09d95ec18a435d5",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/kafka-premature-offset-commit-companion/": {
-  "fingerprint": "f04daf58896c2c6b1d86",
+  "fingerprint": "51a6fbb1ba91beb4a40b",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/kafka-producer-reuse-companion/": {
-  "fingerprint": "4d0756d3c7e58e2e9289",
-  "lastmod": "2026-12-01"
+  "fingerprint": "c8a48604db50b2a3cfdd",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/kafka-topic-feedback-loop-companion/": {
-  "fingerprint": "ad418a1495c6efa7e25d",
+  "fingerprint": "431695f743bbab07ec14",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/kafka-topic-schema-companion/": {
-  "fingerprint": "3c293fe0a63438bcc5a9",
+  "fingerprint": "2aef653e0d275bd1ab0a",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/ktor-httpclient-reuse-companion/": {
-  "fingerprint": "b60e0527ecf9a7dbf8f3",
-  "lastmod": "2026-12-01"
+  "fingerprint": "ba23ede4dc6473363b9e",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/kubernetes-rbac-wildcard-companion/": {
-  "fingerprint": "f8372887e93d3b2b104a",
+  "fingerprint": "415e5a6eaf43fbb3c720",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/ldap-injection-sink-companion/": {
-  "fingerprint": "a94b428ae629296b3f04",
+  "fingerprint": "d1beb24c8e7b7c654814",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/log-format-string-companion/": {
-  "fingerprint": "fa5bd626770c21a76ad9",
+  "fingerprint": "d1e8ab2e54722f7e1a85",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/catalog/log-injection-companion/": {
-  "fingerprint": "01c8430149a81aacf202",
+  "fingerprint": "8fd8e5748c41757f3957",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/lucene-query-injection-companion/": {
-  "fingerprint": "1c3068ab4ba3282b5a6a",
+  "fingerprint": "f01b941e2c76544cbe45",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/material-companion/": {
-  "fingerprint": "e3868b89368b938f9af0",
+  "fingerprint": "8936c5080770f5b510e1",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/merge-conflict-leftover-companion/": {
-  "fingerprint": "f1c9ed2707817b3dfa26",
-  "lastmod": "2026-12-01"
+  "fingerprint": "5b8d848805aa22558bdc",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/mermaid-companion/": {
-  "fingerprint": "2e5b1ad1025ad5b2d728",
+  "fingerprint": "0e57b59675bd03e47d12",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/micrometer-timer-sample-companion/": {
-  "fingerprint": "6dbd8a19c1b89b7e09dc",
-  "lastmod": "2026-12-01"
+  "fingerprint": "d030a80622dd919cf0ea",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/micronaut-httpclient-create-companion/": {
-  "fingerprint": "1698e65537c6e73eeae6",
-  "lastmod": "2026-12-01"
+  "fingerprint": "b6ac8b0c90bd74d249dd",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/mismatched-lock-object-companion/": {
-  "fingerprint": "bdc42c63dbb2ab4acafb",
+  "fingerprint": "98e061729ee3c39346a0",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/module-boundary-leak-companion/": {
-  "fingerprint": "142ac65b9b20c39b034b",
-  "lastmod": "2026-12-01"
+  "fingerprint": "6e310209342732bf06a3",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/mongo-client-reuse-companion/": {
-  "fingerprint": "67788d8edfa30ca72885",
-  "lastmod": "2026-12-01"
+  "fingerprint": "7debf1f8887daa17249e",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/mutable-state-leak-companion/": {
-  "fingerprint": "70710e6bea8d2c90d877",
+  "fingerprint": "ad04b92298de1d9ba514",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/n-plus-one-query-companion/": {
-  "fingerprint": "3782dbf8ea1dab877627",
+  "fingerprint": "9caaff4468a798f6f5dc",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/nginx-companion/": {
-  "fingerprint": "7dae17d282b8bf76e712",
-  "lastmod": "2026-12-01"
+  "fingerprint": "1d07178667f0d9d5004a",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/npm-peer-dependency-companion/": {
-  "fingerprint": "46da0e339c165c8bdefe",
-  "lastmod": "2026-12-01"
+  "fingerprint": "865652142845ba1e62ff",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/object-mapper-reuse-companion/": {
-  "fingerprint": "d8f7892c43af1cf467ad",
+  "fingerprint": "2321f1993cb3c1e6a31a",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/okhttp-client-reuse-companion/": {
-  "fingerprint": "1636a356c624b2123817",
-  "lastmod": "2026-12-01"
+  "fingerprint": "2e7dce7196849b76ed8d",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/openapi-companion/": {
-  "fingerprint": "16fd2f425da4b1938a05",
+  "fingerprint": "8eba3accaf88d5747c6e",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/otel-span-naming-companion/": {
-  "fingerprint": "3d22b88f0e880dbf5c2b",
-  "lastmod": "2026-12-01"
+  "fingerprint": "8e2c0e990bc454396cd6",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/php-composer-script-companion/": {
-  "fingerprint": "d1e5a7ca8e11fffdf7ea",
-  "lastmod": "2026-12-01"
+  "fingerprint": "d9d63b10495c19e73b4f",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/php-file-inclusion-companion/": {
-  "fingerprint": "189a52b3d198a9ab91f0",
+  "fingerprint": "5334f6a4b2e79bea2c5f",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/php-function-injection-companion/": {
-  "fingerprint": "7157d29165cf276f1a68",
+  "fingerprint": "94b141d19e844bd69449",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/php-open-redirect-companion/": {
-  "fingerprint": "dfd504b629993c4b05b8",
+  "fingerprint": "34c19ff5147841f77fce",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/php-shell-injection-companion/": {
-  "fingerprint": "07876b8fe4ff29873ab4",
+  "fingerprint": "3c4e85cb4c9968c20a65",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/php-sql-injection-companion/": {
-  "fingerprint": "1b35f8091e65f0036934",
+  "fingerprint": "238ff7341dca05dfdbc4",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/pii-field-annotation-companion/": {
-  "fingerprint": "0109f6bd7f423e607a02",
+  "fingerprint": "b7e01b6425e394af360e",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/pii-tostring-leak-companion/": {
-  "fingerprint": "16cfd0a25eeecc8e9ae9",
+  "fingerprint": "6033317befe72001cbe5",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/postman-openapi-drift-companion/": {
-  "fingerprint": "316bf13e310b650dfb93",
+  "fingerprint": "2dcf2b332b0825c86cfb",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/prometheus-metric-naming-companion/": {
-  "fingerprint": "a5ef343a7a3d2f51c39b",
-  "lastmod": "2026-12-01"
+  "fingerprint": "fa2f8ba1f4c74291b279",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/prometheus-metric-registration-companion/": {
-  "fingerprint": "274df9aec38b6158eee6",
-  "lastmod": "2026-12-01"
+  "fingerprint": "fb7fd5c2e22838fd358a",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/rabbitmq-channel-reuse-companion/": {
-  "fingerprint": "6f2f2df82b218dbdd22e",
-  "lastmod": "2026-12-01"
+  "fingerprint": "e32c851f86ce1c1c8641",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/rails-mass-assignment-companion/": {
-  "fingerprint": "f670e5ca5000a8c10c5a",
+  "fingerprint": "baf9439bf2af8999dbe6",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/rate-limiter-fallback-companion/": {
-  "fingerprint": "2a4e6f14536e5a3973a8",
-  "lastmod": "2026-12-01"
+  "fingerprint": "b3b2135bba0ffde19782",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/react-native-companion/": {
-  "fingerprint": "b20427216592ebb3597a",
+  "fingerprint": "3d8220da3c846dcf3d81",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/catalog/redis-lock-missing-ttl-companion/": {
-  "fingerprint": "5e8937d49d77d2c234be",
+  "fingerprint": "fd10abcee3b4e442bc4a",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/redisson-client-reuse-companion/": {
-  "fingerprint": "1d2673886be66b7c06af",
-  "lastmod": "2026-12-01"
+  "fingerprint": "4f7cef4d0b4fb7522f4c",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/redos-catastrophic-backtracking-companion/": {
-  "fingerprint": "443dbef3b9a16094d035",
+  "fingerprint": "c93b7f2b1f0bdbe45b19",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/refactor-simulator/": {
-  "fingerprint": "c77b06695587c1258b6c",
-  "lastmod": "2026-12-02"
+  "fingerprint": "f22b84d77f4fd77d91e6",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/regex-named-group-companion/": {
-  "fingerprint": "47f98296922127d8d8c7",
+  "fingerprint": "f02ed837e8c859b0d9b3",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/regex-preview-companion/": {
-  "fingerprint": "b830b41d8a9d9fdc85e7",
+  "fingerprint": "a03422c3f7ef84cb9a84",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/resilience-self-invocation-companion/": {
-  "fingerprint": "45eaccc1f6cedc1e6c29",
+  "fingerprint": "ee62ba2186d03cecea54",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/retry-backoff-jitter-companion/": {
-  "fingerprint": "8aa958d276bc5e8da9f6",
-  "lastmod": "2026-12-01"
+  "fingerprint": "250ca9a532afaffc004c",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/review-companion/": {
-  "fingerprint": "b04c5dfd4bd7ec014752",
+  "fingerprint": "bebf2b5f123953694b41",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/ruby-gemfile-group-companion/": {
-  "fingerprint": "0469b33db05947858f2f",
-  "lastmod": "2026-12-01"
+  "fingerprint": "ad6cc563e6a0b2130ac1",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/ruby-nethttp-reuse-companion/": {
-  "fingerprint": "189d76725ecbb3a329d5",
-  "lastmod": "2026-12-01"
+  "fingerprint": "d35cb298f256e3895d91",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/ruby-shell-injection-companion/": {
-  "fingerprint": "ecb214dadb2ea34227ab",
+  "fingerprint": "f20e54ea6400f7abe015",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/rxjava-disposable-leak-companion/": {
-  "fingerprint": "9b48778e907340ca1924",
+  "fingerprint": "d2a46de84088d1369788",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/second-order-sqli-field-companion/": {
-  "fingerprint": "1d6fb651c80edf1e9114",
+  "fingerprint": "ecce11d286e44835e651",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/semver-bump-mismatch-companion/": {
-  "fingerprint": "7a3024e74ce4c9ae0fac",
-  "lastmod": "2026-12-01"
+  "fingerprint": "cb6c1aef00f6f1afb7e0",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/session-attribute-type-confusion-companion/": {
-  "fingerprint": "17820d6b60a47a14282c",
+  "fingerprint": "b12a1d2136461d7ededf",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/spel-injection-sink-companion/": {
-  "fingerprint": "cb48b7f609fff3a52cf8",
+  "fingerprint": "6305cf7112a907dd132b",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/spreadsheet-companion/": {
-  "fingerprint": "b051a654c423e7b8985e",
+  "fingerprint": "6cff3f9fb045b5ee0c29",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/sql-concatenation-companion/": {
-  "fingerprint": "75a919d09b13b657610f",
+  "fingerprint": "0c0150c97812f55a30a2",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/ssrf-allowlist-bypass-companion/": {
-  "fingerprint": "3e590081f74b1759b49d",
+  "fingerprint": "2feb6d34708dae7ce3fd",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/ssrf-unsanitized-url-companion/": {
-  "fingerprint": "2fd264bc42b02ffbc939",
+  "fingerprint": "17bc45d29f38ff56701f",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/terraform-iam-privesc-companion/": {
-  "fingerprint": "eb2d6a5130e104384b94",
+  "fingerprint": "9eaf1198e9d288c22925",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/terraform-iam-wildcard-companion/": {
-  "fingerprint": "2b2347369953e26d0101",
+  "fingerprint": "3c429431073a0249467b",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/test-scaffold-companion/": {
-  "fingerprint": "c4b42acb5846e56bc4cb",
+  "fingerprint": "8046a463183173081919",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/theme-companion/": {
-  "fingerprint": "80f2b39491ac5f8fc42d",
+  "fingerprint": "f664e3d9c543c6c3dfaa",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/thread-confinement-escape-companion/": {
-  "fingerprint": "ea41daa312711cafe8c7",
+  "fingerprint": "26dd928694cdadaede29",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/trycatch-consistency-companion/": {
-  "fingerprint": "ad06f4c41c5e35ca492e",
+  "fingerprint": "fd20218a660a3191c6e2",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/turbo-log-companion/": {
-  "fingerprint": "10d2e2b0a15d29e37efb",
+  "fingerprint": "ce064ea43e341df0aa39",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/unsafe-deserialization-sink-companion/": {
-  "fingerprint": "31b73668ef59dd00e681",
+  "fingerprint": "f818593b7ffa45677039",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/unused-npm-script-companion/": {
-  "fingerprint": "ee0f05d6064367787341",
+  "fingerprint": "950b90d21c49a09ec575",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/catalog/vscode/": {
-  "fingerprint": "ab78723e322950473e11",
+  "fingerprint": "99435706ce8ea4cd5390",
   "lastmod": "2026-12-06"
  },
  "https://gaphunterlabs.com/catalog/vscode/android-unused-permission-companion/": {
-  "fingerprint": "864516afcfdc88b3f176",
+  "fingerprint": "db9e570b8fbef1c42df5",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/vscode/cargo-audit-companion/": {
-  "fingerprint": "fd33a2c6b12be535725f",
-  "lastmod": "2026-11-16"
+  "fingerprint": "2eca470b76df7cd44ec3",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/cert-companion/": {
-  "fingerprint": "555e3a7705cadced7878",
+  "fingerprint": "06e274b8421af8d19eca",
   "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/circular-dependency-companion/": {
-  "fingerprint": "735ec3df44a3ea7a62d8",
+  "fingerprint": "cc29980800ff7b603ca7",
   "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/codeowners-validator-companion/": {
-  "fingerprint": "c1f402fd662b06d28dc8",
+  "fingerprint": "960473e3ef16714f4743",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/vscode/config-secrets-file-companion/": {
-  "fingerprint": "5a530584444af4ad5c39",
-  "lastmod": "2026-11-16"
+  "fingerprint": "153f339d5db2d265bf58",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/dependency-license-companion/": {
-  "fingerprint": "0372c532f12147df01d7",
-  "lastmod": "2026-11-16"
+  "fingerprint": "c81d2bfba5f36bd4a5e3",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/dockerfile-missing-user-companion/": {
-  "fingerprint": "f14be0803a84ef5321a6",
+  "fingerprint": "2ea588d1efb740059095",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/vscode/embedded-stack-usage-companion/": {
-  "fingerprint": "56d041b974d358be7246",
+  "fingerprint": "54c684c6e43265462952",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/vscode/flaky-test-history-companion/": {
-  "fingerprint": "22cd509e135f8057bac6",
-  "lastmod": "2026-11-16"
+  "fingerprint": "da2fc1b047bbdd85506d",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/infoplist-usage-description-companion/": {
-  "fingerprint": "4fc0cb84276d4347d634",
+  "fingerprint": "169d06b60ff0b9985a65",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/vscode/jwt-companion/": {
-  "fingerprint": "d187a9014a64af7da05c",
+  "fingerprint": "06939860a29953f73fdd",
   "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/log-format-string-companion/": {
-  "fingerprint": "8711b6bb483d1e615f7d",
-  "lastmod": "2026-11-16"
+  "fingerprint": "4abba7f8b751886edab6",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/merge-conflict-leftover-companion/": {
-  "fingerprint": "8ab767489e675a37de95",
+  "fingerprint": "cf7a35c1c2e786192da4",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/vscode/mlflow-companion/": {
-  "fingerprint": "837be26655f8ff448d20",
+  "fingerprint": "63dc3c30e4139f5efffa",
   "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/n-plus-one-query-companion/": {
-  "fingerprint": "1ea62f45251202364bc6",
-  "lastmod": "2026-11-16"
+  "fingerprint": "61cf942930fbc50d8463",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/node-version-drift-companion/": {
-  "fingerprint": "4c12a487c063a70e0c2a",
-  "lastmod": "2026-11-16"
+  "fingerprint": "1751bb1a894c172790d3",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/oauth2-oidc-flow-companion/": {
-  "fingerprint": "dc29a56a581c8c879c24",
+  "fingerprint": "d8df00bf027fe98896d5",
   "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/pact-contract-companion/": {
-  "fingerprint": "3a55ffcd0b2e0b077dbb",
-  "lastmod": "2026-11-16"
+  "fingerprint": "2415c604b76c2252af8b",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/php-composer-script-companion/": {
-  "fingerprint": "a9a84812ef5ecd0a563f",
-  "lastmod": "2026-11-16"
+  "fingerprint": "62bd1afd2fdb716126a9",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/php-security-companion/": {
-  "fingerprint": "bf092cbb1a1295a60b6a",
-  "lastmod": "2026-11-16"
+  "fingerprint": "e89a18c0cf6d49bb831b",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/postman-openapi-drift-companion/": {
-  "fingerprint": "3082fd3f6106aa47835e",
+  "fingerprint": "a714ba6b30e13053732b",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/vscode/prometheus-alert-rule-companion/": {
-  "fingerprint": "c4dd41c3c70f2e0bb988",
+  "fingerprint": "e484e392ab1480cedf62",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/vscode/ruby-companion/": {
-  "fingerprint": "e8debcecfc7ea092b8dc",
-  "lastmod": "2026-11-16"
+  "fingerprint": "ceb3cb8f145eaf7c1ac6",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/semver-bump-mismatch-companion/": {
-  "fingerprint": "c47322407fe77bb01d52",
+  "fingerprint": "61fddf1ab769a1a7c3fa",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/vscode/sql-concatenation-companion/": {
-  "fingerprint": "12a5dc777923f2503510",
-  "lastmod": "2026-11-16"
+  "fingerprint": "0acbbf08a4b68fd53af6",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/turborepo-graph-companion/": {
-  "fingerprint": "feb3032093508161be53",
-  "lastmod": "2026-11-19"
+  "fingerprint": "72fc1a76d1a22497e9cb",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/typosquat-dependency-companion/": {
-  "fingerprint": "35a00f9d17aac0156094",
+  "fingerprint": "15e10a38ff70ffa310e3",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/vscode/undeclared-dependency-companion/": {
-  "fingerprint": "7558a394e9873a67adfa",
+  "fingerprint": "9c901470aaaed98cf675",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/vscode/unleash-flag-usage-companion/": {
-  "fingerprint": "f1861ada83a2a21206dc",
-  "lastmod": "2026-11-16"
+  "fingerprint": "861316b8d664f8419359",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/unreal-uht-macro-companion/": {
-  "fingerprint": "9f3f01384c175dfd0db6",
+  "fingerprint": "560e9ac5cad02a83783c",
   "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/webhook-signature-companion/": {
-  "fingerprint": "6fd03adba19819aeee11",
-  "lastmod": "2026-11-16"
+  "fingerprint": "480966335bb5a9c088d6",
+  "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/vscode/wrangler-config-companion/": {
-  "fingerprint": "e6e60425799006e1743e",
+  "fingerprint": "f24ac07147694c51aedd",
   "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/catalog/webhook-signature-companion/": {
-  "fingerprint": "a50719d29949cd6012a1",
+  "fingerprint": "319bb8be2b21787ee3b4",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/xpath-injection-sink-companion/": {
-  "fingerprint": "e12e947d290072979e5e",
+  "fingerprint": "5aaffda52856ff21e58f",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/xsd-companion/": {
-  "fingerprint": "197d36cb8ff3ab3819dc",
+  "fingerprint": "1f90bd8c4575ac7c0e41",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/contact/": {
@@ -744,7 +744,7 @@
   "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/custom-plugins-inspections/": {
-  "fingerprint": "4b97e678e8150d81f9df",
+  "fingerprint": "f411a78be0270fc08d13",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/dependency-security-review/": {
@@ -760,7 +760,7 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/engineering-evidence/jetbrains-platform-tickets/": {
-  "fingerprint": "c08e1872c633b259e85a",
+  "fingerprint": "535d5882a323eab86166",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/engineering-evidence/open-source-security-reports/": {
@@ -772,47 +772,47 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/": {
-  "fingerprint": "c09fc815506551212bb6",
+  "fingerprint": "56f96830be65c9116ef5",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/actualizacion-de-plugins/": {
-  "fingerprint": "48a1c9698d8e35896c54",
+  "fingerprint": "8bcb88dfdaa89f9bdb94",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/auditoria-de-rendimiento/": {
-  "fingerprint": "7f55875d05259e4af41b",
+  "fingerprint": "a2f91d296fa9534ebbd0",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/": {
-  "fingerprint": "2593b341f294c94ae410",
+  "fingerprint": "2f2839ef989f4804a64e",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/es/catalogo/ansible-companion/": {
-  "fingerprint": "2e7f823d1d2f4a9e9784",
-  "lastmod": "2026-12-01"
+  "fingerprint": "39a3c312a1642941384b",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/apache-httpclient-reuse-companion/": {
-  "fingerprint": "b4fa9d4f141468b72464",
-  "lastmod": "2026-12-01"
+  "fingerprint": "38065f8c40eb81af55ed",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/api-deprecation-header-companion/": {
-  "fingerprint": "4225b6403c826b0f6d37",
+  "fingerprint": "558e8154b5a5271c1210",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/api-security-companion/": {
-  "fingerprint": "ba19a727a406c32e2422",
+  "fingerprint": "720fdf693724e13e007b",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/async-self-invocation-companion/": {
-  "fingerprint": "748be6de1d8e4ef21451",
+  "fingerprint": "6cfd11bdf66a2aba9527",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/asyncapi-companion/": {
-  "fingerprint": "1886266e520311ef7e92",
+  "fingerprint": "d20d6b5ab46c17ea15bc",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/atlassian/": {
-  "fingerprint": "4f0fcdac642ea8d463fa",
+  "fingerprint": "59ce61e576e96e25c78b",
   "lastmod": "2026-12-06"
  },
  "https://gaphunterlabs.com/es/catalogo/atlassian/workflow-gap-companion/": {
@@ -820,703 +820,703 @@
   "lastmod": "2026-11-24"
  },
  "https://gaphunterlabs.com/es/catalogo/aws-s3-public-acl-sdk-companion/": {
-  "fingerprint": "ff541eef7da764772a92",
+  "fingerprint": "124841f1e3741ca37942",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/aws-sdk-client-reuse-companion/": {
-  "fingerprint": "c4a467961253753da47c",
-  "lastmod": "2026-12-01"
+  "fingerprint": "ff950884ab8c7967907a",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/background-readaction-freeze-companion/": {
-  "fingerprint": "31baafb42070bc621945",
+  "fingerprint": "fc421a3b88616b103e0b",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/bean-copy-companion/": {
-  "fingerprint": "895dbc31d93ccbef006a",
+  "fingerprint": "21cbeb782ae3113b34dd",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/binding-result-position-companion/": {
-  "fingerprint": "6ae665dfc482eb77b768",
+  "fingerprint": "74fe353a1f878925c7e3",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/cache-invalidation-companion/": {
-  "fingerprint": "450819689b3096b9174e",
+  "fingerprint": "5aef1bcea6592c4c5ab7",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/cassandra-cqlsession-reuse-companion/": {
-  "fingerprint": "902547676a4ca5a8e448",
-  "lastmod": "2026-12-01"
+  "fingerprint": "e8e1a70912236907dc7c",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/cert-companion/": {
-  "fingerprint": "3a9f7f2e8a47b6dda0b8",
+  "fingerprint": "6d5f48359b62100042d5",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/change-case-companion/": {
-  "fingerprint": "9dc3ec49fb0305c8606d",
+  "fingerprint": "073ae127325b8bf08f55",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/changelog-fragment-companion/": {
-  "fingerprint": "cc3cfe9200b0317b2b22",
-  "lastmod": "2026-12-01"
+  "fingerprint": "5cabfb465349eaab26e2",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/circular-dependency-companion/": {
-  "fingerprint": "147d1f689c31d1881fbf",
+  "fingerprint": "9c4c47e0fc78e0556d32",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/es/catalogo/cmake-companion/": {
-  "fingerprint": "5aecf7194208ad8f6ed9",
-  "lastmod": "2026-12-01"
+  "fingerprint": "e020616d4a0418ea1ca3",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/commit-message-convention-companion/": {
-  "fingerprint": "5e974859de8c17faa106",
+  "fingerprint": "e6d51eb67eaa69bd99ce",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/es/catalogo/completablefuture-cancellation-companion/": {
-  "fingerprint": "0fb5b657914f8c065871",
+  "fingerprint": "7e39994c6d6d03e0e314",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/config-secrets-file-companion/": {
-  "fingerprint": "c3305d946aa7b895413f",
+  "fingerprint": "9ad0eb3b71b1097f9536",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/connection-pool-config-companion/": {
-  "fingerprint": "90a629f4375dedfd5385",
-  "lastmod": "2026-12-01"
+  "fingerprint": "bdfa4893765c09f93bd8",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/correlation-id-propagation-companion/": {
-  "fingerprint": "1be63cc99386329bc350",
-  "lastmod": "2026-12-01"
+  "fingerprint": "499968484b2638ce7c27",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/cors-policy-companion/": {
-  "fingerprint": "364289ef4e40017da44e",
+  "fingerprint": "9ffa70132d106498adae",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/deadlock-lock-order-companion/": {
-  "fingerprint": "fdb0e4a90878795ccc0b",
+  "fingerprint": "92f0f86116ece379902a",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/dependency-vulnerability-companion/": {
-  "fingerprint": "3bbdc80bf6ad966b87a7",
+  "fingerprint": "da032ce9a71b71e035e2",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/disposed-project-callback-companion/": {
-  "fingerprint": "9179a481535802a14f63",
+  "fingerprint": "c730801a22eeea0efbe8",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/dockerfile-layer-size-companion/": {
-  "fingerprint": "878a75f271c1028cfbac",
+  "fingerprint": "21cca9745a65bc573543",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/es/catalogo/dockerfile-missing-user-companion/": {
-  "fingerprint": "8a56a4430c3f6077c8b6",
-  "lastmod": "2026-12-01"
+  "fingerprint": "bc954286669201f98b5d",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/dockerfile-unused-stage-companion/": {
-  "fingerprint": "25b072783af417836018",
-  "lastmod": "2026-12-01"
+  "fingerprint": "759dd9b6254d6ceb2243",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/elasticsearch-client-reuse-companion/": {
-  "fingerprint": "f6027b712dc6fcc43dd7",
-  "lastmod": "2026-12-01"
+  "fingerprint": "00baa0e8720f2612d060",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/enum-ordinal-persistence-companion/": {
-  "fingerprint": "05cc1c038526b4d039be",
+  "fingerprint": "ef9f5e3948e8f4627b95",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/env-diff-companion/": {
-  "fingerprint": "eaf266e98aa77b6d5a46",
-  "lastmod": "2026-12-01"
+  "fingerprint": "b7f7e0caf19841fd7a81",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/env-var-missing-companion/": {
-  "fingerprint": "3c8a4095e0b7fb9151bb",
+  "fingerprint": "9026d61c1dda0f4c809f",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/es/catalogo/environment-specific-constant-companion/": {
-  "fingerprint": "8edbc3752caf3c114be6",
-  "lastmod": "2026-12-01"
+  "fingerprint": "9df9ee4638c4256bf43a",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/error-lens-companion/": {
-  "fingerprint": "b2258b4c2ad2642ff589",
-  "lastmod": "2026-12-02"
+  "fingerprint": "6434924953dae01928fa",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/exception-escape-chain-companion/": {
-  "fingerprint": "5d22d9e44d01ebcdf0d3",
+  "fingerprint": "5a2a8cb26dccb0b4a9b1",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/feature-flag-reference-companion/": {
-  "fingerprint": "acaf3df731b9f27da4d7",
-  "lastmod": "2026-12-02"
- },
- "https://gaphunterlabs.com/es/catalogo/feign-fallback-config-companion/": {
-  "fingerprint": "f619ae43e7f46f5d6c23",
+  "fingerprint": "d863077edc0eee1e3049",
   "lastmod": "2026-12-01"
  },
+ "https://gaphunterlabs.com/es/catalogo/feign-fallback-config-companion/": {
+  "fingerprint": "5bfaa8a3ccd45d617aab",
+  "lastmod": "2026-11-26"
+ },
  "https://gaphunterlabs.com/es/catalogo/firestore-companion/": {
-  "fingerprint": "2e92d95146577b86827b",
+  "fingerprint": "fe62ab6535ca641641cd",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/flaky-test-marker-companion/": {
-  "fingerprint": "30557adb84419519b7c2",
+  "fingerprint": "7b362a1be81727785bfd",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/format-converter-companion/": {
-  "fingerprint": "8ac10f1ced5db614a641",
+  "fingerprint": "7d44af72f8deb43bda4a",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/gcp-client-reuse-companion/": {
-  "fingerprint": "fb5750b0d99ee2682145",
-  "lastmod": "2026-12-01"
+  "fingerprint": "a56f630a12958d243f1a",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/git-hygiene-companion/": {
-  "fingerprint": "213e69fd95ab798fa5c9",
-  "lastmod": "2026-12-01"
+  "fingerprint": "9b9814a8b34448fdc228",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/github-actions-pwn-request-companion/": {
-  "fingerprint": "5de5ef09cb36770f1e61",
+  "fingerprint": "7397708901629c4ea406",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/gitlab-ci-companion/": {
-  "fingerprint": "83f23a02c8559aaac54a",
-  "lastmod": "2026-12-01"
+  "fingerprint": "2cbd780a8afba9230f09",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/go-timer-leak-companion/": {
-  "fingerprint": "3b5af59e01e50f3eefab",
+  "fingerprint": "ccc2f3439b62b3c9d6b4",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/gradle-task-graph-companion/": {
-  "fingerprint": "609db1cb815e0906e2e4",
-  "lastmod": "2026-12-01"
+  "fingerprint": "7f1cbba6121236a96710",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/graphql-companion/": {
-  "fingerprint": "677fe831c5bf3b5b6b42",
+  "fingerprint": "ab955fe74632fb7be805",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/grpc-error-status-companion/": {
-  "fingerprint": "969ef2e0ad4227920ca1",
+  "fingerprint": "d877259aef121a27d6cb",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/grpc-missing-deadline-companion/": {
-  "fingerprint": "d733c4df840828bb32dc",
+  "fingerprint": "04e41b376a13e2e83ae4",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/grpc-streamobserver-contract-companion/": {
-  "fingerprint": "322dc12fc7a04094d990",
+  "fingerprint": "99808919313b92212eb8",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/highlight-companion/": {
-  "fingerprint": "29cb40f3c5b24306a86c",
-  "lastmod": "2026-12-02"
+  "fingerprint": "858d45f77ee0c1c50524",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/http-status-inline-companion/": {
-  "fingerprint": "9b08d7b954126d2c5331",
+  "fingerprint": "26ef587da3ef2aa88c68",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/es/catalogo/idempotency-key-companion/": {
-  "fingerprint": "9f3cc5b6209b3b41056a",
+  "fingerprint": "26c991ea34efef8fd7e8",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/import-cost-companion/": {
-  "fingerprint": "8841114382d3ecc3fc1b",
+  "fingerprint": "f0fe90df52843bc361bf",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/integer-overflow-widening-companion/": {
-  "fingerprint": "fa87346b48fdec1bfa0b",
+  "fingerprint": "02fb274b525a6dc3d3e4",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/interface-exception-divergence-companion/": {
-  "fingerprint": "73aa81b151264721eacf",
+  "fingerprint": "3b6f1fc3dd374713bc59",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/interface-resource-close-divergence-companion/": {
-  "fingerprint": "8a5bfc43aac4829f61f7",
+  "fingerprint": "f68e0125996cb85b389d",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/interface-sink-divergence-companion/": {
-  "fingerprint": "d270917d1554a12132ba",
+  "fingerprint": "046bf1af561a5852b5b5",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/interprocedural-resource-leak-companion/": {
-  "fingerprint": "b1a7629b4185267f8e15",
+  "fingerprint": "bd1c9d3d4a8954b0d857",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/jdbc-double-close-companion/": {
-  "fingerprint": "03665587cdf8cfae9c60",
+  "fingerprint": "368205415ceee86213e6",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/jenkinsfile-companion/": {
-  "fingerprint": "e98937af2c912069b8a3",
-  "lastmod": "2026-12-01"
+  "fingerprint": "a5622804e37bb9c782cc",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/json-path-builder-companion/": {
-  "fingerprint": "0964aba7b60b31b85328",
+  "fingerprint": "9ff4833b191078940c90",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/json-schema-companion/": {
-  "fingerprint": "f043f0d1bf9d4d5e8100",
+  "fingerprint": "1ad4457fda226c4130cb",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/json-to-code-companion/": {
-  "fingerprint": "9b892c5f6984956e9620",
+  "fingerprint": "1907ce45def4d79b8b24",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/jwt-companion/": {
-  "fingerprint": "96bac8bf43725c3de2c0",
+  "fingerprint": "4b4d362aa60cf00bdc42",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/jwt-signature-verification-companion/": {
-  "fingerprint": "63534bf87da840cd08e3",
+  "fingerprint": "c68cf8c89cd2686b717f",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/jwt-webhook-timing-safe-companion/": {
-  "fingerprint": "11bc24e5527eac5741f5",
+  "fingerprint": "9a771608d3c9c5beadcb",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/k6-companion/": {
-  "fingerprint": "33d1dcfb9c94deff4d4a",
+  "fingerprint": "300c9a3bf235d0f9ce06",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/k8s-label-selector-exposure-companion/": {
-  "fingerprint": "bde973fa68311090ba86",
+  "fingerprint": "b3fc9709f3d136f7f1f4",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/k8s-readiness-liveness-probe-companion/": {
-  "fingerprint": "8d477b0e9fc75e9c39d7",
-  "lastmod": "2026-12-01"
+  "fingerprint": "77817a0c6f095d6b63c4",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/k8s-resource-limit-companion/": {
-  "fingerprint": "a1756ee9554e800298bf",
-  "lastmod": "2026-12-01"
+  "fingerprint": "eed92d2041f1f3d6b376",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/kafka-premature-offset-commit-companion/": {
-  "fingerprint": "d688046b79a673501fbd",
+  "fingerprint": "7649525035651cfc879a",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/kafka-producer-reuse-companion/": {
-  "fingerprint": "407edc10991059261686",
-  "lastmod": "2026-12-01"
+  "fingerprint": "2deb4d26039a3b83b420",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/kafka-topic-feedback-loop-companion/": {
-  "fingerprint": "c44fbbd21e84b94227b7",
+  "fingerprint": "f73351850802d219a47b",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/kafka-topic-schema-companion/": {
-  "fingerprint": "431b4b7e89aaf2cfc546",
+  "fingerprint": "90ae5291b9cb0b032d78",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/ktor-httpclient-reuse-companion/": {
-  "fingerprint": "60cbc9182de8baf02ad7",
-  "lastmod": "2026-12-01"
+  "fingerprint": "64323362fea33f7da7cc",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/kubernetes-rbac-wildcard-companion/": {
-  "fingerprint": "c3e77227fc25fb24d222",
+  "fingerprint": "037cf907c84af6585cab",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/ldap-injection-sink-companion/": {
-  "fingerprint": "fdf84eea08ca31a52fe3",
+  "fingerprint": "3e3da4c449d0cb59b95a",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/log-format-string-companion/": {
-  "fingerprint": "f7e57455d9b5fcc5d767",
+  "fingerprint": "f5eb79ac658390293257",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/es/catalogo/log-injection-companion/": {
-  "fingerprint": "0db594cec5ff0032f867",
+  "fingerprint": "8498bfc025b1771fb72f",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/lucene-query-injection-companion/": {
-  "fingerprint": "00140322a660aa3c99e5",
+  "fingerprint": "06c3d4b6b3ae3759845b",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/material-companion/": {
-  "fingerprint": "38608ea0ad38a2a7b7e6",
+  "fingerprint": "1bf71257023bcecd628e",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/merge-conflict-leftover-companion/": {
-  "fingerprint": "b02a7889eeeed47e69ab",
-  "lastmod": "2026-12-01"
+  "fingerprint": "1db3963bdcb054011261",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/mermaid-companion/": {
-  "fingerprint": "0d8eb0ca16b9d0f71c5c",
+  "fingerprint": "785bd5a9c7e3a82d3e8f",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/micrometer-timer-sample-companion/": {
-  "fingerprint": "673d2434a3436dea5b1c",
-  "lastmod": "2026-12-01"
+  "fingerprint": "9b7253eb176af77e8380",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/micronaut-httpclient-create-companion/": {
-  "fingerprint": "bb9bdfe166c48d90f030",
-  "lastmod": "2026-12-01"
+  "fingerprint": "d67524d47d8d9d1d19f2",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/mismatched-lock-object-companion/": {
-  "fingerprint": "b07ac9ab23c2947064e9",
+  "fingerprint": "a977bb215c3cfde48fc9",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/module-boundary-leak-companion/": {
-  "fingerprint": "e29afb0f26d6517f882f",
-  "lastmod": "2026-12-01"
+  "fingerprint": "48bedb9be5754df42cf6",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/mongo-client-reuse-companion/": {
-  "fingerprint": "694242477dade69ef0e9",
-  "lastmod": "2026-12-01"
+  "fingerprint": "63a205be4ce6217804ad",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/mutable-state-leak-companion/": {
-  "fingerprint": "eb31ec0ac07edc884a4b",
+  "fingerprint": "946546f098949ff4e47f",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/n-plus-one-query-companion/": {
-  "fingerprint": "f70a82e8d7489c41d8f5",
+  "fingerprint": "c23b5fe09722c58a4610",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/nginx-companion/": {
-  "fingerprint": "97c13873a7844176592f",
-  "lastmod": "2026-12-01"
+  "fingerprint": "6ffee7c08a0708967762",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/npm-peer-dependency-companion/": {
-  "fingerprint": "71e501b5e8896bab6809",
-  "lastmod": "2026-12-01"
+  "fingerprint": "f1e433d49f09c4156afb",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/object-mapper-reuse-companion/": {
-  "fingerprint": "b23be4d279d94df6dec7",
+  "fingerprint": "3bb8bef9337275bf7c41",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/okhttp-client-reuse-companion/": {
-  "fingerprint": "18d5c00d4011f3f1cf6e",
-  "lastmod": "2026-12-01"
+  "fingerprint": "faf21fe8a2286b9cbe07",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/openapi-companion/": {
-  "fingerprint": "5eecc6b0c9dd61d9286a",
+  "fingerprint": "bb4ff8d4196da8e83eca",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/otel-span-naming-companion/": {
-  "fingerprint": "a56d44389fff90477009",
-  "lastmod": "2026-12-01"
+  "fingerprint": "44f5463f2284e222414c",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/php-composer-script-companion/": {
-  "fingerprint": "50e3885e261fe6a2426d",
-  "lastmod": "2026-12-01"
+  "fingerprint": "03d3eb787d0c0feaa35e",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/php-file-inclusion-companion/": {
-  "fingerprint": "b2ae5ae92dc7c1f173ac",
+  "fingerprint": "afbb475afaa433b7fb3f",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/php-function-injection-companion/": {
-  "fingerprint": "a0cae39bfb45a61cdc5a",
+  "fingerprint": "08e9f24c98f554c54851",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/php-open-redirect-companion/": {
-  "fingerprint": "ba1734fec18c75111e21",
+  "fingerprint": "f3f07fd2548d39ded00f",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/php-shell-injection-companion/": {
-  "fingerprint": "ed08cdbc229e50e26386",
+  "fingerprint": "0d5fd55ec2651359edf8",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/php-sql-injection-companion/": {
-  "fingerprint": "3f8af6adfff203b41d66",
+  "fingerprint": "eae4cab498547dcacff7",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/pii-field-annotation-companion/": {
-  "fingerprint": "7dc3d132e0177c3fc1c2",
+  "fingerprint": "92369a7d5c7b5296fb52",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/pii-tostring-leak-companion/": {
-  "fingerprint": "34455d83374a3c0d585c",
+  "fingerprint": "cc53a9e5efa0b8344520",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/postman-openapi-drift-companion/": {
-  "fingerprint": "4778c511ecd434ecb9b5",
+  "fingerprint": "d5f7fb678e4b1ad0a287",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/prometheus-metric-naming-companion/": {
-  "fingerprint": "34923c7ba189fa418c24",
-  "lastmod": "2026-12-01"
+  "fingerprint": "91795d84691183ec5204",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/prometheus-metric-registration-companion/": {
-  "fingerprint": "593da38df7b2de2e2612",
-  "lastmod": "2026-12-01"
+  "fingerprint": "765985e20ae6678f6c05",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/rabbitmq-channel-reuse-companion/": {
-  "fingerprint": "11c1f88775cbe1e59eb5",
-  "lastmod": "2026-12-01"
+  "fingerprint": "144dbbd98734bbb77fc9",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/rails-mass-assignment-companion/": {
-  "fingerprint": "5448971d4ff8d5fe3b7a",
+  "fingerprint": "38e661c14e5b96b9f4f9",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/rate-limiter-fallback-companion/": {
-  "fingerprint": "4f2322a3868fab47b433",
-  "lastmod": "2026-12-01"
+  "fingerprint": "653649f62c6a942fe6fe",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/react-native-companion/": {
-  "fingerprint": "de1575ac7356d41294c7",
+  "fingerprint": "2b110bd5426249c04db3",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/es/catalogo/redis-lock-missing-ttl-companion/": {
-  "fingerprint": "866264075e208da2bfef",
+  "fingerprint": "d6b388c4812486fba869",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/redisson-client-reuse-companion/": {
-  "fingerprint": "60d8bd9ed92625a72786",
-  "lastmod": "2026-12-01"
+  "fingerprint": "16133c2d40e2f179e0a1",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/redos-catastrophic-backtracking-companion/": {
-  "fingerprint": "bad6c043a56fc93efd73",
+  "fingerprint": "34f64cef5ceca67a1ba3",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/refactor-simulator/": {
-  "fingerprint": "3de5e49fda4bdc1b6de5",
-  "lastmod": "2026-12-02"
+  "fingerprint": "9748142438ff5f70bc41",
+  "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/regex-named-group-companion/": {
-  "fingerprint": "e961796ce9da023a1f26",
+  "fingerprint": "f7238ad0e9f953ae8822",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/regex-preview-companion/": {
-  "fingerprint": "29c04f0dd895c828ca45",
+  "fingerprint": "2fda71fb0648cbdac1cd",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/resilience-self-invocation-companion/": {
-  "fingerprint": "dd70170fb85c8c071ac7",
+  "fingerprint": "5ebdec26ff351c2c35f0",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/retry-backoff-jitter-companion/": {
-  "fingerprint": "5c8eaed554434d84efc7",
-  "lastmod": "2026-12-01"
+  "fingerprint": "5a8fda8267db8add0aa2",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/review-companion/": {
-  "fingerprint": "53e908c6580f3ee2a6f4",
+  "fingerprint": "3dce2d0e6540fa0b1396",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/ruby-gemfile-group-companion/": {
-  "fingerprint": "e9efa9d9fb201a97fa64",
-  "lastmod": "2026-12-01"
+  "fingerprint": "846be882a95791fa5482",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/ruby-nethttp-reuse-companion/": {
-  "fingerprint": "1cd5132f9b7633ae8114",
-  "lastmod": "2026-12-01"
+  "fingerprint": "432341ea12254aec5095",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/ruby-shell-injection-companion/": {
-  "fingerprint": "33649f4eefbf15f720aa",
+  "fingerprint": "ce1909af104183e9fb62",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/rxjava-disposable-leak-companion/": {
-  "fingerprint": "4afa3d4cf0268ce96638",
+  "fingerprint": "7f7d7f558a600095c5f8",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/second-order-sqli-field-companion/": {
-  "fingerprint": "ca8e1ad91df0cbde8017",
+  "fingerprint": "5a500f4ee56e1358e2ff",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/semver-bump-mismatch-companion/": {
-  "fingerprint": "f7ca3ae2a76f0cb93f56",
-  "lastmod": "2026-12-01"
+  "fingerprint": "3939bfc0fa97db20bcdb",
+  "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/session-attribute-type-confusion-companion/": {
-  "fingerprint": "6eca417e14c4fb46363b",
+  "fingerprint": "2dcbfca6201fae0ed067",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/spel-injection-sink-companion/": {
-  "fingerprint": "13794208de4002e250c8",
+  "fingerprint": "debdca5321693c0f3814",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/spreadsheet-companion/": {
-  "fingerprint": "4bfd25bc94baff6deb07",
+  "fingerprint": "4f51a3ce9a46d9f49dee",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/sql-concatenation-companion/": {
-  "fingerprint": "f6472fcde507b4c925b9",
+  "fingerprint": "30cc75c5258a8b551d8c",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/ssrf-allowlist-bypass-companion/": {
-  "fingerprint": "6353b2d9b35fad3ed0df",
+  "fingerprint": "848e769a19f0bd52a0c9",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/ssrf-unsanitized-url-companion/": {
-  "fingerprint": "c76435eecd15bf7df7f1",
+  "fingerprint": "4c7829fa1f759e5cb313",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/terraform-iam-privesc-companion/": {
-  "fingerprint": "2d1cfd4284d589e1e3a7",
+  "fingerprint": "6a17b30b134c852d970c",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/terraform-iam-wildcard-companion/": {
-  "fingerprint": "ecab80b6f47b81731201",
+  "fingerprint": "a9009e731e9b97d8edd7",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/test-scaffold-companion/": {
-  "fingerprint": "8319b4aee87424321e00",
+  "fingerprint": "f5cc7ac8a4e863185138",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/theme-companion/": {
-  "fingerprint": "0a8cbbf6463470cbb599",
+  "fingerprint": "1bf01191f88cdfc5f89e",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/thread-confinement-escape-companion/": {
-  "fingerprint": "78db87b59d894a033a44",
+  "fingerprint": "4a78f2aff0f2b9ab0e1b",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/trycatch-consistency-companion/": {
-  "fingerprint": "251b1c019195b07a7b86",
+  "fingerprint": "3963e8c712e05c7c628d",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/turbo-log-companion/": {
-  "fingerprint": "3e1ea95be689bc0aec5a",
+  "fingerprint": "aff9e6b8711f9edebbfa",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/unsafe-deserialization-sink-companion/": {
-  "fingerprint": "9e5d4fb1472da6803b69",
+  "fingerprint": "e29c12e1b4188fa36874",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/unused-npm-script-companion/": {
-  "fingerprint": "cca7c21f29cb3b46b61f",
+  "fingerprint": "9b42d132fb90b46792a6",
   "lastmod": "2026-12-01"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/": {
-  "fingerprint": "68624fd3004520e185ad",
+  "fingerprint": "911f108e4aad05452876",
   "lastmod": "2026-12-06"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/android-unused-permission-companion/": {
-  "fingerprint": "6ac46baab86e6bef6ac4",
+  "fingerprint": "8a6967ff03a5e7017b05",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/cargo-audit-companion/": {
-  "fingerprint": "5abafbe723691089f166",
-  "lastmod": "2026-11-16"
+  "fingerprint": "ae596d69dc036a8cd9b0",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/cert-companion/": {
-  "fingerprint": "3dea6a1209d15ec9df3f",
+  "fingerprint": "5a004e11b3c61fec5bfe",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/circular-dependency-companion/": {
-  "fingerprint": "a9ba2e2644d7337b0499",
+  "fingerprint": "4b609ba0f303071ef571",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/codeowners-validator-companion/": {
-  "fingerprint": "dc149cc21319079aa922",
+  "fingerprint": "2a8df1d45d1a3545612f",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/config-secrets-file-companion/": {
-  "fingerprint": "0529395337407238a037",
-  "lastmod": "2026-11-16"
+  "fingerprint": "84eff0d61db627f829c7",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/dependency-license-companion/": {
-  "fingerprint": "13a565c7884e57940a4d",
-  "lastmod": "2026-11-16"
+  "fingerprint": "a2affa065a3df84d5ff8",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/dockerfile-missing-user-companion/": {
-  "fingerprint": "43e07f6ba200070ffa78",
+  "fingerprint": "29b3ba5e119ba2379c41",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/embedded-stack-usage-companion/": {
-  "fingerprint": "85b4735dd37aed1c586e",
+  "fingerprint": "76a4750773f2771fac05",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/flaky-test-history-companion/": {
-  "fingerprint": "2af1cf8385e090115747",
-  "lastmod": "2026-11-16"
+  "fingerprint": "2b1183cd7457fc78e2a6",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/infoplist-usage-description-companion/": {
-  "fingerprint": "499e68eee7660863ba96",
+  "fingerprint": "7c31b47ca2c1b6a40120",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/jwt-companion/": {
-  "fingerprint": "4445b1bc008c53604c1f",
+  "fingerprint": "3a58562fc98960beefd1",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/log-format-string-companion/": {
-  "fingerprint": "e09e690e620458f1f14a",
-  "lastmod": "2026-11-16"
+  "fingerprint": "e70f9349a0df131c74cd",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/merge-conflict-leftover-companion/": {
-  "fingerprint": "31e4bd04a2784d327edf",
+  "fingerprint": "1c8b11882670948e1823",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/mlflow-companion/": {
-  "fingerprint": "229c6796838b1ce96865",
+  "fingerprint": "4a9f00de4bd62c39d55b",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/n-plus-one-query-companion/": {
-  "fingerprint": "13a7b958cd2b8a9416e9",
-  "lastmod": "2026-11-16"
+  "fingerprint": "9553e75a9e445c7651cd",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/node-version-drift-companion/": {
-  "fingerprint": "dda4a3880db40e919d76",
-  "lastmod": "2026-11-16"
+  "fingerprint": "2478e9b8250afafeb5fd",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/oauth2-oidc-flow-companion/": {
-  "fingerprint": "b78687026b4b449382ab",
+  "fingerprint": "4f975c9bb7ce66cd472c",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/pact-contract-companion/": {
-  "fingerprint": "d0dbe76729065f87fad9",
-  "lastmod": "2026-11-16"
+  "fingerprint": "33e37d3e54e2faf3e48b",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/php-composer-script-companion/": {
-  "fingerprint": "736306af43ec7ba93041",
-  "lastmod": "2026-11-16"
+  "fingerprint": "71657c159d282d7469fb",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/php-security-companion/": {
-  "fingerprint": "2edef9405990d8866b5a",
-  "lastmod": "2026-11-16"
+  "fingerprint": "1b1fe4b300a08664a5c8",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/postman-openapi-drift-companion/": {
-  "fingerprint": "f2666b2772727a5c3cf6",
+  "fingerprint": "fc4481394c7aefbeb859",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/prometheus-alert-rule-companion/": {
-  "fingerprint": "4278ce394a533e1051c1",
+  "fingerprint": "8719128244afe22b6df4",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/ruby-companion/": {
-  "fingerprint": "d584745119be47c3d11a",
-  "lastmod": "2026-11-16"
+  "fingerprint": "9db3bc633c0226a95bef",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/semver-bump-mismatch-companion/": {
-  "fingerprint": "363997576badc4f00efe",
+  "fingerprint": "8076b7c45268793c2f19",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/sql-concatenation-companion/": {
-  "fingerprint": "3dc109a5235e0500e5b0",
-  "lastmod": "2026-11-16"
+  "fingerprint": "4adba56010406b60cd61",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/turborepo-graph-companion/": {
-  "fingerprint": "bc003bd4b50f6f1fa92e",
-  "lastmod": "2026-11-19"
+  "fingerprint": "2a63080b000b51642c99",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/typosquat-dependency-companion/": {
-  "fingerprint": "f856b471aec82fa515e1",
+  "fingerprint": "b2ec3b21715ddfa52231",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/undeclared-dependency-companion/": {
-  "fingerprint": "82c050c61e4c1d8a681a",
+  "fingerprint": "cc38be3e3428f712064b",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/unleash-flag-usage-companion/": {
-  "fingerprint": "9e8d32a521c37a7e7d83",
-  "lastmod": "2026-11-16"
+  "fingerprint": "a88f49579e1b3a936ab8",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/unreal-uht-macro-companion/": {
-  "fingerprint": "8b3cfd5d29eea6e23bfa",
+  "fingerprint": "144bff039a03ce77d58f",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/webhook-signature-companion/": {
-  "fingerprint": "44d8930543781863347e",
-  "lastmod": "2026-11-16"
+  "fingerprint": "eb2f70ad9116139a1185",
+  "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/vscode/wrangler-config-companion/": {
-  "fingerprint": "8061e27ee5169caeb55b",
+  "fingerprint": "a61dbf8e8906ec29a513",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/catalogo/webhook-signature-companion/": {
-  "fingerprint": "0dce543aee8d3364dedf",
+  "fingerprint": "1bbfc7709aea96177da5",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/xpath-injection-sink-companion/": {
-  "fingerprint": "59771878d6b57f9e6f25",
+  "fingerprint": "a96a042acad19aefd2da",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/xsd-companion/": {
-  "fingerprint": "83f947b67f53cc84c9a3",
+  "fingerprint": "b4b8acb5118b7364b5c9",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/contacto/": {
@@ -1524,7 +1524,7 @@
   "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/es/escritos/": {
-  "fingerprint": "5ecb9f5077a37fe2cad5",
+  "fingerprint": "0a1542088c980b4a960e",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/escritos/background-readaction-freeze/": {
@@ -1532,7 +1532,7 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/escritos/edt-write-lock-waits/": {
-  "fingerprint": "c8af03b75cbe8cc60a69",
+  "fingerprint": "dc3a62e1818aaedcd419",
   "lastmod": "2026-11-29"
  },
  "https://gaphunterlabs.com/es/eula/": {
@@ -1560,7 +1560,7 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/ingenieria-y-evidencia/tickets-jetbrains-platform/": {
-  "fingerprint": "d606905940d2821b8661",
+  "fingerprint": "ecb45469c14018254f17",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/metodologia/": {
@@ -1572,11 +1572,11 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/patrocinadores/": {
-  "fingerprint": "e83057fa319a394a58d4",
+  "fingerprint": "414a5366767c1527e7e9",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/plugins-e-inspecciones-a-medida/": {
-  "fingerprint": "6259cabd5cdbdb14a57a",
+  "fingerprint": "f0fe314364be604ac5a9",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/es/privacidad/": {
@@ -1612,11 +1612,11 @@
   "lastmod": "2026-10-29"
  },
  "https://gaphunterlabs.com/plugin-performance-audit/": {
-  "fingerprint": "51df0b9f8622d5123249",
+  "fingerprint": "e0134dcfb58097ac23a7",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/plugin-updates/": {
-  "fingerprint": "f02bcf582d8b35bfdf53",
+  "fingerprint": "e184bf0d60ed364b72a9",
   "lastmod": "2026-11-10"
  },
  "https://gaphunterlabs.com/privacy/": {
@@ -1644,7 +1644,7 @@
   "lastmod": "2026-10-29"
  },
  "https://gaphunterlabs.com/writing/": {
-  "fingerprint": "1fe78ed2c413245db25b",
+  "fingerprint": "ae322fb0733a28888338",
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/writing/background-readaction-freeze/": {
@@ -1652,7 +1652,7 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/writing/edt-write-lock-waits/": {
-  "fingerprint": "e53bcb41dcba5793fb73",
+  "fingerprint": "53e98f954f368e4590d4",
   "lastmod": "2026-11-29"
  }
 }

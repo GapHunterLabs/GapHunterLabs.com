@@ -82,6 +82,30 @@ class FingerprintTest(unittest.TestCase):
         self.assertMoved(page(a + b), page(a))
         self.assertMoved(page(a + b), page(a + b.replace("Beta", "Beta, renamed")))
 
+    def test_related_cards_are_not_this_page_content(self):
+        # the top few other plugins by downloads: which ones show up follows the counts
+        a = '<a class="rel-card" href="/catalog/a/">Alpha</a>'
+        b = '<a class="rel-card" href="/catalog/b/">Beta</a>'
+        self.assertSameDate(page("<p>Own text</p>" + a), page("<p>Own text</p>" + b))
+        self.assertSameDate(page("<p>Own text</p>" + a), page("<p>Own text</p>" + a + b))
+
+    def test_singular_and_plural_of_a_count_are_the_same(self):
+        for one, many in (("1 install", "3 installs"), ("1 download", "1,200 downloads"), ("1 extension", "33 extensions"),
+                          ("1 app", "2 apps"), ("1 plugin", "147 plugins"), ("1 instalación", "3 instalaciones"),
+                          ("1 descarga", "1.200 descargas"), ("1 extensión", "33 extensiones"), ("1 Install", "3 INSTALLS")):
+            with self.subTest(one=one):
+                self.assertSameDate(page("<p>%s</p>" % one), page("<p>%s</p>" % many))
+
+    def test_count_nouns_only_after_a_number(self):
+        self.assertMoved(page("<p>1 plugin</p>"), page("<p>1 app</p>"))
+        self.assertMoved(page("<p>See the plugin</p>"), page("<p>See the plugins</p>"))
+        self.assertMoved(page("<p>3 appsettings</p>"), page("<p>3 app</p>"))
+
+    def test_a_card_inside_a_template_or_script_is_not_content(self):
+        card = '<a class="plugin-card" href="/catalog/x/">Ghost card</a>'
+        self.assertSameDate(page("<p>T</p>"), page("<p>T</p><template>%s</template>" % card))
+        self.assertSameDate(page("<p>T</p>"), page("<p>T</p><script>var t = '%s';</script>" % card))
+
     def test_reordered_plain_text_still_counts(self):
         self.assertMoved(page("<p>first</p><p>second</p>"), page("<p>second</p><p>first</p>"))
 
