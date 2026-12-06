@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/methodology/</loc>
@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/metodologia/</loc>
@@ -274,7 +274,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/firestore-companion/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/flaky-test-marker-companion/</loc>
@@ -422,7 +422,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/kafka-topic-schema-companion/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/ktor-httpclient-reuse-companion/</loc>
@@ -714,7 +714,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/vscode/cert-companion/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-10</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/vscode/circular-dependency-companion/</loc>
@@ -758,7 +758,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/vscode/mlflow-companion/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-10</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/vscode/n-plus-one-query-companion/</loc>
@@ -962,7 +962,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/firestore-companion/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/dependency-vulnerability-companion/</loc>
@@ -1102,7 +1102,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/kafka-topic-schema-companion/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/log-format-string-companion/</loc>
@@ -1534,7 +1534,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/vscode/cert-companion/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-08</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/vscode/circular-dependency-companion/</loc>
@@ -1574,7 +1574,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/vscode/mlflow-companion/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-08</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/vscode/merge-conflict-leftover-companion/</loc>

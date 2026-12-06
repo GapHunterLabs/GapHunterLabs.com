@@ -60,10 +60,21 @@ TAG_RE = re.compile(r"<[^>]+>")
 # "12,630" are the same "#", or a count that crosses a thousand would move the date
 DIGITS_RE = re.compile(r"\d+(?:[.,\u00a0\u202f]\d+)*")
 SPACE_RE = re.compile(r"\s+")
+# Plugin cards (catalog grid, related plugins, VS Code and Atlassian cards) are sorted by downloads, which change twice a
+# day: a card moving up a place is not new content. They count as a set, so adding, removing or editing a card still
+# moves the date, and reordering them does not. Found by simulating the daily data refresh: one plugin's downloads
+# going up moved 72 pages through the related-plugins order alone.
+CARD_RE = re.compile(r'<a\b[^>]*\bclass="[^"]*\b(?:plugin-card|rel-card|vsx-card)\b[^"]*"[^>]*>.*?</a>', re.S)
 
 
 class LastmodError(Exception):
     pass
+
+
+def _normalize(fragment: str) -> str:
+    text = TAG_RE.sub(" ", DROP_RE.sub(" ", fragment))
+    text = DIGITS_RE.sub("#", htmllib.unescape(text))
+    return SPACE_RE.sub(" ", text).strip()
 
 
 def visible_text(page: str, where: str) -> str:
@@ -77,10 +88,11 @@ def visible_text(page: str, where: str) -> str:
     d = DESC_RE.search(page)
     if d:
         parts.append(d.group(1))
-    parts.append(m.group(1))
-    text = TAG_RE.sub(" ", DROP_RE.sub(" ", "\n".join(parts)))
-    text = DIGITS_RE.sub("#", htmllib.unescape(text))
-    return SPACE_RE.sub(" ", text).strip()
+    main = DROP_RE.sub(" ", m.group(1))
+    cards = sorted(_normalize(c.group(0)) for c in CARD_RE.finditer(main))
+    parts.append(CARD_RE.sub(" ", main))
+    text = _normalize("\n".join(parts))
+    return text + ("\n[cards] " + "\n".join(cards) if cards else "")
 
 
 def fingerprint(page: str, where: str) -> str:

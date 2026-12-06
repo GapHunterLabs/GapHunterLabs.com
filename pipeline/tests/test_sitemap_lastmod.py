@@ -65,6 +65,30 @@ class FingerprintTest(unittest.TestCase):
             with self.subTest(before=before, after=after):
                 self.assertSameDate(page("<p>%s downloads</p>" % before), page("<p>%s downloads</p>" % after))
 
+    def test_reordered_cards_do_not_count(self):
+        # found by simulating the daily data refresh: the related plugins are sorted by downloads
+        a = '<a class="rel-card" href="/catalog/a/">Alpha 12 downloads</a>'
+        b = '<a class="rel-card" href="/catalog/b/">Beta 9 downloads</a>'
+        for cls in ("rel-card", "plugin-card", "vsx-card atl-card"):
+            with self.subTest(cls=cls):
+                x, y = a.replace("rel-card", cls), b.replace("rel-card", cls)
+                self.assertSameDate(page("<h2>Related</h2>%s%s<p>End</p>" % (x, y)),
+                                    page("<h2>Related</h2>%s%s<p>End</p>" % (y, x)))
+
+    def test_a_card_added_removed_or_edited_counts(self):
+        a = '<a class="plugin-card" href="/catalog/a/">Alpha</a>'
+        b = '<a class="plugin-card" href="/catalog/b/">Beta</a>'
+        self.assertMoved(page(a), page(a + b))
+        self.assertMoved(page(a + b), page(a))
+        self.assertMoved(page(a + b), page(a + b.replace("Beta", "Beta, renamed")))
+
+    def test_reordered_plain_text_still_counts(self):
+        self.assertMoved(page("<p>first</p><p>second</p>"), page("<p>second</p><p>first</p>"))
+
+    def test_text_moving_into_or_out_of_a_card_counts(self):
+        self.assertMoved(page('<p>Alpha</p><a class="rel-card" href="/x/">Beta</a>'),
+                         page('<p>Beta</p><a class="rel-card" href="/x/">Alpha</a>'))
+
     def test_separators_outside_a_number_still_count(self):
         self.assertMoved(page("<p>a, b</p>"), page("<p>a. b</p>"))
         self.assertMoved(page("<p>3 apps</p>"), page("<p>3, apps</p>"))
