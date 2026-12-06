@@ -109,6 +109,9 @@ SITE = SITE_URL
 ES_PATHS = {
     "/": "/es/",
     "/catalog/": "/es/catalogo/",
+    # 2026-12-06: one page per platform (pipeline/build_catalog_grid.py derives them from /catalog/)
+    "/catalog/vscode/": "/es/catalogo/vscode/",
+    "/catalog/atlassian/": "/es/catalogo/atlassian/",
     "/methodology/": "/es/metodologia/",
     "/engineering-evidence/": "/es/ingenieria-y-evidencia/",
     "/engineering-evidence/case-studies/": "/es/ingenieria-y-evidencia/casos-de-estudio/",
@@ -281,7 +284,7 @@ def footer_html(active):
                       link(EE + "case-studies/", "Plugin case studies"),
                       link("/methodology/", "Methodology"), link("/writing/", "Blog")]),
         ("Tools", [link("/catalog/", "Plugin catalog"), link("/catalog/?pricing=paid", "Paid &amp; Pro plugins"),
-                   link("/catalog/?platform=vscode", "VS Code extensions"), link("/ghl-jail/", "ghl-jail (Windows sandbox)")]),
+                   link("/catalog/vscode/", "VS Code extensions"), link("/ghl-jail/", "ghl-jail (Windows sandbox)")]),
         # 2026-11-08: sponsorship is its own line of support, not a service (a service has a fixed scope and date).
         ("Sponsorship", [link("/sponsors/", "Sponsor the work"), link("/sponsors/#sec-levels", "Sponsorship levels"),
                          link("/contact/?intent=sponsor", "Company sponsorship")]),

@@ -2090,5 +2090,15 @@
   "Which background thread froze the UI? Measuring write-lock waits from a test": "¿Qué hilo en segundo plano congeló la interfaz? Cómo mido las esperas del lock de escritura desde un test",
   "Which background thread froze the UI? Measuring write-lock waits | Gap Hunter Labs": "¿Qué hilo en segundo plano congeló la interfaz? Esperas del lock de escritura | Gap Hunter Labs",
   "How I measure, from a headless IntelliJ Platform test, which background read action makes a key press wait for the write lock, and the five JetBrains tickets that came out of it.": "Cómo mido, desde un test sin interfaz de IntelliJ Platform, qué acción de lectura en segundo plano hace esperar a una tecla por el lock de escritura, y los cinco tickets de JetBrains que salieron de ahí.",
-  "How I measure which background read action makes a key press wait, the five JetBrains tickets that came out of it, and the limits of the method.": "Cómo mido qué acción de lectura en segundo plano hace esperar a una tecla, los cinco tickets de JetBrains que salieron de ahí y los límites del método."
+  "How I measure which background read action makes a key press wait, the five JetBrains tickets that came out of it, and the limits of the method.": "Cómo mido qué acción de lectura en segundo plano hace esperar a una tecla, los cinco tickets de JetBrains que salieron de ahí y los límites del método.",
+  "VS Code Extensions Catalog | Gap Hunter Labs": "Catálogo de extensiones de VS Code | Gap Hunter Labs",
+  "Every VS Code extension I build, free on the VS Code Marketplace. Search them by name or gap and see the problem each one fixes.": "Todas las extensiones de VS Code que construyo, gratis en VS Code Marketplace. Búscalas por nombre o por brecha y mira el problema que resuelve cada una.",
+  "VS Code extensions for the gaps your editor leaves open": "Extensiones de VS Code para las brechas que deja tu editor",
+  "Each one targets a documented problem in Visual Studio Code, and all of them are free on the VS Code Marketplace.": "Cada una ataca un problema documentado en Visual Studio Code, y todas son gratis en VS Code Marketplace.",
+  "Jira Cloud Apps Catalog | Gap Hunter Labs": "Catálogo de apps para Jira Cloud | Gap Hunter Labs",
+  "The Jira Cloud apps I build for the Atlassian Marketplace, each one aimed at a documented gap in Jira workflows.": "Las apps para Jira Cloud que construyo para Atlassian Marketplace, cada una dirigida a una brecha documentada en los flujos de trabajo de Jira.",
+  "Jira Cloud apps for the gaps your workflows leave open": "Apps de Jira Cloud para las brechas que dejan tus flujos de trabajo",
+  "Each one targets a documented problem in Jira Cloud, backed by the same evidence as the rest of my catalog.": "Cada una ataca un problema documentado en Jira Cloud, con la misma evidencia que el resto de mi catálogo.",
+  "Gap Hunter Labs VS Code extensions": "Extensiones de VS Code de Gap Hunter Labs",
+  "Gap Hunter Labs Jira Cloud apps": "Apps para Jira Cloud de Gap Hunter Labs"
 }

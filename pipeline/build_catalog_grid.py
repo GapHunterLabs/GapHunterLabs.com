@@ -37,6 +37,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_plugin_pages import Sources, PluginRenderer, esc, thousands, die, plain_text, pitch_text, atl_icon_html  # noqa: E402
 import json  # noqa: E402
 import iso_figures  # noqa: E402
+import platform_pages  # noqa: E402
+from build_chrome import alternates_html, lang_switch_html  # noqa: E402
 
 PRICE_LABEL = {"FREE": "Free", "FREEMIUM": "Freemium", "PAID": "Paid"}
 VS_ICON = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>')
@@ -351,13 +353,25 @@ def build(dry_run: bool = False) -> None:
     html = inject(html, "<!-- PRERENDER:CATHUBS:START -->", "<!-- PRERENDER:CATHUBS:END -->", hubs_html, "CATHUBS")
     html = iso_figures.inject_or_die(html, "catalog", "catalog/index.html", "build_catalog_grid")
 
+    # 2026-12-06: /catalog/vscode/ and /catalog/atlassian/, derived from the finished catalog page (see platform_pages.py)
+    try:
+        derived = {key: platform_pages.derive(html, key, items, alternates_html, lang_switch_html)
+                   for key, items in (("vscode", vsx), ("atlassian", atl))}
+    except platform_pages.PlatformPageError as exc:
+        die("platform pages: %s" % exc)
+
     if dry_run:
-        print("[dry-run] %d tarjetas, %d filas, %d opciones de categoria -- nada escrito"
-              % (len(rows), len(rows), len(active_cats)))
+        # 2026-12-06: this line used an undefined name (active_cats) and every --dry-run crashed here
+        print("[dry-run] %d tarjetas, %d paginas de plataforma -- nada escrito" % (len(rows), len(derived)))
         return
 
     CATALOG_PAGE.write_text(html, encoding="utf-8")
     print("[build_catalog_grid] catalog/index.html: %d tarjetas pre-renderizadas (la tabla la arma catalog.js)" % len(rows))
+    for key, page in derived.items():
+        out = ROOT / platform_pages.PLATFORMS[key]["path"].strip("/") / "index.html"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page, encoding="utf-8")
+        print("[build_catalog_grid] %s" % out.relative_to(ROOT).as_posix())
 
 
 def main():

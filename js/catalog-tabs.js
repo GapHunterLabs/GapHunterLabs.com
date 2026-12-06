@@ -1,17 +1,24 @@
 /* Pestanas de plataforma del catalogo (2026-09-27, tercera plataforma
-   2026-11-17): JetBrains IDEs | VS Code | Atlassian. Sin JavaScript las
-   secciones se ven una debajo de la otra y las pestanas funcionan como
-   anclas. Con JavaScript se muestra una sola y la eleccion queda en la URL
-   (?platform=vscode / ?platform=atlassian) para poder compartirla. 'jetbrains'
-   es el default implicito: nunca aparece en la URL. Tambien acepta los
-   anclas viejas #vsxSection/#vscode y #atlassianSection/#atlassian. */
+   2026-11-17): JetBrains IDEs | VS Code | Atlassian. Cada pestana es un
+   enlace real a la pagina de su plataforma (/catalog/, /catalog/vscode/,
+   /catalog/atlassian/, 2026-12-06): sin JavaScript, o en una pagina sin el
+   panel de esa pestana, el enlace navega. En /catalog/ con JavaScript se
+   muestra un solo panel y la URL pasa a la ruta de la pestana (la misma
+   pagina que se abre al recargar), conservando los demas parametros.
+   Siguen funcionando los enlaces viejos: ?platform=vscode / ?platform=atlassian
+   y los anclas #vsxSection/#vscode y #atlassianSection/#atlassian. */
 (function () {
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.platform-tab'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.platform-tab[role="tab"]'));
   if (!tabs.length) return;
 
   var names = tabs.map(function (tab) { return tab.getAttribute('data-platform'); });
 
   function panelOf(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
+
+  function tabOf(name) {
+    for (var i = 0; i < tabs.length; i++) if (tabs[i].getAttribute('data-platform') === name) return tabs[i];
+    return null;
+  }
 
   function select(name, updateUrl) {
     tabs.forEach(function (tab) {
@@ -24,8 +31,9 @@
     if (!updateUrl) return;
     try {
       var url = new URL(location.href);
-      if (name === 'jetbrains') url.searchParams.delete('platform'); else url.searchParams.set('platform', name);
-      history.replaceState(null, '', url.pathname + url.search);
+      var target = new URL(tabOf(name).getAttribute('href'), location.href);
+      url.searchParams.delete('platform');
+      history.replaceState(null, '', target.pathname + url.search);
     } catch (e) { /* sin History API: la pestana igual cambia */ }
   }
 
@@ -38,6 +46,8 @@
 
   tabs.forEach(function (tab, i) {
     tab.addEventListener('click', function (e) {
+      if (!panelOf(tab)) return; // sin panel en esta pagina: el enlace navega a la pagina de la plataforma
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; // abrir en otra pestana
       e.preventDefault();
       select(tab.getAttribute('data-platform'), true);
     });

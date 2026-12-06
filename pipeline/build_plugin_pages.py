@@ -56,6 +56,9 @@ from badges import badge, price_badge  # noqa: E402
 SITE = SITE_URL
 ORG_ID = SITE + "/#org"
 CATALOG_URL = SITE + "/catalog/"
+# 2026-12-06 (Search Console): each platform has its own page. The breadcrumbs used to point at /catalog/?platform=,
+# a URL whose canonical is /catalog/, and Google indexed it as a separate page anyway.
+VSX_HUB_PATH, ATL_HUB_PATH = "/catalog/vscode/", "/catalog/atlassian/"
 
 DATA_FILE = ROOT / "data" / "catalog-data.json"
 VSX_DATA_FILE = ROOT / "data" / "vscode-catalog-data.json"
@@ -1041,7 +1044,7 @@ class PluginRenderer:
         crumbs = {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Catalog", "item": CATALOG_URL},
-            {"@type": "ListItem", "position": 3, "name": "VS Code extensions", "item": CATALOG_URL + "?platform=vscode"},
+            {"@type": "ListItem", "position": 3, "name": "VS Code extensions", "item": SITE + VSX_HUB_PATH},
             {"@type": "ListItem", "position": 4, "name": e["displayName"]}]}
         return json.dumps({"@context": "https://schema.org", "@graph": [app, crumbs]}, ensure_ascii=False)
 
@@ -1065,8 +1068,8 @@ class PluginRenderer:
                         key=lambda o: (o.get("niche") != e.get("niche"), -(o.get("installs") or 0)))[:SIMILAR_MAX]
         h = ['<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep">›</span>'
              '<a href="/catalog/">Catalog</a><span class="crumb-sep">›</span>'
-             '<a href="/catalog/?platform=vscode">VS Code</a><span class="crumb-sep">›</span>'
-             '<span aria-current="page">%s</span></nav>' % esc(e["displayName"])]
+             '<a href="%s">VS Code</a><span class="crumb-sep">›</span>'
+             '<span aria-current="page">%s</span></nav>' % (VSX_HUB_PATH, esc(e["displayName"]))]
         h.append('<header class="plugin-hero page-hero band-dark gh-page-header no-media"><div class="ph-copy">')
         h.append('<p class="contact-kicker">VS Code extension</p>')
         h.append('<div class="ph-title-row"><h1>%s</h1><span class="price-badge price-free">Free</span></div>' % esc(e["displayName"]))
@@ -1108,7 +1111,7 @@ class PluginRenderer:
                  ))))
         if others:
             h.append('<section class="similar-section"><div class="similar-head"><h2 class="similar-title">Related extensions</h2>'
-                     '<a class="similar-all" href="/catalog/?platform=vscode">All VS Code extensions</a></div><div class="similar-grid">')
+                     '<a class="similar-all" href="%s">All VS Code extensions</a></div><div class="similar-grid">' % VSX_HUB_PATH)
             h.extend(self.vsx_card_html(o) for o in others)
             h.append('</div></section>')
         h.append('<div class="hire-band"><div><strong>Need a tool like this built for your codebase?</strong>'
@@ -1159,7 +1162,7 @@ class PluginRenderer:
         crumbs = {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Catalog", "item": CATALOG_URL},
-            {"@type": "ListItem", "position": 3, "name": "Atlassian Marketplace apps", "item": CATALOG_URL + "?platform=atlassian"},
+            {"@type": "ListItem", "position": 3, "name": "Atlassian Marketplace apps", "item": SITE + ATL_HUB_PATH},
             {"@type": "ListItem", "position": 4, "name": e["displayName"]}]}
         return json.dumps({"@context": "https://schema.org", "@graph": [app, crumbs]}, ensure_ascii=False)
 
@@ -1187,8 +1190,8 @@ class PluginRenderer:
                         key=lambda o: (o.get("niche") != e.get("niche"), -(o.get("installs") or 0)))[:SIMILAR_MAX]
         h = ['<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span class="crumb-sep">›</span>'
              '<a href="/catalog/">Catalog</a><span class="crumb-sep">›</span>'
-             '<a href="/catalog/?platform=atlassian">Atlassian</a><span class="crumb-sep">›</span>'
-             '<span aria-current="page">%s</span></nav>' % esc(e["displayName"])]
+             '<a href="%s">Atlassian</a><span class="crumb-sep">›</span>'
+             '<span aria-current="page">%s</span></nav>' % (ATL_HUB_PATH, esc(e["displayName"]))]
         shots = atl_screenshots(e)
         h.append('<header class="plugin-hero page-hero band-dark gh-page-header%s"><div class="ph-copy">' % ("" if shots else " no-media"))
         h.append('<p class="contact-kicker">Atlassian Marketplace app</p>')
@@ -1238,7 +1241,7 @@ class PluginRenderer:
                  ))))
         if others:
             h.append('<section class="similar-section"><div class="similar-head"><h2 class="similar-title">Related apps</h2>'
-                     '<a class="similar-all" href="/catalog/?platform=atlassian">All Atlassian Marketplace apps</a></div><div class="similar-grid">')
+                     '<a class="similar-all" href="%s">All Atlassian Marketplace apps</a></div><div class="similar-grid">' % ATL_HUB_PATH)
             h.extend(self.atl_card_html(o) for o in others)
             h.append('</div></section>')
         h.append('<div class="hire-band"><div><strong>Need a tool like this built for your Jira or Confluence site?</strong>'
@@ -1483,6 +1486,8 @@ class Shell:
 # =============================================================================
 
 def rebuild_sitemap(slugs_with_lastmod, static_entries):
+    # 2026-12-06: the dates written here are provisional; pipeline/sitemap_lastmod.py, later in regenerate.py, sets the
+    # final <lastmod> of every URL from its visible text.
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for loc, lastmod in static_entries:
@@ -1498,18 +1503,21 @@ def rebuild_sitemap(slugs_with_lastmod, static_entries):
 def read_static_entries():
     """Conserva las 6 URLs estaticas actuales con su lastmod real.
     changefreq/priority se descartan: Google no los usa desde hace anos."""
+    from build_chrome import ES_PATHS, SITE as CHROME_SITE  # noqa: WPS433
     text = SITEMAP.read_text(encoding="utf-8")
     entries = re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", text)
-    static = [(loc, lastmod) for loc, lastmod in entries if "/catalog/" not in loc or loc.endswith("/catalog/")]
+    # 2026-12-06: the platform pages (/catalog/vscode/, /catalog/atlassian/) live under /catalog/ but are static pages,
+    # not plugin pages: everything in ES_PATHS is static, every other /catalog/ URL is a plugin page rebuilt below.
+    static_catalog = {CHROME_SITE + p for p in ES_PATHS if p.startswith("/catalog/")}
+    static = [(loc, lastmod) for loc, lastmod in entries if "/catalog/" not in loc or loc in static_catalog]
     if not any(loc == CATALOG_URL for loc, _ in static):
         die("sitemap.xml no tiene la entrada de /catalog/ -- auto_update_catalog.py depende de ella")
     # 2026-11-09: every English page that has a Spanish pair is in the sitemap. The static entries were added by
     # hand, and the English Blog never was (its Spanish pages were). A page added here keeps its lastmod afterwards.
-    from build_chrome import ES_PATHS, SITE as CHROME_SITE  # noqa: WPS433
     have = {loc for loc, _ in static}
     today = date.today().isoformat()
     for path in ES_PATHS:
-        if CHROME_SITE + path not in have and "/catalog/" not in path:
+        if CHROME_SITE + path not in have:
             static.append((CHROME_SITE + path, today))
     return static
 

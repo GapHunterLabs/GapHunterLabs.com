@@ -48,6 +48,9 @@ STEPS = (
                                   "copies the English <head> into the Spanish page"),
     ("build_search_index.py", (), "the search data from the built pages, and its hash inside site-search.js and "
                                   "site-chrome.js: after every page"),
+    ("sitemap_lastmod.py", (), "the <lastmod> of every sitemap URL from its visible text (_review/page_lastmod.json): "
+                               "after every generator that writes a page or the sitemap; attributes do not count, so "
+                               "the ?v= hashes below do not move it"),
     ("version_assets.py", (), "the ?v= hash of every CSS and JS reference: last, because the steps above change "
                               "CSS and JS"),
 )
