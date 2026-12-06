@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05 13:56:04 UTC",
+  "generatedAt": "2026-12-06 02:56:43 UTC",
   "totalPlugins": 147,
   "totalDownloads": 17260,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-11-29",
-      "totalDownloads": 16073
-    },
     {
       "date": "2026-11-30",
       "totalDownloads": 16311
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-05",
       "totalDownloads": 17260
+    },
+    {
+      "date": "2026-12-06",
+      "totalDownloads": 17260
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-05",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 35
-    },
-    {
-      "date": "2026-12-05",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 6
-    },
-    {
-      "date": "2026-12-05",
-      "type": "growth",
-      "name": "Dependency Vulnerability Companion",
-      "niche": "Dependency / SCA Security",
-      "delta": 4
-    },
-    {
-      "date": "2026-12-05",
-      "type": "growth",
-      "name": "Error Lens Companion",
-      "niche": "Inline Diagnostics",
-      "delta": 3
-    },
-    {
-      "date": "2026-12-05",
-      "type": "growth",
-      "name": "Ruby Gemfile Group Companion",
-      "niche": "Ruby / Bundler Tooling",
-      "delta": 2
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
