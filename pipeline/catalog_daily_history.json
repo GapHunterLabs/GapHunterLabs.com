@@ -44355,7 +44355,7 @@
           "downloads": 74
         },
         "dev.gaphunter.apisecuritycompanion": {
-          "downloads": 416
+          "downloads": 417
         },
         "dev.gaphunter.asyncselfinvocationcompanion": {
           "downloads": 73
@@ -44364,10 +44364,10 @@
           "downloads": 183
         },
         "dev.gaphunter.awss3publicaclsdkcompanion": {
-          "downloads": 134
+          "downloads": 135
         },
         "dev.gaphunter.awssdkclientreusecompanion": {
-          "downloads": 147
+          "downloads": 148
         },
         "dev.gaphunter.backgroundreadactionfreezecompanion": {
           "downloads": 109
@@ -44385,7 +44385,7 @@
           "downloads": 91
         },
         "dev.gaphunter.certcompanion": {
-          "downloads": 251
+          "downloads": 254
         },
         "dev.gaphunter.changecasecompanion": {
           "downloads": 93
@@ -44397,7 +44397,7 @@
           "downloads": 98
         },
         "dev.gaphunter.cmakecompanion": {
-          "downloads": 146
+          "downloads": 147
         },
         "dev.gaphunter.commitmessageconventioncompanion": {
           "downloads": 43
@@ -44538,7 +44538,7 @@
           "downloads": 71
         },
         "dev.gaphunter.jsonschemacompanion": {
-          "downloads": 161
+          "downloads": 162
         },
         "dev.gaphunter.jsontocodecompanion": {
           "downloads": 79
@@ -44595,13 +44595,13 @@
           "downloads": 55
         },
         "dev.gaphunter.materialcompanion": {
-          "downloads": 61
+          "downloads": 62
         },
         "dev.gaphunter.mergeconflictleftovercompanion": {
           "downloads": 133
         },
         "dev.gaphunter.mermaidcompanion": {
-          "downloads": 1791
+          "downloads": 1798
         },
         "dev.gaphunter.micrometertimersamplecompanion": {
           "downloads": 65
@@ -44628,7 +44628,7 @@
           "downloads": 125
         },
         "dev.gaphunter.npmpeerdependencycompanion": {
-          "downloads": 83
+          "downloads": 84
         },
         "dev.gaphunter.objectmapperreusecompanion": {
           "downloads": 59
@@ -44637,7 +44637,7 @@
           "downloads": 61
         },
         "dev.gaphunter.openapicompanion": {
-          "downloads": 340
+          "downloads": 341
         },
         "dev.gaphunter.otelspannamingcompanion": {
           "downloads": 64
@@ -44667,7 +44667,7 @@
           "downloads": 49
         },
         "dev.gaphunter.postmanopenapidriftcompanion": {
-          "downloads": 95
+          "downloads": 96
         },
         "dev.gaphunter.prometheusmetricnamingcompanion": {
           "downloads": 151
@@ -44685,7 +44685,7 @@
           "downloads": 54
         },
         "dev.gaphunter.reactnativecompanion": {
-          "downloads": 639
+          "downloads": 646
         },
         "dev.gaphunter.redislockmissingttlcompanion": {
           "downloads": 83
@@ -44745,7 +44745,7 @@
           "downloads": 186
         },
         "dev.gaphunter.ssrfallowlistbypasscompanion": {
-          "downloads": 47
+          "downloads": 48
         },
         "dev.gaphunter.ssrfunsanitizedurlcompanion": {
           "downloads": 59
