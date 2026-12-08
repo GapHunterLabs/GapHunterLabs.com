@@ -656,8 +656,8 @@
     "lastmod": "2026-09-28"
   },
   "vscode/php-composer-script-companion": {
-    "fingerprint": "{\"displayName\": \"PHP Composer Script Companion\", \"marketplaceUrl\": \"https://marketplace.visualstudio.com/items?itemName=GapHunterLabs.php-composer-script-companion\", \"niche\": \"PHP Tooling\", \"pitch\": \"Flags an orphan `composer.json` script -- never called from itself, CI configs, or README.md.\", \"version\": \"0.1.1\"}",
-    "lastmod": "2026-09-28"
+    "fingerprint": "{\"displayName\": \"PHP Composer Script Companion\", \"marketplaceUrl\": \"https://marketplace.visualstudio.com/items?itemName=GapHunterLabs.php-composer-script-companion\", \"niche\": \"PHP Tooling\", \"pitch\": \"Flags an orphan `composer.json` script -- never called from itself, CI configs, or README.md.\", \"version\": \"0.2.0\"}",
+    "lastmod": "2026-12-08"
   },
   "vscode/php-security-companion": {
     "fingerprint": "{\"displayName\": \"PHP Security Companion\", \"marketplaceUrl\": \"https://marketplace.visualstudio.com/items?itemName=GapHunterLabs.php-security-companion\", \"niche\": \"PHP Security\", \"pitch\": \"5 turnkey PHP injection-sink checks in one extension: SQL, shell, file inclusion, function injection, and open redirect.\", \"version\": \"0.1.1\"}",

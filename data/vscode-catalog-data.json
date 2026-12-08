@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-07 16:30:01 UTC",
+  "generatedAt": "2026-12-08 07:24:18 UTC",
   "totalExtensions": 33,
-  "totalInstalls": 339,
+  "totalInstalls": 340,
   "pendingCount": 0,
   "extensions": [
     {
@@ -282,10 +282,10 @@
       "repo": "vscode-php-composer-script-companion",
       "githubUrl": "https://github.com/GapHunterLabs/vscode-php-composer-script-companion",
       "marketplaceUrl": "https://marketplace.visualstudio.com/items?itemName=GapHunterLabs.php-composer-script-companion",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "publishedDate": "2026-09-11T12:21:15.703Z",
-      "lastUpdated": "2026-09-14T00:11:06.96Z",
-      "installs": 10,
+      "lastUpdated": "2026-12-08T00:28:32.753Z",
+      "installs": 11,
       "rating": null,
       "ratingCount": 0
     },
