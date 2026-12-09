@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08 16:05:04 UTC",
+  "generatedAt": "2026-12-09 06:20:51 UTC",
   "totalPlugins": 147,
   "totalDownloads": 17680,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-02",
-      "totalDownloads": 16783
-    },
     {
       "date": "2026-12-03",
       "totalDownloads": 17072
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-08",
       "totalDownloads": 17680
+    },
+    {
+      "date": "2026-12-09",
+      "totalDownloads": 17680
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-08",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 24
-    },
-    {
-      "date": "2026-12-08",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 8
-    },
-    {
-      "date": "2026-12-08",
-      "type": "growth",
-      "name": "API Security Companion",
-      "niche": "API Security",
-      "delta": 6
-    },
-    {
-      "date": "2026-12-08",
-      "type": "growth",
-      "name": "Spreadsheet Companion",
-      "niche": "CSV/XLSX Tooling",
-      "delta": 5
-    },
-    {
-      "date": "2026-12-08",
-      "type": "growth",
-      "name": "JWT Companion",
-      "niche": "JWT / Auth Tooling",
-      "delta": 5
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
