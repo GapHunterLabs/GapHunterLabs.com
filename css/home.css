@@ -626,7 +626,8 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
    Hero: copy and figure only. Services: four tiles with one line each. Proof: three short cases and one quote. */
 .nb-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "copy figure"; align-items: center; }
 .nb-hero .nb-avail { margin-bottom: 4px; }
-.nb-hero .nb-proof span { display: inline; }
+.nb-hero .nb-proof span { display: inline; white-space: nowrap; }
+@media (max-width: 700px) { .nb-hero .nb-proof span { white-space: normal; } }
 .nb-svc-grid-v2 { margin-top: 0; }
 .nb-svc-grid-v2 .nb-svc-tile { gap: 6px; padding: 18px; }
 .nb-svc-pitch { margin: 0; font: 400 14px/1.5 var(--sans); color: var(--text-dim); }
