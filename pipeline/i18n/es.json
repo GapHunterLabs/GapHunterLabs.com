@@ -2144,7 +2144,7 @@
   "secret-scanner-cli (secret scanner)": "secret-scanner-cli (escáner de secretos)",
   "secret-scanner-cli finds leaked credentials on your machine: {n} exact formats plus a strict name and entropy check, in the terminal, a Git pre-commit hook, a coding agent and GitHub Actions. No network calls.": "secret-scanner-cli encuentra credenciales filtradas en tu máquina: {n} formatos exactos más una revisión estricta de nombre y entropía, en la terminal, un hook de pre-commit de Git, un agente de código y GitHub Actions. Sin llamadas de red.",
   "secret-scanner-cli quick facts": "Datos breves de secret-scanner-cli",
-  "secret-scanner-cli: Gap Hunter Labs": "secret-scanner-cli: Gap Hunter Labs",
+  "secret-scanner-cli: local secret scanner | Gap Hunter Labs": "secret-scanner-cli: escáner local de secretos | Gap Hunter Labs",
   "secret-scanner-cli: catch a secret before it is committed": "secret-scanner-cli: detén un secreto antes del commit",
   "{n} exact credential formats, plus a strict name and entropy check.": "{n} formatos exactos de credenciales, más una revisión estricta de nombre y entropía."
 }
