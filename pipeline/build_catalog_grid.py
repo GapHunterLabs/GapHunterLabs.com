@@ -357,6 +357,8 @@ def build(dry_run: bool = False) -> None:
     try:
         derived = {key: platform_pages.derive(html, key, items, alternates_html, lang_switch_html)
                    for key, items in (("vscode", vsx), ("atlassian", atl))}
+        # 2026-12-09: /catalog/paid/, the JetBrains plugins with a paid or Pro tier (see platform_pages.PAID)
+        derived["paid"] = platform_pages.derive_paid(html, src.plugins, alternates_html, lang_switch_html)
     except platform_pages.PlatformPageError as exc:
         die("platform pages: %s" % exc)
 
@@ -368,7 +370,8 @@ def build(dry_run: bool = False) -> None:
     CATALOG_PAGE.write_text(html, encoding="utf-8")
     print("[build_catalog_grid] catalog/index.html: %d tarjetas pre-renderizadas (la tabla la arma catalog.js)" % len(rows))
     for key, page in derived.items():
-        out = ROOT / platform_pages.PLATFORMS[key]["path"].strip("/") / "index.html"
+        cfg = platform_pages.PAID if key == "paid" else platform_pages.PLATFORMS[key]
+        out = ROOT / cfg["path"].strip("/") / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(page, encoding="utf-8")
         print("[build_catalog_grid] %s" % out.relative_to(ROOT).as_posix())

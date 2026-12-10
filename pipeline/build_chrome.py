@@ -112,6 +112,8 @@ ES_PATHS = {
     # 2026-12-06: one page per platform (pipeline/build_catalog_grid.py derives them from /catalog/)
     "/catalog/vscode/": "/es/catalogo/vscode/",
     "/catalog/atlassian/": "/es/catalogo/atlassian/",
+    # 2026-12-09: the paid and Pro plugins (pipeline/platform_pages.py, PAID)
+    "/catalog/paid/": "/es/catalogo/de-pago/",
     "/methodology/": "/es/metodologia/",
     "/engineering-evidence/": "/es/ingenieria-y-evidencia/",
     "/engineering-evidence/case-studies/": "/es/ingenieria-y-evidencia/casos-de-estudio/",
@@ -284,7 +286,7 @@ def footer_html(active):
                       link(EE + "third-party-plugin-audits/", "Third-party plugin audits"),
                       link(EE + "case-studies/", "Plugin case studies"),
                       link("/methodology/", "Methodology"), link("/writing/", "Blog")]),
-        ("Tools", [link("/catalog/", "Plugin catalog"), link("/catalog/?pricing=paid", "Paid &amp; Pro plugins"),
+        ("Tools", [link("/catalog/", "Plugin catalog"), link("/catalog/paid/", "Paid &amp; Pro plugins"),
                    link("/catalog/vscode/", "VS Code extensions"), link("/ghl-jail/", "ghl-jail (Windows sandbox)"),
                    link("/secret-scanner-cli/", "secret-scanner-cli (secret scanner)")]),
         # 2026-11-08: sponsorship is its own line of support, not a service (a service has a fixed scope and date).

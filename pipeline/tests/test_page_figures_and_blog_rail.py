@@ -65,7 +65,7 @@ class PageFiguresTest(unittest.TestCase):
         # A page left out of PAGES keeps its old inlined SVG and silently goes stale when the figure changes.
         # the platform pages are copies of the catalog page, rewritten by build_catalog_grid.py on every rebuild
         owned = {"index.html", "catalog/index.html", "catalog/vscode/index.html", "catalog/atlassian/index.html",
-                 "sponsors/index.html", "engineering-evidence/index.html"}
+                 "catalog/paid/index.html", "sponsors/index.html", "engineering-evidence/index.html"}
         marker = re.compile(r"<!-- PRERENDER:ISO:([a-z0-9-]+):START -->")
         found = set()
         for page in ROOT.glob("**/index.html"):

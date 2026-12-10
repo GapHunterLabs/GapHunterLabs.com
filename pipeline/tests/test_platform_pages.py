@@ -183,6 +183,129 @@ class SiteTest(unittest.TestCase):
                 self.assertRegex(CATALOG, r'<a class="platform-tab" role="tab" id="tab-%s" href="%s"' % (tab, re.escape(path)))
 
 
+PLUGINS = json.loads((ROOT / "data" / "catalog-data.json").read_text(encoding="utf-8"))["plugins"]
+PAID_REPOS = sorted(p["repo"] for p in PLUGINS if p.get("pricing") in ("PAID", "FREEMIUM"))
+
+
+def derive_paid(html=CATALOG, plugins=None):
+    return P.derive_paid(html, PLUGINS if plugins is None else plugins, alternates_html, lang_switch_html)
+
+
+def card_repos(html):
+    return re.findall(r'<a class="plugin-card" href="/catalog/[^"]*" data-repo="([^"]+)"', html)
+
+
+class PaidPageTest(unittest.TestCase):
+    """/catalog/paid/ (2026-12-09): the paid and freemium JetBrains plugins, so no link has to use ?pricing=paid."""
+
+    def test_head_is_the_paid_page(self):
+        h = derive_paid()
+        url = S + P.PAID["path"]
+        self.assertEqual(re.findall(r'<link rel="canonical" href="([^"]+)">', h), [url])
+        self.assertIn('<link rel="alternate" hreflang="es" href="%s%s">' % (S, P.PAID["es_path"]), h)
+        self.assertIn("<title>Paid and Pro JetBrains Plugins | Gap Hunter Labs</title>", h)
+
+    def test_cards_are_exactly_the_paid_and_freemium_plugins_in_catalog_order(self):
+        h = derive_paid()
+        repos = card_repos(h)
+        self.assertEqual(sorted(repos), PAID_REPOS)
+        self.assertEqual(repos, [r for r in card_repos(CATALOG) if r in PAID_REPOS])
+        self.assertNotIn('data-pricing="FREE"', h)
+        self.assertIn('<h2 id="paidTitle">%d plugins with a paid or Pro tier</h2>' % len(PAID_REPOS), h)
+
+    def test_nothing_that_filters_the_whole_catalog_is_left(self):
+        h = derive_paid()
+        for gone in ('class="platform-panel', "catalog-explore", 'id="pricingFilter"', 'id="searchInput"',
+                     "catalog-about", "/js/catalog", "/js/vscode-catalog", "/js/atlassian-catalog"):
+            with self.subTest(gone=gone):
+                self.assertNotIn(gone, h)
+        self.assertIn("catalog-services", h)            # team licenses stay: they are about these plugins
+        self.assertNotIn(P.PAID_BUTTON, h)             # but not the button to this same page
+
+    def test_switcher_has_no_current_platform(self):
+        h = derive_paid()
+        self.assertIn('<nav class="platform-tabs" aria-label="Platform">', h)
+        self.assertNotIn('aria-current="page"', re.search(r'<nav class="platform-tabs".*?</nav>', h, re.S).group(0))
+
+    def test_json_ld_lists_the_paid_plugins(self):
+        ld = jsonld(derive_paid())
+        self.assertEqual(ld["url"], S + P.PAID["path"])
+        self.assertEqual(ld["mainEntity"]["numberOfItems"], len(PAID_REPOS))
+        self.assertEqual(sorted(i["url"] for i in ld["mainEntity"]["itemListElement"]),
+                         sorted("%s/catalog/%s/" % (S, r) for r in PAID_REPOS))
+        self.assertEqual([i["item"] for i in ld["breadcrumb"]["itemListElement"]],
+                         [S + "/", S + "/catalog/", S + P.PAID["path"]])
+
+    def test_no_query_url_survives(self):
+        h = derive_paid()
+        self.assertNotIn("?pricing=", h)
+        self.assertNotIn("?platform=", h)
+
+    def test_one_plugin_is_singular(self):
+        one = [dict(p, pricing="FREE") if p["repo"] != PAID_REPOS[0] else p for p in PLUGINS]
+        html = CATALOG
+        for r in PAID_REPOS[1:]:     # the catalog page agrees with the data: only the first card stays paid
+            html = re.sub(r'(data-repo="%s"[^>]*data-pricing=")(?:PAID|FREEMIUM)"' % re.escape(r), r'\1FREE"', html, count=1)
+        self.assertIn('<h2 id="paidTitle">1 plugin with a paid or Pro tier</h2>', derive_paid(html, one))
+
+    def test_cards_and_data_that_disagree_stop_the_build(self):
+        extra = PLUGINS + [{"repo": "not-on-the-page-companion", "pricing": "PAID", "name": "X"}]
+        no_paid = [dict(p, pricing="FREE") for p in PLUGINS]
+        dropped = re.sub(r'<a class="plugin-card" href="/catalog/%s/".*?</a>' % re.escape(PAID_REPOS[0]), "", CATALOG,
+                         count=1, flags=re.S)
+        demoted = re.sub(r'(data-repo="%s"[^>]*data-pricing=")(?:PAID|FREEMIUM)"' % re.escape(PAID_REPOS[0]),
+                         r'\1FREE"', CATALOG, count=1)
+        self.assertNotEqual(dropped, CATALOG)
+        self.assertNotEqual(demoted, CATALOG)
+        for label, html, plugins in (("a paid plugin missing from the data", CATALOG, extra),
+                                     ("no paid plugin at all", CATALOG, no_paid),
+                                     ("a paid card missing from the page", dropped, None),
+                                     ("a paid card marked free on the page", demoted, None)):
+            with self.subTest(case=label), self.assertRaises(P.PlatformPageError):
+                derive_paid(html, plugins)
+
+    def test_no_paid_plugin_on_the_page_nor_in_the_data_stops_the_build(self):
+        # both sides agree on zero: only the "no paid plugin" guard stops an empty page
+        html = re.sub(r'data-pricing="(?:PAID|FREEMIUM)"', 'data-pricing="FREE"', CATALOG)
+        self.assertNotIn('data-pricing="PAID"', html)
+        with self.assertRaisesRegex(P.PlatformPageError, "no paid or freemium plugin"):
+            derive_paid(html, [dict(p, pricing="FREE") for p in PLUGINS])
+
+    def test_missing_parts_of_the_source_stop_the_build(self):
+        for label, (pattern, repl) in (
+                ("the catalog's paid button", (re.escape(P.PAID_BUTTON), "")),
+                ("the services section", (r'<section class="catalog-services"', "<section")),
+                ("the about section", (r'<section class="catalog-about"', "<section")),
+                ("the JetBrains panel", (r'<section class="platform-panel" id="jetbrains"', "<section")),
+                ("the canonical", (r'<link rel="canonical" href="[^"]*">', ""))):
+            broken, n = re.subn(pattern, repl, CATALOG, count=1)
+            self.assertEqual(n, 1, label)
+            with self.subTest(case=label), self.assertRaises(P.PlatformPageError):
+                derive_paid(broken)
+
+    def test_built_pages_match_and_both_languages_are_paired(self):
+        strip = lambda h: re.sub(r"\?v=[0-9a-f]+", "", h)
+        built = (ROOT / "catalog" / "paid" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(strip(built), strip(derive_paid()))
+        self.assertEqual(ES_PATHS.get(P.PAID["path"]), P.PAID["es_path"])
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for path in (P.PAID["path"], P.PAID["es_path"]):
+            self.assertIn("<loc>%s%s</loc>" % (S, path), sitemap)
+        es = (ROOT / P.PAID["es_path"].strip("/") / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<link rel="canonical" href="%s%s">' % (S, P.PAID["es_path"]), es)
+        self.assertEqual(sorted(card_repos(es.replace('href="/es/catalogo/', 'href="/catalog/'))), PAID_REPOS)
+
+    def test_no_page_links_to_a_pricing_query(self):
+        offenders = []
+        for f in ROOT.rglob("*.html"):
+            rel = f.relative_to(ROOT).as_posix()
+            if rel.startswith(("pipeline/", "_review/", "a11y/", "node_modules/")) or "/node_modules/" in rel:
+                continue
+            if re.search(r'(?:href="|"item":\s*")[^"]*\?pricing=', f.read_text(encoding="utf-8", errors="replace")):
+                offenders.append(rel)
+        self.assertEqual(offenders, [])
+
+
 class BreadcrumbCheckTest(unittest.TestCase):
     """_review/verify_seo.py's site-wide breadcrumb check: the gap that let /catalog/?platform=vscode through."""
 
