@@ -85,7 +85,7 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
   align-items: start;
   padding: 64px 0 52px;
 }
-/* Background: the isometric floor grid (pipeline/iso), faded towards the edges. */
+/* Background: the module grid of the figures (pipeline/iso), faded towards the edges. */
 .nb-hero-grid { position: absolute; z-index: -1; inset: 0 0 auto auto; width: 72%; pointer-events: none; opacity: 0.9;
   -webkit-mask-image: radial-gradient(ellipse at 60% 30%, #000 25%, transparent 70%);
   mask-image: radial-gradient(ellipse at 60% 30%, #000 25%, transparent 70%); }

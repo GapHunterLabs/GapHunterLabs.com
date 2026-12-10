@@ -37,7 +37,7 @@ STEPS = (
     ("build_blog.py", (), "the Blog index from data/blog-cases.json"),
     ("build_evidence.py", (), "the evidence hub's case cards and counts, from data/blog-cases.json and the four "
                               "evidence pages"),
-    ("build_page_figures.py", (), "the isometric figure of the hand-made pages (services, security, Blog): after "
+    ("build_page_figures.py", (), "the figure of the hand-made pages (services, security, Blog): after "
                                   "build_blog, which rewrites the Blog page, and before build_i18n"),
     ("build_plugin_pages.py", ("--sitemap", "--inject"), "one page per plugin, the sitemap and the hash shim"),
     ("build_feed.py", (), "the plugins RSS feed"),
@@ -60,7 +60,7 @@ EXCLUDED = {
     "build_icons.py": "needs the simple-icons npm package; writes pipeline/icons.json only when a brand icon is added",
     "build_critical_css.py": "renders the home with Chromium; writes pipeline/critical/home.css when the CSS or the "
                              "first screen changes, and verify_site.py fails until it is run",
-    "build_iso_figures.py": "needs Node and the isometric build packages; writes the committed pipeline/iso/out/*.svg "
+    "build_iso_figures.py": "needs Node; writes the committed pipeline/iso/out/*.svg "
                             "only when a figure changes, and the page generators inline those files",
     "build_og_images.py": "renders one PNG per plugin with Chromium; run by hand when a plugin is added",
     "build_page_og.py": "renders the page social images with Chromium; build_services.py --check fails when their "

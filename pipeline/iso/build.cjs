@@ -4,7 +4,7 @@
 // pipeline/iso_figures.py applies the same rules again when a page inlines a figure.
 const fs = require('fs');
 const path = require('path');
-const { BUDGET, measure } = require('./kit.cjs');
+const { BUDGET, measure } = require('./flat.cjs');
 
 const OUT = path.join(__dirname, 'out');
 

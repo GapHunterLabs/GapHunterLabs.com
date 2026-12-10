@@ -1,4 +1,4 @@
-"""Tests for the isometric figures: the budget rules, the theme tokens they read, and the pages that inline them.
+"""Tests for the site figures: the budget rules, the theme tokens they read, and the pages that inline them.
 
     python -m unittest discover -s pipeline/tests -v
 """
@@ -63,6 +63,11 @@ class FigureRulesTest(unittest.TestCase):
             self.assertEqual(report[name]["bytes"], len(svg.encode()), name)
             self.assertEqual(report[name]["problems"], [], name)
 
+    def inside(self, extra):
+        # put markup right after the root <svg> tag (the flat figures have no <defs>)
+        root = re.match(r"<svg\b[^>]*>", self.svg).group(0)
+        return self.svg.replace(root, root + extra, 1)
+
     def broken(self, mutated, needle):
         found = F.problems("thumb-audits", mutated)
         self.assertTrue(any(needle in p for p in found), "%r not in %r" % (needle, found))
@@ -73,17 +78,17 @@ class FigureRulesTest(unittest.TestCase):
                       'fill="var(--signal)"', 'fill="url(javascript:x)"'):
             with self.subTest(color=color):
                 self.broken(self.svg.replace('fill="var(--iso-ink)"', color, 1) if 'fill="var(--iso-ink)"' in self.svg
-                            else self.svg.replace("<defs>", "<defs><rect %s/>" % color, 1), "hard-coded colors")
+                            else self.inside("<rect %s/>" % color), "hard-coded colors")
 
     def test_rejects_live_filters(self):
         for f in ('<filter id="iso-thumb-audits-x"><feGaussianBlur stdDeviation="3"/></filter>',
                   '<filter id="iso-thumb-audits-y"/>', '<g filter="url(#iso-thumb-audits-x)"/>'):
             with self.subTest(filter=f):
-                self.broken(self.svg.replace("<defs>", "<defs>" + f, 1), "live filter")
+                self.broken(self.inside(f), "live filter")
 
     def test_rejects_ids_and_references_outside_the_figure(self):
-        self.broken(self.svg.replace("<defs>", '<defs><linearGradient id="top"/>', 1), "prefix")
-        self.broken(self.svg.replace("<defs>", '<defs><linearGradient id="iso-hero-top"/>', 1), "prefix")
+        self.broken(self.inside('<linearGradient id="top"/>'), "prefix")
+        self.broken(self.inside('<linearGradient id="iso-hero-top"/>'), "prefix")
         self.broken(self.svg.replace("</svg>", '<rect fill="url(#iso-hero-top)"/></svg>'), "references outside")
 
     def test_rejects_a_figure_screen_readers_would_announce(self):
@@ -98,7 +103,7 @@ class FigureRulesTest(unittest.TestCase):
 
     def test_rejects_script(self):
         self.broken(self.svg.replace("</svg>", "<script>alert(1)</script></svg>"), "script")
-        self.broken(self.svg.replace("<defs>", '<defs><rect onload="x()"/>', 1), "script")
+        self.broken(self.inside('<rect onload="x()"/>'), "script")
 
     def test_budget_limits_just_below_at_and_above(self):
         base = self.svg
@@ -188,13 +193,18 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("build_iso_figures.py", [s for s, _, _ in R.STEPS])
         self.assertIn("Node", R.EXCLUDED["build_iso_figures.py"])
 
-    def test_dependencies_are_pinned_to_exact_versions(self):
+    def test_the_figure_kit_needs_no_package(self):
+        # 2026-12-10: the flat kit replaced the isometric one (@elchininet/isometric and jsdom are gone)
         dev = json.loads((PIPELINE / "package.json").read_text(encoding="utf-8"))["devDependencies"]
-        self.assertEqual(dev.get("@elchininet/isometric"), "4.0.0")
-        self.assertEqual(dev.get("jsdom"), "31.0.0")
+        self.assertNotIn("@elchininet/isometric", dev)
+        self.assertNotIn("jsdom", dev)
+        self.assertFalse((PIPELINE / "iso" / "kit.cjs").exists())
+        for f in [PIPELINE / "iso" / "flat.cjs", PIPELINE / "iso" / "build.cjs"] + sorted((PIPELINE / "iso" / "figures").glob("*.cjs")):
+            with self.subTest(file=f.name):
+                reqs = re.findall(r"require\('([^']+)'\)", f.read_text(encoding="utf-8"))
+                self.assertEqual([r for r in reqs if r not in ("fs", "path", "./flat.cjs", "../flat.cjs")], [])
 
-    @unittest.skipUnless(shutil.which("node") and (PIPELINE / "node_modules" / "@elchininet" / "isometric").is_dir(),
-                         "needs Node and npm ci in pipeline/")
+    @unittest.skipUnless(shutil.which("node"), "needs Node")
     def test_the_committed_svg_files_are_what_the_figure_sources_draw(self):
         script = ("const p=require('path');const out={};for(const n of %s){out[n]=require(p.join(%s,'figures',n+'.cjs'))('iso-'+n)}"
                   "process.stdout.write(JSON.stringify(out))" % (json.dumps(FIGURES), json.dumps(str(PIPELINE / "iso"))))

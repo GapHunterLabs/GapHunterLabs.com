@@ -5,87 +5,87 @@
  },
  "figures": {
   "catalog": {
-   "bytes": 15686,
-   "nodes": 133,
+   "bytes": 1006,
+   "nodes": 9,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
    "problems": []
   },
   "evidence": {
-   "bytes": 14614,
-   "nodes": 123,
+   "bytes": 1041,
+   "nodes": 10,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
    "problems": []
   },
   "grid": {
-   "bytes": 3537,
-   "nodes": 35,
+   "bytes": 842,
+   "nodes": 2,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
   },
   "hero": {
-   "bytes": 15582,
-   "nodes": 110,
+   "bytes": 1866,
+   "nodes": 15,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
    "problems": []
   },
   "security": {
-   "bytes": 10898,
-   "nodes": 94,
+   "bytes": 758,
+   "nodes": 7,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
    "problems": []
   },
   "services": {
-   "bytes": 12811,
-   "nodes": 110,
+   "bytes": 903,
+   "nodes": 8,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
    "problems": []
   },
   "sponsors": {
-   "bytes": 19421,
-   "nodes": 158,
+   "bytes": 940,
+   "nodes": 8,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
    "problems": []
   },
   "thumb-analysis": {
-   "bytes": 7089,
-   "nodes": 67,
+   "bytes": 1357,
+   "nodes": 10,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
   },
   "thumb-audits": {
-   "bytes": 7555,
-   "nodes": 72,
+   "bytes": 947,
+   "nodes": 7,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
   },
   "thumb-security": {
-   "bytes": 8125,
-   "nodes": 77,
+   "bytes": 455,
+   "nodes": 4,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
   },
   "thumb-tickets": {
-   "bytes": 7740,
-   "nodes": 74,
+   "bytes": 792,
+   "nodes": 6,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
   },
   "writing": {
-   "bytes": 12641,
-   "nodes": 107,
+   "bytes": 1450,
+   "nodes": 12,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
    "problems": []
   }
  }
