@@ -493,6 +493,8 @@
 .gh-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none;
   font: 700 15px var(--sans); letter-spacing: -0.01em; white-space: nowrap; }
 .gh-logo { width: 24px; height: 24px; flex: none; }
+.gh-logo-base { fill: var(--text); }
+.gh-logo-signal { fill: var(--signal); }
 .gh-nav { display: flex; align-items: center; gap: 2px; flex: 1; min-width: 0; }
 .gh-nav-link { display: inline-flex; align-items: center; gap: 4px; padding: 6px 10px; border: 0; border-radius: var(--radius);
   background: none; color: var(--text-dim); font: 500 13.5px var(--sans); text-decoration: none; cursor: pointer; white-space: nowrap; }
@@ -630,7 +632,7 @@
 .gh-footer-about img { width: 64px; height: 64px; flex: none; border-radius: 50%; border: 1px solid var(--border); object-fit: cover; }
 .gh-footer-about p { max-width: none; font-size: 13.5px; line-height: 1.55; color: var(--text-dim); }
 .gh-footer-about p strong { color: var(--text); }
-.gh-footer-about-title { margin: 0 0 4px; color: var(--signal) !important; font: 600 11px/1.4 var(--mono) !important; letter-spacing: 0.1em; text-transform: uppercase; }
+.gh-footer-about-title { margin: 0 0 4px; color: var(--signal) !important; font: 600 13px/1.4 var(--mono) !important; letter-spacing: 0.1em; text-transform: uppercase; }
 .gh-footer-about-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 8px !important; }
 .gh-footer-about-links a { color: var(--text); font-size: 13px; text-decoration: underline; text-underline-offset: 0.18em; }
 .gh-footer-cols { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }

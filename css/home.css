@@ -103,7 +103,9 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
   letter-spacing: -0.035em;
 }
 .nb-lede { margin-top: 16px; max-width: 60ch; font-size: 16px; line-height: 1.65; color: var(--text-dim); }
-.nb-proof { margin-top: 16px; font: 600 13px/1.5 var(--mono); letter-spacing: 0.01em; color: var(--text); }
+.nb-proof { margin-top: 16px; font: 600 15px/1.5 var(--mono); letter-spacing: 0.01em; color: var(--text); }
+.nb-proof a { color: inherit; text-decoration: underline 1px; text-underline-offset: 0.2em; }
+.nb-proof a:hover { text-decoration-thickness: 2px; }
 .nb-hero .nb-actions { margin-top: 24px; }
 
 .nb-lede-more { margin-top: 12px; font-size: 14.5px; }
@@ -329,7 +331,7 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
   color: inherit; text-decoration: none; transition: border-color 0.15s; }
 .nb-feat:hover { border-color: var(--border-strong); }
 .nb-feat-name { font: 600 14px/1.35 var(--sans); color: var(--text); }
-.nb-feat-meta { grid-column: 1; font: 500 12px/1.4 var(--mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
+.nb-feat-meta { grid-column: 1; font: 500 14px/1.4 var(--mono); color: var(--text-dim); font-variant-numeric: tabular-nums; }
 .nb-feat .badge { grid-column: 2; grid-row: 1 / span 2; }
 .nb-cr-all { font: 600 13.5px/1 var(--sans); color: var(--signal); text-decoration: none; }
 .nb-cr-all:hover { text-decoration: underline; }
@@ -435,7 +437,7 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
 .nb-svc-tile .b-ico { box-sizing: content-box; width: 18px; height: 18px; padding: 7px; margin-bottom: 10px; border-radius: var(--radius);
   fill: currentColor; color: var(--signal); background: color-mix(in srgb, var(--signal) 12%, transparent); }
 .nb-svc-name { font: 600 14px/1.3 var(--sans); color: var(--text); }
-.nb-svc-sub { font: 500 12px/1.4 var(--sans); }
+.nb-svc-sub { font: 500 14px/1.4 var(--sans); }
 .nb-svc-grid .nb-svc-tile { text-decoration: none; }
 .nb-svc-tile:hover { border-color: var(--border-strong); }
 .nb-svc-tile:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
@@ -624,7 +626,8 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
    Hero: copy and figure only. Services: four tiles with one line each. Proof: three short cases and one quote. */
 .nb-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "copy figure"; align-items: center; }
 .nb-hero .nb-avail { margin-bottom: 4px; }
-.nb-hero .nb-proof span { display: inline; }
+.nb-hero .nb-proof span { display: inline; white-space: nowrap; }
+@media (max-width: 700px) { .nb-hero .nb-proof span { white-space: normal; } }
 .nb-svc-grid-v2 { margin-top: 0; }
 .nb-svc-grid-v2 .nb-svc-tile { gap: 6px; padding: 18px; }
 .nb-svc-pitch { margin: 0; font: 400 14px/1.5 var(--sans); color: var(--text-dim); }
@@ -635,12 +638,12 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
 .nb-case-card:hover { border-color: var(--border-strong); }
 .nb-case-metric { font: 700 20px/1.3 var(--sans); color: var(--text); }
 .nb-case-title { font: 400 14px/1.5 var(--sans); color: var(--text-dim); }
-.nb-case-meta { font: 500 12px/1.4 var(--mono); color: var(--text-faint); }
+.nb-case-meta { font: 500 14px/1.4 var(--mono); color: var(--text-faint); }
 .nb-quote { grid-column: 1 / -1; margin: 0; padding: 18px 22px; border-left: 3px solid var(--signal); background: var(--surface-2);
   border-radius: var(--radius); }
 .nb-quote blockquote { margin: 0; }
 .nb-quote p { margin: 0; font: 400 16px/1.6 var(--sans); color: var(--text); }
-.nb-quote figcaption { margin-top: 8px; font: 500 12px/1.4 var(--mono); }
+.nb-quote figcaption { margin-top: 8px; font: 500 14px/1.4 var(--mono); }
 .nb-quote figcaption a { color: var(--text-dim); }
 .nb-about-v2 { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: start; }
 .nb-about-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }

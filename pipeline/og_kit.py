@@ -32,10 +32,9 @@ SITE_HOST = "gaphunterlabs.com"
 W, H = 1200, 630
 
 LOGO = (
-    '<svg viewBox="172 81 675 782" aria-hidden="true">'
-    '<path d="M 511,81 L 847,283 L 725,351 L 508,223 L 296,348 L 296,588 L 463,691 L 342,765 L 173,665 L 172,281 Z" fill="#0151FC"/>'
-    '<path d="M 846,412 L 844,668 L 518,863 L 393,795 L 724,589 L 721,540 L 567,538 L 568,412 Z" fill="#01B3FD"/>'
-    '<polygon points="569,413 695,413 695,539 569,539" fill="#02F172"/></svg>'
+    '<svg viewBox="0 0 512 512" aria-hidden="true">'
+    '<path d="M128 0H384A128 128 0 0 1 512 128V256A256 256 0 0 0 256 512H128A128 128 0 0 1 0 384V128A128 128 0 0 1 128 0Z" fill="#EDEDED"/>'
+    '<path d="M512 512L288 512A224 224 0 0 1 512 288Z" fill="#FF6A1A"/></svg>'
 )
 
 # Badge registry: key -> (label, icon, variant, brand hex). Labels are translated with the site's own dictionary.
@@ -123,7 +122,7 @@ BASE_CSS = r"""
   .frame { position:absolute; inset:0; padding:46px 64px 40px; display:flex; flex-direction:column; }
   .top { display:flex; align-items:center; justify-content:space-between; gap:24px; flex:none; }
   .brand { display:flex; align-items:center; gap:14px; font:700 26px/1 "IBM Plex Sans",sans-serif; letter-spacing:-0.01em; color:#EDEDED; }
-  .brand svg { width:34px; height:39px; display:block; }
+  .brand svg { width:36px; height:36px; display:block; }
   .eyebrow { font:600 20px/1.2 "JetBrains Mono",monospace; letter-spacing:.12em; text-transform:uppercase; color:#FF6A1A; text-align:right;
     max-width:640px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .main { flex:1 1 auto; min-height:0; display:flex; flex-direction:column; justify-content:center; padding:14px 0 10px; overflow:hidden; }

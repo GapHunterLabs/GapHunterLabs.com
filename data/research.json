@@ -5,9 +5,9 @@
     "repo": "JetBrains/intellij-community",
     "author": "kendjm",
     "total": 8,
-    "integrated": 2,
-    "open": 6,
-    "verifiedBy": "gh search prs --author kendjm --repo JetBrains/intellij-community (2026-10-31) + ticket state on YouTrack (2026-10-29)"
+    "integrated": 3,
+    "open": 5,
+    "verifiedBy": "gh search prs --author kendjm --repo JetBrains/intellij-community (2026-12-10): #3696, #3698 and #3699 integrated (merge commit or a maintainer comment with the commit), 5 open"
   },
   "advisoriesClosedUpstream": {
     "count": 10,

@@ -17,8 +17,8 @@ Measured:
   through the first one).
 Not measured: the Tailwind classes, and CSS that JavaScript writes at run time.
 
-Since 2026-11-09 the three logo colors appear only as fill="" of the logo SVG (pages, favicon.svg) and in the social
-images; logo_color_uses() lists any other use.
+Since 2026-12-10 the logo draws from the theme (--text and --signal) and has no colors of its own. The three colors
+of the previous logo are retired: retired_logo_color_uses() lists any use of them, an SVG fill included.
 """
 import json
 import re
@@ -46,7 +46,7 @@ CAPS = {
 GOALS = {"font_sizes": 10, "spacing": 13, "breakpoints": 6, "fixed_radii": 0, "shadows": 3, "z_index": 6,
          "fixed_colors": 2}
 
-LOGO_COLORS = ("#0151FC", "#01B3FD", "#02F172")
+RETIRED_LOGO_COLORS = ("#0151FC", "#01B3FD", "#02F172")
 
 COMMENT = re.compile(r"/\*.*?\*/", re.S)
 STYLE_BLOCK = re.compile(r"<style\b[^>]*>(.*?)</style>", re.S | re.I)
@@ -144,28 +144,22 @@ def counts(items=None):
     return {k: len(v) for k, v in found.items()}
 
 
-LOGO_FILL = re.compile(r'fill="(#[0-9A-Fa-f]{6})"')
-
-
-def logo_color_uses(files=None):
-    """Every use of a logo color that is not the fill="" of an SVG path in a page or in favicon.svg.
+def retired_logo_color_uses(files=None):
+    """Every use of a color of the previous logo, an SVG fill included.
 
     files: iterable of (relative path, text); by default every tracked .html, .css, .js and .svg file."""
     if files is None:
         out = subprocess.run(["git", "ls-files", "*.html", "*.css", "*.js", "*.svg", "*.mjs", "*.cjs"], cwd=ROOT,
                              capture_output=True, text=True, check=True).stdout
         files = ((rel, (ROOT / rel).read_text(encoding="utf-8", errors="replace")) for rel in out.splitlines())
-    pattern = re.compile("|".join(c[1:] for c in LOGO_COLORS), re.I)
+    pattern = re.compile("|".join(c[1:] for c in RETIRED_LOGO_COLORS), re.I)
     bad = []
     for rel, text in files:
         if rel.endswith((".css", ".js", ".mjs", ".cjs")):  # a comment is not a use; keep the line numbers
             text = COMMENT.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
-        allowed = rel.endswith((".html", ".svg"))
-        fills = {m.start(1) + 1 for m in LOGO_FILL.finditer(text)} if allowed else set()
         for m in pattern.finditer(text):
-            if m.start() not in fills:
-                line = text.count("\n", 0, m.start()) + 1
-                bad.append(f"{rel}:{line}")
+            line = text.count("\n", 0, m.start()) + 1
+            bad.append(f"{rel}:{line}")
     return bad
 
 
@@ -194,8 +188,8 @@ def main(argv):
         return 0
     for k, v in found.items():
         print(f"{k:13} {len(v):3}  cap {CAPS[k]:3}  goal {GOALS[k]:3}")
-    bad = logo_color_uses()
-    print("logo colors outside the logo:", ", ".join(bad) if bad else "none")
+    bad = retired_logo_color_uses()
+    print("retired logo colors:", ", ".join(bad) if bad else "none")
     return 0
 
 
