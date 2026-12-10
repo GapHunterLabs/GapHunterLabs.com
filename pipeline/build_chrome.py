@@ -78,10 +78,9 @@ EVIDENCE_ITEMS = ((EE, "Evidence overview", "Everything that backs the work"),
 NAV = (("/services/", "Services"), ("Evidence", EVIDENCE_ITEMS), ("/catalog/", "Plugins"),
        ("/sponsors/", "Sponsors"), ("/writing/", "Blog"), ("/contact/", "Contact"))
 
-LOGO = ('<svg class="gh-logo" viewBox="0 0 1024 1024" aria-hidden="true">'
-        '<path d="M 511,81 L 847,283 L 725,351 L 508,223 L 296,348 L 296,588 L 463,691 L 342,765 L 173,665 L 172,281 Z" fill="#0151FC"/>'
-        '<path d="M 846,412 L 844,668 L 518,863 L 393,795 L 724,589 L 721,540 L 567,538 L 568,412 Z" fill="#01B3FD"/>'
-        '<polygon points="569,413 695,413 695,539 569,539" fill="#02F172"/></svg>')
+LOGO = ('<svg class="gh-logo" viewBox="0 0 512 512" aria-hidden="true">'
+        '<path class="gh-logo-base" d="M128 0H384A128 128 0 0 1 512 128V256A256 256 0 0 0 256 512H128A128 128 0 0 1 0 384V128A128 128 0 0 1 128 0Z"/>'
+        '<path class="gh-logo-signal" d="M512 512L288 512A224 224 0 0 1 512 288Z"/></svg>')
 
 ICON = {
     "system": '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="10" rx="1.5"/><path d="M7 17h6M10 13.5V17"/></svg>',

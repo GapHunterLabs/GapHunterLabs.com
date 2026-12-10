@@ -24,8 +24,8 @@ class SiteBudgetTest(unittest.TestCase):
             self.assertGreaterEqual(D.CAPS[kind], goal, kind)
         self.assertEqual(set(D.CAPS), set(D.GOALS))
 
-    def test_logo_colors_only_in_the_logo(self):
-        self.assertEqual(D.logo_color_uses(), [])
+    def test_the_retired_logo_colors_are_gone(self):
+        self.assertEqual(D.retired_logo_color_uses(), [])
 
     def test_the_pages_are_measured_too(self):
         names = [name for name, _, _ in D.sources()]
@@ -105,13 +105,18 @@ class MeasureTest(unittest.TestCase):
                          (["15px"], ["3px"], ["#AABBCC"]))
 
 
-class LogoColorTest(unittest.TestCase):
-    def test_fill_of_an_svg_is_allowed(self):
-        self.assertEqual(D.logo_color_uses([("a.html", '<path fill="#0151FC"/><path fill="#01b3fd"/>'),
-                                            ("favicon.svg", '<polygon fill="#02F172"/>')]), [])
+class RetiredLogoColorTest(unittest.TestCase):
+    def test_a_fill_of_an_svg_is_reported_too(self):
+        self.assertEqual(D.retired_logo_color_uses([("a.html", '<path fill="#0151FC"/><path fill="#01b3fd"/>'),
+                                                    ("favicon.svg", '<polygon fill="#02F172"/>')]),
+                         ["a.html:1", "a.html:1", "favicon.svg:1"])
+
+    def test_the_theme_colors_of_the_new_logo_are_not_reported(self):
+        self.assertEqual(D.retired_logo_color_uses([("favicon.svg", '<style>.b{fill:#0A0A0A}.s{fill:#B43C0A}</style>'),
+                                                    ("a.css", ".gh-logo-signal { fill: var(--signal); }")]), [])
 
     def test_any_other_use_is_reported(self):
-        self.assertEqual(D.logo_color_uses([
+        self.assertEqual(D.retired_logo_color_uses([
             ("a.css", "x{background:#0151FC}"),
             ("b.html", '<p style="color:#0151FC">'),
             ("c.js", "bar.style.background = '#02f172';"),
@@ -120,7 +125,7 @@ class LogoColorTest(unittest.TestCase):
         ]), ["a.css:1", "b.html:1", "c.js:1", "d.css:1", "e.html:1"])
 
     def test_a_comment_is_not_a_use_and_lines_are_kept(self):
-        self.assertEqual(D.logo_color_uses([("a.css", "/* the logo is #0151FC\n */\nx{color:#0151FC}")]), ["a.css:3"])
+        self.assertEqual(D.retired_logo_color_uses([("a.css", "/* the logo is #0151FC\n */\nx{color:#0151FC}")]), ["a.css:3"])
 
 
 if __name__ == "__main__":

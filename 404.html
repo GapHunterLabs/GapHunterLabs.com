@@ -23,6 +23,8 @@
   }
   .wrap { max-width: 480px; padding: 32px; text-align: center; }
   .mark { width: 56px; height: 56px; margin: 0 auto 24px; }
+  .mark-base { fill: var(--text); }
+  .mark-signal { fill: var(--signal); }
   h1 { font-size: 24px; margin: 0 0 8px; }
   p { color: var(--text-dim); line-height: 1.6; margin: 0 0 24px; font-size: 15px; }
   a.btn {
@@ -40,10 +42,9 @@
 </head>
 <body>
   <div class="wrap">
-    <svg class="mark" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-      <path d="M 511,81 L 847,283 L 725,351 L 508,223 L 296,348 L 296,588 L 463,691 L 342,765 L 173,665 L 172,281 Z" fill="#0151FC"/>
-      <path d="M 846,412 L 844,668 L 518,863 L 393,795 L 724,589 L 721,540 L 567,538 L 568,412 Z" fill="#01B3FD"/>
-      <polygon points="569,413 695,413 695,539 569,539" fill="#02F172"/>
+    <svg class="mark" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path class="mark-base" d="M128 0H384A128 128 0 0 1 512 128V256A256 256 0 0 0 256 512H128A128 128 0 0 1 0 384V128A128 128 0 0 1 128 0Z"/>
+      <path class="mark-signal" d="M512 512L288 512A224 224 0 0 1 512 288Z"/>
     </svg>
     <h1>Page not found</h1>
     <p>This page doesn't exist. Every plugin has its own page under <code>/catalog/&lt;plugin-slug&gt;/</code> — browse the full catalog to find the one you're after.</p>
