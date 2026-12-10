@@ -17,6 +17,8 @@
   "og-image.es.note=Proyectos de alcance fijo desde USD 2.000",
   "og-plugin-updates.en.note=Fixed price from USD 4,500",
   "og-plugin-updates.es.note=Precio fijo desde USD 4.500",
+  "og-secret-scanner-cli.en.note=No network calls · Apache-2.0",
+  "og-secret-scanner-cli.es.note=Sin llamadas de red · Apache-2.0",
   "og-services.en.note=Written deliverables · 50% on start, 50% on delivery",
   "og-services.en.row=Custom plugins and inspections | from USD 7,500 | 10 business days",
   "og-services.en.row=Dependency and CI/CD security review | from USD 4,800 | 5 business days",

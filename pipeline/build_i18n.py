@@ -57,7 +57,10 @@ SKIP_CLASSES = {"card-pitch", "card-name", "card-niche", "hs-name", "hs-niche", 
                 # writing (2026-11-03): el cuerpo del articulo se autora en ES
                 # directamente (flujo bilingue), no via diccionario. translate()
                 # salta este <main>; main() le inserta el <main> ES de pipeline/i18n/writing/.
-                "writing-article"}
+                "writing-article",
+                # 2026-12-09: commands and real tool output in a .terminal block stay as written. Translating the block
+                # through the dictionary collapses its line breaks into one line.
+                "no-i18n"}
 SKIP_IDS = {"tbody"}
 SKIP_IN = {"paid-card": {"h3", "p"}, "fact": {"code"}, "fact-data": {"span"}}   # ancestro con clase -> etiquetas de datos adentro
 ATTRS = ("aria-label", "title", "placeholder", "alt")

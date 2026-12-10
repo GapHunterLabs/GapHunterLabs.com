@@ -1587,6 +1587,10 @@
   "fingerprint": "1e687b41095868b90059",
   "lastmod": "2026-11-10"
  },
+ "https://gaphunterlabs.com/es/secret-scanner-cli/": {
+  "fingerprint": "72adab6dc39c750433c3",
+  "lastmod": "2026-12-09"
+ },
  "https://gaphunterlabs.com/es/seguridad/": {
   "fingerprint": "a326509712725fd398cc",
   "lastmod": "2026-10-29"
@@ -1622,6 +1626,10 @@
  "https://gaphunterlabs.com/privacy/": {
   "fingerprint": "76172cd8447a0b7603bf",
   "lastmod": "2026-11-03"
+ },
+ "https://gaphunterlabs.com/secret-scanner-cli/": {
+  "fingerprint": "f73d45fdb3adcd843b98",
+  "lastmod": "2026-12-09"
  },
  "https://gaphunterlabs.com/security/": {
   "fingerprint": "4210152e3712b75a474a",
