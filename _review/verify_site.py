@@ -531,7 +531,8 @@ PAGES_AT_390 = ["/", "/es/", "/catalog/", "/es/catalogo/", "/catalog/openapi-com
                 "/engineering-evidence/", "/engineering-evidence/jetbrains-platform-tickets/",
                 "/engineering-evidence/case-studies/", "/engineering-evidence/open-source-security-reports/",
                 "/engineering-evidence/third-party-plugin-audits/", "/contact/", "/security/", "/methodology/",
-                "/privacy/", "/terms/", "/ghl-jail/", "/sponsors/", "/es/patrocinadores/"]
+                "/privacy/", "/terms/", "/ghl-jail/", "/secret-scanner-cli/", "/sponsors/",
+                "/es/patrocinadores/", "/es/secret-scanner-cli/"]
 
 
 @check("pages", "no horizontal overflow at 390 px, no page errors")
