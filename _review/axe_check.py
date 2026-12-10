@@ -31,7 +31,7 @@ AXE = ROOT / "pipeline" / "node_modules" / "axe-core" / "axe.min.js"
 SAMPLE = [
     "/", "/services/", "/catalog/", "/contact/", "/methodology/",
     "/engineering-evidence/", "/engineering-evidence/jetbrains-platform-tickets/",
-    "/catalog/mermaid-companion/", "/ghl-jail/", "/secret-scanner-cli/", "/sponsors/", "/privacy/",
+    "/catalog/mermaid-companion/", "/ghl-jail/", "/secret-scanner-cli/", "/catalog/paid/", "/sponsors/", "/privacy/",
 ]
 
 
@@ -94,7 +94,13 @@ def main() -> int:
     if args.out:
         Path(args.out).write_text(json.dumps(results, indent=1), encoding="utf-8")
     print("TOTAL serias/criticas: %d en %d lecturas" % (serious_total, len(results)))
-    return 1 if serious_total else 0
+    # 2026-12-09: a page that does not load, a CSP error or a horizontal overflow fails too. Before, only serious
+    # violations did: a new page missing from the server answered 404 and the run still exited 0 without measuring it.
+    unread = sum(1 for r in results if "error" in r)
+    flagged = sum(1 for r in results if "error" not in r and (r["csp"] or r["overflow"] > 0))
+    if unread or flagged:
+        print("FALLA: %d lecturas sin cargar (HTTP), %d con CSP o desborde" % (unread, flagged))
+    return 1 if serious_total or unread or flagged else 0
 
 
 if __name__ == "__main__":

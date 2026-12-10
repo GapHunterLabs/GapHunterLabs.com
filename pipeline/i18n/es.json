@@ -2146,5 +2146,12 @@
   "secret-scanner-cli quick facts": "Datos breves de secret-scanner-cli",
   "secret-scanner-cli: local secret scanner | Gap Hunter Labs": "secret-scanner-cli: escáner local de secretos | Gap Hunter Labs",
   "secret-scanner-cli: catch a secret before it is committed": "secret-scanner-cli: detén un secreto antes del commit",
-  "{n} exact credential formats, plus a strict name and entropy check.": "{n} formatos exactos de credenciales, más una revisión estricta de nombre y entropía."
+  "{n} exact credential formats, plus a strict name and entropy check.": "{n} formatos exactos de credenciales, más una revisión estricta de nombre y entropía.",
+  "Each one fixes a documented gap in IntelliJ-based IDEs. A freemium plugin works for free and adds its Pro features with a license.": "Cada uno corrige una brecha documentada en los IDE basados en IntelliJ. Un plugin freemium funciona gratis y suma sus funciones Pro con una licencia.",
+  "JetBrains plugins with a paid or Pro tier": "Plugins de JetBrains de pago o con versión Pro",
+  "Paid and Pro JetBrains Plugins | Gap Hunter Labs": "Plugins de JetBrains de pago y Pro | Gap Hunter Labs",
+  "Prices and licenses are on each plugin&rsquo;s page on JetBrains Marketplace.": "Los precios y las licencias están en la página de cada plugin en JetBrains Marketplace.",
+  "The JetBrains plugins I sell: paid, or free with a Pro tier. Licenses, invoices and team seats go through JetBrains Marketplace.": "Los plugins de JetBrains que vendo: de pago, o gratis con una versión Pro. Las licencias, las facturas y los puestos para equipos van por JetBrains Marketplace.",
+  "{n} plugins with a paid or Pro tier": "{n} plugins de pago o con versión Pro",
+  "Gap Hunter Labs paid and Pro JetBrains plugins": "Plugins de JetBrains de pago y Pro de Gap Hunter Labs"
 }

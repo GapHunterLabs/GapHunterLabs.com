@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://gaphunterlabs.com"
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
 from site_config import OG_VERSION  # noqa: E402  (version of the og:image URLs)
-from platform_pages import PLATFORMS  # noqa: E402  (/catalog/vscode/ and /catalog/atlassian/ are not plugin pages)
+from platform_pages import PAID, PLATFORMS  # noqa: E402  (/catalog/vscode/ and /catalog/atlassian/ are not plugin pages)
 MIN_WORDS = 110          # contenido real en el HTML crudo, sin JS
 TITLE_MAX = 70
 DESC_MAX = 160
@@ -157,7 +157,7 @@ def main() -> int:
         fail("data", "totalPlugins=%s pero hay %d plugins" % (data.get("totalPlugins"), len(plugins)))
 
     # ---- 1. una ficha por plugin, y ninguna de mas ------------------------
-    platform_dirs = {cfg["folder"] for cfg in PLATFORMS.values()}
+    platform_dirs = {cfg["folder"] for cfg in PLATFORMS.values()} | {PAID["folder"]}
     present = {d.name for d in (ROOT / "catalog").iterdir()
                if d.is_dir() and (d / "index.html").exists() and d.name not in platform_dirs}
     for folder in sorted(platform_dirs):

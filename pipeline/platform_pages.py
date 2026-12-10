@@ -63,6 +63,30 @@ PLATFORMS = {
     },
 }
 
+# 2026-12-09 (Search Console): the footer's "Paid & Pro plugins" link, on every page of the site, and the catalog's
+# "See paid plugins" button pointed at /catalog/?pricing=paid, a URL whose canonical is /catalog/. Google crawled it
+# and filed it under "Alternate page with proper canonical tag". The JetBrains plugins with a paid or Pro tier now have
+# a page of their own: the cards of /catalog/ whose pricing is in "pricing", the team-license section, and nothing
+# that filters (no search, no category board with catalog-wide counts, no catalog scripts).
+PAID = {
+    "path": "/catalog/paid/",
+    "es_path": "/es/catalogo/de-pago/",
+    "folder": "paid",
+    "pricing": ("PAID", "FREEMIUM"),
+    "title": "Paid and Pro JetBrains Plugins | Gap Hunter Labs",
+    "description": ("The JetBrains plugins I sell: paid, or free with a Pro tier. Licenses, invoices and team seats go "
+                    "through JetBrains Marketplace."),
+    "eyebrow": "Paid and Pro plugins",
+    "h1": "JetBrains plugins with a paid or Pro tier",
+    "lead": ("Each one fixes a documented gap in IntelliJ-based IDEs. A freemium plugin works for free and adds its Pro "
+             "features with a license."),
+    "ld_name": "Gap Hunter Labs paid and Pro JetBrains plugins",
+    "crumb": "Paid and Pro plugins",
+}
+VENDOR_URL = "https://plugins.jetbrains.com/vendor/gap-hunter-labs"
+PAID_BUTTON = '<a class="btn" href="%s">See paid plugins</a>' % PAID["path"]
+CARD_RE = re.compile(r'<a class="plugin-card" href="/catalog/[^"]*"[^>]*>.*?</a>', re.S)
+
 # The three tabs of /catalog/ and the page each one stands for.
 TAB_PATHS = {"jetbrains": CATALOG_PATH, "vscode": PLATFORMS["vscode"]["path"], "atlassian": PLATFORMS["atlassian"]["path"]}
 PANEL_IDS = ("jetbrains", "vsxSection", "atlassianSection")
@@ -179,10 +203,14 @@ def _scripts(html, cfg):
 
 
 def _jsonld(html, cfg, items):
-    url = SITE + cfg["path"]
     elements = [{"@type": "ListItem", "position": i, "url": "%s%s%s/%s/" % (SITE, CATALOG_PATH, cfg["folder"], x["name"]),
                  "name": x.get("displayName") or x["name"]}
                 for i, x in enumerate((x for x in items if x.get("name")), 1)]
+    return _put_jsonld(html, cfg, elements)
+
+
+def _put_jsonld(html, cfg, elements):
+    url = SITE + cfg["path"]
     payload = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
@@ -217,4 +245,61 @@ def derive(catalog_html: str, key: str, items, alternates_html, lang_switch_html
     html = _jsonld(html, cfg, items)
     if "?platform=" in html:
         raise PlatformPageError("the %s page still links to a ?platform= URL" % key)
+    return html
+
+
+def _paid_cards(panel_html, plugins):
+    """The cards of the paid and freemium plugins, in the catalog's order. They must be exactly the ones the data says."""
+    cards = [c for c in CARD_RE.findall(panel_html)
+             if re.search(r'\sdata-pricing="(%s)"' % "|".join(PAID["pricing"]), c.split(">", 1)[0])]
+    repos = [re.search(r'\sdata-repo="([^"]+)"', c.split(">", 1)[0]).group(1) for c in cards]
+    wanted = sorted(p["repo"] for p in plugins if p.get("pricing") in PAID["pricing"] and p.get("repo"))
+    if not wanted:
+        raise PlatformPageError("paid page: the catalog data has no paid or freemium plugin")
+    if sorted(repos) != wanted:
+        raise PlatformPageError("paid page: the cards on /catalog/ (%s) are not the paid and freemium plugins in the "
+                                "data (%s)" % (", ".join(sorted(repos)) or "none", ", ".join(wanted)))
+    return cards, repos
+
+
+def derive_paid(catalog_html: str, plugins, alternates_html, lang_switch_html) -> str:
+    """/catalog/paid/, from the built /catalog/ page. plugins: the JetBrains rows of data/catalog-data.json."""
+    cfg = PAID
+    html = _head(catalog_html, cfg, alternates_html, lang_switch_html)
+    html = _hero(html, cfg)
+    html = _switcher(html, None)   # a subset of the JetBrains catalog: no platform is the current page
+    starts = []
+    for pid in PANEL_IDS:
+        m = list(re.finditer(r'\n[ \t]*<section class="platform-panel[^"]*" id="%s"' % pid, html))
+        if len(m) != 1:
+            raise PlatformPageError("panel #%s: expected exactly 1, found %d" % (pid, len(m)))
+        starts.append(m[0].start())
+    services = html.rfind("\n", 0, _find_once(html, '<section class="catalog-services"', "catalog-services section"))
+    about = html.rfind("\n", 0, _find_once(html, '<section class="catalog-about"', "catalog-about section"))
+    about_end = html.find("</section>", about)
+    if not (starts[0] < starts[1] < starts[2] < services < about < about_end):
+        raise PlatformPageError("catalog sections are not in the expected order (panels, services, about)")
+    cards, repos = _paid_cards(html[starts[0]:starts[1]], plugins)
+    services_html = html[services:about]
+    _find_once(services_html, PAID_BUTTON, "the catalog's link to the paid page")
+    services_html = services_html.replace(PAID_BUTTON, "", 1)   # it would point at this same page
+    section = (
+        '\n  <section class="catalog-paid" id="paidPlugins" aria-labelledby="paidTitle">\n'
+        '    <div class="cv-head">\n'
+        '      <div><h2 id="paidTitle">%s with a paid or Pro tier</h2><p class="cv-lead">Prices and licenses are '
+        "on each plugin&rsquo;s page on JetBrains Marketplace.</p></div>\n"
+        '      <a class="btn" href="%s" target="_blank" rel="noopener" data-goatcounter-click="out-vendor-paid">'
+        "Vendor page &#8599;</a>\n"
+        "    </div>\n"
+        '    <div class="plugin-grid">%s</div>\n'
+        "  </section>" % ("1 plugin" if len(cards) == 1 else "%d plugins" % len(cards), VENDOR_URL, "".join(cards)))
+    html = html[:starts[0]] + section + services_html + html[about_end + len("</section>"):]
+    html = _scripts(html, {"scripts": ()})
+    names = {p["repo"]: p.get("name") or p["repo"] for p in plugins}
+    elements = [{"@type": "ListItem", "position": i, "url": "%s%s%s/" % (SITE, CATALOG_PATH, r), "name": names[r]}
+                for i, r in enumerate(repos, 1)]
+    html = _put_jsonld(html, cfg, elements)
+    for query in ("?platform=", "?pricing="):
+        if query in html:
+            raise PlatformPageError("the paid page still links to a %s URL" % query)
     return html

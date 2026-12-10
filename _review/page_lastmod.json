@@ -411,6 +411,10 @@
   "fingerprint": "8e2c0e990bc454396cd6",
   "lastmod": "2026-11-26"
  },
+ "https://gaphunterlabs.com/catalog/paid/": {
+  "fingerprint": "b2641d698ef1c1c8415a",
+  "lastmod": "2026-12-09"
+ },
  "https://gaphunterlabs.com/catalog/php-composer-script-companion/": {
   "fingerprint": "d9d63b10495c19e73b4f",
   "lastmod": "2026-11-26"
@@ -890,6 +894,10 @@
  "https://gaphunterlabs.com/es/catalogo/cors-policy-companion/": {
   "fingerprint": "9ffa70132d106498adae",
   "lastmod": "2026-11-26"
+ },
+ "https://gaphunterlabs.com/es/catalogo/de-pago/": {
+  "fingerprint": "711c0d12caf83b2f0735",
+  "lastmod": "2026-12-09"
  },
  "https://gaphunterlabs.com/es/catalogo/deadlock-lock-order-companion/": {
   "fingerprint": "92f0f86116ece379902a",
