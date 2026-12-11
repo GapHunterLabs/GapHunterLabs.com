@@ -1,16 +1,12 @@
 {
-  "generatedAt": "2026-12-10 20:26:03 UTC",
+  "generatedAt": "2026-12-11 11:21:29 UTC",
   "totalPlugins": 147,
-  "totalDownloads": 17841,
+  "totalDownloads": 17872,
   "pending": 0,
   "totalStars": 0,
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-04",
-      "totalDownloads": 17189
-    },
     {
       "date": "2026-12-05",
       "totalDownloads": 17260
@@ -34,43 +30,47 @@
     {
       "date": "2026-12-10",
       "totalDownloads": 17841
+    },
+    {
+      "date": "2026-12-11",
+      "totalDownloads": 17872
     }
   ],
   "recentChanges": [
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "growth",
       "name": "Mermaid Companion",
       "niche": "Diagrams",
-      "delta": 13
+      "delta": 10
     },
     {
-      "date": "2026-12-10",
-      "type": "growth",
-      "name": "OpenAPI Companion",
-      "niche": "OpenAPI/Swagger Tooling",
-      "delta": 4
-    },
-    {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "growth",
       "name": "React Native Companion",
       "niche": "React Native Tooling",
-      "delta": 3
+      "delta": 6
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "growth",
-      "name": "Dependency Vulnerability Companion",
-      "niche": "Dependency / SCA Security",
-      "delta": 3
+      "name": "GitHub Actions Pwn-Request Companion",
+      "niche": "CI/CD Security",
+      "delta": 4
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "growth",
-      "name": "Theme Companion",
-      "niche": "Editor Theme",
+      "name": "RxJava Disposable Leak Companion",
+      "niche": "Code Quality / Logging",
       "delta": 2
+    },
+    {
+      "date": "2026-12-11",
+      "type": "growth",
+      "name": "XSD Companion",
+      "niche": "XSD/WSDL Tooling",
+      "delta": 1
     }
   ],
   "plugins": [
@@ -84,12 +84,12 @@
       "firstPublished": "2026-08-27",
       "repo": "mermaid-companion",
       "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33340-mermaid-companion",
-      "downloads": 1851,
+      "downloads": 1861,
       "pricing": "FREEMIUM",
       "reviews": 0,
       "rating": null,
       "stars": 0,
-      "growth": 2435.6,
+      "growth": 2449.3,
       "growthSince": "2026-08-18",
       "growthFrom": 73
     },
@@ -103,12 +103,12 @@
       "firstPublished": "2026-08-27",
       "repo": "react-native-companion",
       "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33093-react-native-companion",
-      "downloads": 661,
+      "downloads": 667,
       "pricing": "FREEMIUM",
       "reviews": 0,
       "rating": null,
       "stars": 0,
-      "growth": 441.8,
+      "growth": 446.7,
       "growthSince": "2026-08-18",
       "growthFrom": 122
     },
@@ -198,12 +198,12 @@
       "firstPublished": "2026-08-27",
       "repo": "jwt-companion",
       "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33316-jwt-companion",
-      "downloads": 291,
+      "downloads": 292,
       "pricing": "FREE",
       "reviews": 0,
       "rating": null,
       "stars": 0,
-      "growth": 627.5,
+      "growth": 630.0,
       "growthSince": "2026-08-18",
       "growthFrom": 40
     },
@@ -236,12 +236,12 @@
       "firstPublished": null,
       "repo": "dependency-vulnerability-companion",
       "marketplaceUrl": "https://plugins.jetbrains.com/plugin/34191-dependency-vulnerability-companion",
-      "downloads": 274,
+      "downloads": 275,
       "pricing": "FREE",
       "reviews": 0,
       "rating": null,
       "stars": 0,
-      "growth": 13600.0,
+      "growth": 13650.0,
       "growthSince": "2026-09-11",
       "growthFrom": 2
     },
@@ -293,12 +293,12 @@
       "firstPublished": "2026-08-31",
       "repo": "xsd-companion",
       "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33392-xsd-companion",
-      "downloads": 223,
+      "downloads": 224,
       "pricing": "FREE",
       "reviews": 0,
       "rating": null,
       "stars": 0,
-      "growth": 555.9,
+      "growth": 558.8,
       "growthSince": "2026-08-18",
       "growthFrom": 34
     },
@@ -312,12 +312,12 @@
       "firstPublished": "2026-08-14",
       "repo": "import-cost-companion",
       "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33552-import-cost-companion",
-      "downloads": 193,
+      "downloads": 194,
       "pricing": "FREE",
       "reviews": 0,
       "rating": null,
       "stars": 0,
-      "growth": 19200.0,
+      "growth": 19300.0,
       "growthSince": "2026-08-18",
       "growthFrom": 1
     },
@@ -388,14 +388,33 @@
       "firstPublished": "2026-08-04",
       "repo": "highlight-companion",
       "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33169-highlight-companion",
-      "downloads": 183,
+      "downloads": 184,
       "pricing": "FREE",
       "reviews": 0,
       "rating": null,
       "stars": 0,
-      "growth": 210.2,
+      "growth": 211.9,
       "growthSince": "2026-08-18",
       "growthFrom": 59
+    },
+    {
+      "xmlId": "dev.gaphunter.errorlenscompanion",
+      "name": "Error Lens Companion",
+      "pitch": "IntelliJ-family plugin. Shows errors and warnings inline, at the end of the line that has them, instead of only as a gutter icon or a squiggly underline you have to hover to read. One hint per line (most severe diagnostic wins) so it never turns into unreadable clutter.",
+      "why": "Ports the \"Error Lens\" concept -- VS Code's Error Lens extension has 10M+ installs and is one of that ecosystem's most-used extensions -- into the IDE's own highlighting pipeline. Confirmed before building this that no equivalent already exists in JetBrains Marketplace. Same \"port a proven concept, no equivalent exists yet\" bet as the other 6 plugins built this same session -- the same documented-exception discipline this follows.",
+      "niche": "Inline Diagnostics",
+      "githubUrl": "https://github.com/GapHunterLabs/error-lens-companion",
+      "firstPublished": "2026-08-14",
+      "repo": "error-lens-companion",
+      "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33554-error-lens-companion",
+      "downloads": 169,
+      "pricing": "FREE",
+      "reviews": 0,
+      "rating": null,
+      "stars": 0,
+      "growth": 16800.0,
+      "growthSince": "2026-08-18",
+      "growthFrom": 1
     },
     {
       "xmlId": "dev.gaphunter.unusednpmscriptcompanion",
@@ -417,25 +436,6 @@
       "growthFrom": 2
     },
     {
-      "xmlId": "dev.gaphunter.errorlenscompanion",
-      "name": "Error Lens Companion",
-      "pitch": "IntelliJ-family plugin. Shows errors and warnings inline, at the end of the line that has them, instead of only as a gutter icon or a squiggly underline you have to hover to read. One hint per line (most severe diagnostic wins) so it never turns into unreadable clutter.",
-      "why": "Ports the \"Error Lens\" concept -- VS Code's Error Lens extension has 10M+ installs and is one of that ecosystem's most-used extensions -- into the IDE's own highlighting pipeline. Confirmed before building this that no equivalent already exists in JetBrains Marketplace. Same \"port a proven concept, no equivalent exists yet\" bet as the other 6 plugins built this same session -- the same documented-exception discipline this follows.",
-      "niche": "Inline Diagnostics",
-      "githubUrl": "https://github.com/GapHunterLabs/error-lens-companion",
-      "firstPublished": "2026-08-14",
-      "repo": "error-lens-companion",
-      "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33554-error-lens-companion",
-      "downloads": 168,
-      "pricing": "FREE",
-      "reviews": 0,
-      "rating": null,
-      "stars": 0,
-      "growth": 16700.0,
-      "growthSince": "2026-08-18",
-      "growthFrom": 1
-    },
-    {
       "xmlId": "dev.gaphunter.jenkinsfilecompanion",
       "name": "Jenkinsfile Companion",
       "pitch": "IntelliJ-family plugin. Real Groovy syntax highlighting for `Jenkinsfile` plus two genuine structural checks — 100% local, zero network calls, never a live Jenkins server connection.",
@@ -445,12 +445,12 @@
       "firstPublished": "2026-08-31",
       "repo": "jenkinsfile-companion",
       "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33390-jenkinsfile-companion",
-      "downloads": 167,
+      "downloads": 168,
       "pricing": "FREE",
       "reviews": 0,
       "rating": null,
       "stars": 0,
-      "growth": 778.9,
+      "growth": 784.2,
       "growthSince": "2026-08-18",
       "growthFrom": 19
     },
@@ -1006,6 +1006,25 @@
       "growthFrom": 16
     },
     {
+      "xmlId": "dev.gaphunter.githubactionspwnrequestcompanion",
+      "name": "GitHub Actions Pwn-Request Companion",
+      "pitch": "Flags a job that checks out untrusted PR/workflow_run head content while secrets are reachable -- the real \"Pwn Request\" pattern.",
+      "why": "GitHub Security Lab's own documented failure pattern (\"Keeping your GitHub Actions and workflows secure: Preventing pwn requests\"): a workflow triggered by `pull_request_target`/`workflow_run` is privileged (repository write access, secrets) by design, but if it also checks out the PR's own head content before any privileged step, an attacker's code runs with that privilege -- a practice GitHub Security Lab warns \"may lead to repository compromise\". zizmor covers workflow security as a CLI tool, not an IDE plugin; no dedicated Marketplace plugin found for this exact, cross-file reusable-workflow angle.",
+      "niche": "CI/CD Security",
+      "githubUrl": "https://github.com/GapHunterLabs/github-actions-pwn-request-companion",
+      "firstPublished": null,
+      "repo": "github-actions-pwn-request-companion",
+      "marketplaceUrl": "https://plugins.jetbrains.com/plugin/34066-github-actions-pwn-request-companion",
+      "downloads": 107,
+      "pricing": "FREE",
+      "reviews": 0,
+      "rating": null,
+      "stars": 0,
+      "growth": 5250.0,
+      "growthSince": "2026-09-05",
+      "growthFrom": 2
+    },
+    {
       "xmlId": "dev.gaphunter.kafkaproducerreusecompanion",
       "name": "Kafka Producer Reuse Companion",
       "pitch": "Gutter warning icon on a `new KafkaProducer<>(...)` construction written inside a regular method body — Apache Kafka's own javadoc, unchanged across every released version, states \"The producer is thread safe and sharing a single producer instance across threads will generally be faster than having multiple instances.\" Building one inside a method means the real connection/initialization cost is p",
@@ -1042,25 +1061,6 @@
       "growth": 10400.0,
       "growthSince": "2026-08-18",
       "growthFrom": 1
-    },
-    {
-      "xmlId": "dev.gaphunter.githubactionspwnrequestcompanion",
-      "name": "GitHub Actions Pwn-Request Companion",
-      "pitch": "Flags a job that checks out untrusted PR/workflow_run head content while secrets are reachable -- the real \"Pwn Request\" pattern.",
-      "why": "GitHub Security Lab's own documented failure pattern (\"Keeping your GitHub Actions and workflows secure: Preventing pwn requests\"): a workflow triggered by `pull_request_target`/`workflow_run` is privileged (repository write access, secrets) by design, but if it also checks out the PR's own head content before any privileged step, an attacker's code runs with that privilege -- a practice GitHub Security Lab warns \"may lead to repository compromise\". zizmor covers workflow security as a CLI tool, not an IDE plugin; no dedicated Marketplace plugin found for this exact, cross-file reusable-workflow angle.",
-      "niche": "CI/CD Security",
-      "githubUrl": "https://github.com/GapHunterLabs/github-actions-pwn-request-companion",
-      "firstPublished": null,
-      "repo": "github-actions-pwn-request-companion",
-      "marketplaceUrl": "https://plugins.jetbrains.com/plugin/34066-github-actions-pwn-request-companion",
-      "downloads": 103,
-      "pricing": "FREE",
-      "reviews": 0,
-      "rating": null,
-      "stars": 0,
-      "growth": 5050.0,
-      "growthSince": "2026-09-05",
-      "growthFrom": 2
     },
     {
       "xmlId": "dev.gaphunter.circulardependencycompanion",
@@ -1101,6 +1101,25 @@
       "growthFrom": 1
     },
     {
+      "xmlId": "dev.gaphunter.dockerfilemissingusercompanion",
+      "name": "Dockerfile Missing USER Instruction Companion",
+      "pitch": "Warning when a Dockerfile's FINAL build stage never sets a non-root `USER` -- Docker runs a container as root by default when `USER` is absent.",
+      "why": "A real risk documented explicitly by Docker's own guide for the instruction: container escape/privilege escalation if a volume mount is misconfigured. Confirmed with the strongest evidence available: an open issue in hadolint's own repository (`hadolint/hadolint#1089`) asking for exactly this rule, unresolved -- not even the standard Dockerfile CLI linter has it implemented yet.",
+      "niche": "Docker / DevOps",
+      "githubUrl": "https://github.com/GapHunterLabs/dockerfile-missing-user-companion",
+      "firstPublished": "2026-09-02",
+      "repo": "dockerfile-missing-user-companion",
+      "marketplaceUrl": "https://plugins.jetbrains.com/plugin/34003-dockerfile-missing-user-companion",
+      "downloads": 100,
+      "pricing": "FREE",
+      "reviews": 0,
+      "rating": null,
+      "stars": 0,
+      "growth": 9900.0,
+      "growthSince": "2026-09-02",
+      "growthFrom": 1
+    },
+    {
       "xmlId": "dev.gaphunter.gotimerleakcompanion",
       "name": "Go Timer Leak Companion",
       "pitch": "Warning on a `case <-time.After(...)` inside a `select` block — Go's documented behavior: the Timer created by `time.After` is not recovered by the garbage collector until it fires, and a `select` inside any repeatedly-executed loop (the overwhelmingly common place a `select` appears) creates a new one on every iteration, leaking memory until each one's duration elapses. `time.NewTimer(...)` plus ",
@@ -1136,25 +1155,6 @@
       "stars": 0,
       "growth": 9900.0,
       "growthSince": "2026-08-26",
-      "growthFrom": 1
-    },
-    {
-      "xmlId": "dev.gaphunter.dockerfilemissingusercompanion",
-      "name": "Dockerfile Missing USER Instruction Companion",
-      "pitch": "Warning when a Dockerfile's FINAL build stage never sets a non-root `USER` -- Docker runs a container as root by default when `USER` is absent.",
-      "why": "A real risk documented explicitly by Docker's own guide for the instruction: container escape/privilege escalation if a volume mount is misconfigured. Confirmed with the strongest evidence available: an open issue in hadolint's own repository (`hadolint/hadolint#1089`) asking for exactly this rule, unresolved -- not even the standard Dockerfile CLI linter has it implemented yet.",
-      "niche": "Docker / DevOps",
-      "githubUrl": "https://github.com/GapHunterLabs/dockerfile-missing-user-companion",
-      "firstPublished": "2026-09-02",
-      "repo": "dockerfile-missing-user-companion",
-      "marketplaceUrl": "https://plugins.jetbrains.com/plugin/34003-dockerfile-missing-user-companion",
-      "downloads": 99,
-      "pricing": "FREE",
-      "reviews": 0,
-      "rating": null,
-      "stars": 0,
-      "growth": 9800.0,
-      "growthSince": "2026-09-02",
       "growthFrom": 1
     },
     {
@@ -1509,12 +1509,12 @@
       "firstPublished": "2026-08-27",
       "repo": "gcp-client-reuse-companion",
       "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33901-gcp-client-reuse-companion",
-      "downloads": 78,
+      "downloads": 79,
       "pricing": "FREE",
       "reviews": 0,
       "rating": null,
       "stars": 0,
-      "growth": 7700.0,
+      "growth": 7800.0,
       "growthSince": "2026-08-29",
       "growthFrom": 1
     },
@@ -2013,6 +2013,25 @@
       "growthFrom": 1
     },
     {
+      "xmlId": "dev.gaphunter.rxjavadisposableleakcompanion",
+      "name": "RxJava Disposable Leak Companion",
+      "pitch": "Warning icon on an RxJava `xxx.subscribe(...)` call (Observable/Flowable/Single/Maybe/Completable, RxJava 2.x/3.x) written as a bare expression statement — the returned `Disposable` is discarded immediately, with no way to ever call `.dispose()` on it later. RxJava's own guidance is explicit: always dispose of subscriptions when no longer needed, or this is a well-documented source of memory/resou",
+      "why": "`orders.subscribe(order -> process(order));` compiles fine and starts the subscription — but the `Disposable` it returns is thrown away on the spot. There is no variable, no `CompositeDisposable.add(...)`, nothing — the subscription can never be cancelled, and if the source never completes (a long-lived stream, a UI event source, a polling observable), it silently keeps the subscriber alive for the rest of the application's life.",
+      "niche": "Code Quality / Logging",
+      "githubUrl": "https://github.com/GapHunterLabs/rxjava-disposable-leak-companion",
+      "firstPublished": "2026-08-27",
+      "repo": "rxjava-disposable-leak-companion",
+      "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33884-rxjava-disposable-leak-companion",
+      "downloads": 69,
+      "pricing": "FREE",
+      "reviews": 0,
+      "rating": null,
+      "stars": 0,
+      "growth": 6800.0,
+      "growthSince": "2026-08-29",
+      "growthFrom": 1
+    },
+    {
       "xmlId": "dev.gaphunter.exceptionescapechaincompanion",
       "name": "Exception-Escape Chain Companion",
       "pitch": "Warning on a `catch (Exception e)` (the broad type, not a narrower specific exception) that silently swallows -- no rethrow, no logging -- a specific CHECKED exception that a call inside its `try` block can actually throw, directly or transitively through a bounded same-class call chain.",
@@ -2098,25 +2117,6 @@
       "firstPublished": "2026-08-27",
       "repo": "ruby-nethttp-reuse-companion",
       "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33881-ruby-nethttp-reuse-companion",
-      "downloads": 67,
-      "pricing": "FREE",
-      "reviews": 0,
-      "rating": null,
-      "stars": 0,
-      "growth": 6600.0,
-      "growthSince": "2026-08-29",
-      "growthFrom": 1
-    },
-    {
-      "xmlId": "dev.gaphunter.rxjavadisposableleakcompanion",
-      "name": "RxJava Disposable Leak Companion",
-      "pitch": "Warning icon on an RxJava `xxx.subscribe(...)` call (Observable/Flowable/Single/Maybe/Completable, RxJava 2.x/3.x) written as a bare expression statement — the returned `Disposable` is discarded immediately, with no way to ever call `.dispose()` on it later. RxJava's own guidance is explicit: always dispose of subscriptions when no longer needed, or this is a well-documented source of memory/resou",
-      "why": "`orders.subscribe(order -> process(order));` compiles fine and starts the subscription — but the `Disposable` it returns is thrown away on the spot. There is no variable, no `CompositeDisposable.add(...)`, nothing — the subscription can never be cancelled, and if the source never completes (a long-lived stream, a UI event source, a polling observable), it silently keeps the subscriber alive for the rest of the application's life.",
-      "niche": "Code Quality / Logging",
-      "githubUrl": "https://github.com/GapHunterLabs/rxjava-disposable-leak-companion",
-      "firstPublished": "2026-08-27",
-      "repo": "rxjava-disposable-leak-companion",
-      "marketplaceUrl": "https://plugins.jetbrains.com/plugin/33884-rxjava-disposable-leak-companion",
       "downloads": 67,
       "pricing": "FREE",
       "reviews": 0,

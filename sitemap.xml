@@ -1017,12 +1017,12 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/unused-npm-script-companion/</loc>
-    <lastmod>2026-12-01</lastmod>
-  </url>
-  <url>
     <loc>https://gaphunterlabs.com/catalog/error-lens-companion/</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/catalog/unused-npm-script-companion/</loc>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/jenkinsfile-companion/</loc>
@@ -1145,15 +1145,15 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/github-actions-pwn-request-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/kafka-producer-reuse-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/regex-preview-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/github-actions-pwn-request-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1165,15 +1165,15 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/dockerfile-missing-user-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/go-timer-leak-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/idempotency-key-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/dockerfile-missing-user-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1357,6 +1357,10 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/rxjava-disposable-leak-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/exception-escape-chain-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
@@ -1374,10 +1378,6 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/ruby-nethttp-reuse-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/rxjava-disposable-leak-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
