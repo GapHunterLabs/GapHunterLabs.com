@@ -4,8 +4,8 @@
   "description": "Engineering practice of Joel Díaz: performance bottlenecks, security vulnerabilities and structural failures traced to their root cause and fixed.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#F6F8FA",
-  "theme_color": "#F6F8FA",
+  "background_color": "#ECEEF1",
+  "theme_color": "#ECEEF1",
   "icons": [
     {
       "src": "/apple-touch-icon.png",
