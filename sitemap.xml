@@ -977,11 +977,11 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/firestore-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/dependency-vulnerability-companion/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/dependency-vulnerability-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/firestore-companion/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
@@ -1001,11 +1001,11 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/asyncapi-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/sql-concatenation-companion/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/sql-concatenation-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/asyncapi-companion/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
@@ -1037,6 +1037,10 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/aws-sdk-client-reuse-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/spreadsheet-companion/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
@@ -1057,11 +1061,11 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/aws-sdk-client-reuse-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/cors-policy-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/cors-policy-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/aws-s3-public-acl-sdk-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1073,19 +1077,15 @@
     <lastmod>2026-12-01</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/aws-s3-public-acl-sdk-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
     <loc>https://gaphunterlabs.com/catalog/merge-conflict-leftover-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/semver-bump-mismatch-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/dockerfile-unused-stage-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/dockerfile-unused-stage-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/semver-bump-mismatch-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1165,19 +1165,19 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/go-timer-leak-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
     <loc>https://gaphunterlabs.com/catalog/dockerfile-missing-user-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/idempotency-key-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/go-timer-leak-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/apache-httpclient-reuse-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/catalog/idempotency-key-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1217,12 +1217,12 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/theme-companion/</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
     <loc>https://gaphunterlabs.com/catalog/k8s-label-selector-exposure-companion/</loc>
     <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/catalog/theme-companion/</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/kafka-premature-offset-commit-companion/</loc>
@@ -1261,15 +1261,15 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/correlation-id-propagation-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/async-self-invocation-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/changelog-fragment-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/correlation-id-propagation-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1325,11 +1325,19 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/elasticsearch-client-reuse-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/environment-specific-constant-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/jdbc-double-close-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/catalog/kubernetes-rbac-wildcard-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1341,15 +1349,7 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/elasticsearch-client-reuse-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
     <loc>https://gaphunterlabs.com/catalog/interface-exception-divergence-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/kubernetes-rbac-wildcard-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1369,11 +1369,11 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/ruby-nethttp-reuse-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/php-function-injection-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/php-function-injection-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/ruby-nethttp-reuse-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1405,15 +1405,11 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/interface-sink-divergence-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
     <loc>https://gaphunterlabs.com/catalog/ktor-httpclient-reuse-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/enum-ordinal-persistence-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/interface-sink-divergence-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1425,11 +1421,15 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/jwt-signature-verification-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/enum-ordinal-persistence-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/xpath-injection-sink-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/catalog/jwt-signature-verification-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1445,16 +1445,16 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/mutable-state-leak-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
     <loc>https://gaphunterlabs.com/catalog/retry-backoff-jitter-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/log-injection-companion/</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/catalog/mutable-state-leak-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/lucene-query-injection-companion/</loc>
@@ -1497,11 +1497,11 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/session-attribute-type-confusion-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/micronaut-httpclient-create-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/micronaut-httpclient-create-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/session-attribute-type-confusion-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
