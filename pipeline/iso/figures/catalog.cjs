@@ -1,18 +1,19 @@
-// Catalog: four pieces of one kit, each a primitive of the mark (a module, a quarter disc, an arch, a notched module).
-// Many small tools built the same way; the orange one is the piece that fills a gap.
-const { Figure, rr, quarter, band, notched } = require('../flat.cjs');
+// Catalog: an IDE window with its modules, one empty slot, and the plugin (orange) on its way into that slot.
+const { hero, rr } = require('../flat.cjs');
 
 module.exports = function catalog(id = 'iso-catalog') {
-  const F = new Figure({ id, w: 640, h: 480 });
-  const S = 208, G = 16, x0 = 104, y0 = 24;
-  const [x1, y1] = [x0 + S + G, y0 + S + G];
-  F.fill(rr(x0, y0, S, S, 32), 'solid');
-  F.fill(quarter(x1, y0 + S, S, 'ne'), 'accent');
-  F.fill(band(x0 + S / 2, y1 + S, S / 4, S / 2, 180, 360), 'soft');
-  F.fill(notched(x1, y1, S, S, 32, S / 2, 'nw'), 'soft');
-  F.fine((g) => {
-    // content lines on the first module
-    for (const [i, w] of [[0, 112], [1, 144], [2, 80]]) g.fill(rr(x0 + 32, y0 + 56 + i * 32, w, 16, 8), 'ink');
+  return hero(id, (F) => {
+    F.fill(rr(64, 64, 320, 368, 24), 'soft');                // the window
+    for (const x of [88, 112, 136]) F.fill(rr(x, 88, 14, 14, 7), 'faint');
+    F.fill(rr(88, 136, 128, 128, 20), 'solid');               // the modules already in it
+    F.fill(rr(232, 136, 128, 128, 20), 'faint');
+    F.fill(rr(88, 280, 128, 128, 20), 'faint');
+    F.stroke('M252 280H340A20 20 0 0 1 360 300V388A20 20 0 0 1 340 408H252A20 20 0 0 1 232 388V300A20 20 0 0 1 252 280Z',
+             'ink', 3, 8);                                    // the empty slot
+    F.stroke('M420 324L400 344L420 364', 'ink', 6);           // in it goes
+    F.fill(rr(432, 280, 128, 128, 20), 'accent');             // the plugin
+    F.fine((g) => {
+      for (const [i, w] of [[0, 72], [1, 88], [2, 56]]) g.fill(rr(108, 168 + i * 24, w, 12, 6), 'soft');
+    });
   });
-  return F.svg();
 };

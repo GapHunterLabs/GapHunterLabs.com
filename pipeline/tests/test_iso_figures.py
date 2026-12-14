@@ -44,7 +44,7 @@ def theme_blocks():
 
 class FigureRulesTest(unittest.TestCase):
     def setUp(self):
-        self.svg = F.load("thumb-audits")
+        self.svg = F.load_svg("thumb-audits")       # the drawing rules apply to the SVG, rendered or not
 
     def test_every_figure_source_has_a_committed_svg_that_passes(self):
         out = sorted(p.stem for p in F.OUT.glob("*.svg"))
@@ -180,11 +180,14 @@ class PagesTest(unittest.TestCase):
                         self.assertEqual(m.group(1), F.load(name), "stale figure: run the page generator")
 
     def test_figure_ids_are_unique_on_each_page(self):
-        for page in list(PAGES) + list(SPANISH.values()):
-            ids = re.findall(r' id="(iso-[^"]+)"', (ROOT / page).read_text(encoding="utf-8"))
-            with self.subTest(page=page):
-                self.assertTrue(ids)
-                self.assertEqual(len(ids), len(set(ids)))
+        # Only an inline SVG figure carries iso- ids; a page whose figures are all 3D renders has none.
+        for page, names in PAGES.items():
+            inline = [n for n in names if F.rendered(n) is None]
+            for rel in (page, SPANISH[page]):
+                ids = re.findall(r' id="(iso-[^"]+)"', (ROOT / rel).read_text(encoding="utf-8"))
+                with self.subTest(page=rel):
+                    self.assertEqual(bool(ids), bool(inline), "inline SVG figures: %s" % inline)
+                    self.assertEqual(len(ids), len(set(ids)))
 
 
 class BuildTest(unittest.TestCase):
@@ -202,7 +205,11 @@ class BuildTest(unittest.TestCase):
         for f in [PIPELINE / "iso" / "flat.cjs", PIPELINE / "iso" / "build.cjs"] + sorted((PIPELINE / "iso" / "figures").glob("*.cjs")):
             with self.subTest(file=f.name):
                 reqs = re.findall(r"require\('([^']+)'\)", f.read_text(encoding="utf-8"))
-                self.assertEqual([r for r in reqs if r not in ("fs", "path", "./flat.cjs", "../flat.cjs")], [])
+                # a figure may reuse the drawing of a sibling figure (the evidence pages reuse their thumbnails)
+                sibling = [r for r in reqs if re.fullmatch(r"\./[a-z][a-z0-9-]*\.cjs", r) and f.parent.name == "figures"
+                           and (f.parent / r[2:]).is_file()]
+                self.assertEqual([r for r in reqs if r not in ("fs", "path", "./flat.cjs", "../flat.cjs")
+                                  and r not in sibling], [])
 
     @unittest.skipUnless(shutil.which("node"), "needs Node")
     def test_the_committed_svg_files_are_what_the_figure_sources_draw(self):
@@ -213,7 +220,7 @@ class BuildTest(unittest.TestCase):
         drawn = json.loads(r.stdout)
         for name in FIGURES:
             with self.subTest(figure=name):
-                self.assertEqual(drawn[name], F.load(name), "run python pipeline/build_iso_figures.py")
+                self.assertEqual(drawn[name], F.load_svg(name), "run python pipeline/build_iso_figures.py")
 
 
 if __name__ == "__main__":

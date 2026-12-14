@@ -664,6 +664,34 @@ def _methodology(env: Env):
         eq(p.evaluate("document.documentElement.scrollWidth > document.documentElement.clientWidth"), False, "page overflow")
 
 
+HERO_TEXT_UNDER_GRID = """() => {
+  const g = document.querySelector('.nb-hero-grid');
+  if (!g || getComputedStyle(g).display === 'none') return null;
+  const r = g.getBoundingClientRect(), hit = [];
+  for (const el of document.querySelectorAll('.nb-hero *')) {
+    if (el.closest('.nb-hero-figure, .nb-hero-grid')) continue;
+    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+    const t = el.getBoundingClientRect();
+    if (t.width && t.height && t.left < r.right && t.right > r.left && t.top < r.bottom && t.bottom > r.top)
+      hit.push(el.tagName.toLowerCase() + ' "' + el.textContent.trim().slice(0, 30) + '"');
+  }
+  return hit;
+}"""
+
+
+@check("pages", "home hero, one column: the module grid stays under the figure, never under the text")
+def _hero_grid(env: Env):
+    # On a phone the hero is one column: the grid runs under the 3D figure only, so it never crosses the copy or
+    # the buttons (on the light theme it lowered their legibility). Its box is the same in both themes.
+    for lang in ("en", "es"):
+        for width in (390, 768):
+            with env.page(width=width, height=900, theme="light") as p:
+                env.go(p, LANGS[lang]["home"])
+                hit = p.evaluate(HERO_TEXT_UNDER_GRID)
+                expect(hit is not None, "the hero grid layer is missing [%s %d]" % (lang, width))
+                eq(hit, [], "text under the hero grid [%s %d]" % (lang, width))
+
+
 @check("pages", "plugin page: facts table, badges and related plugins")
 def _ficha(env: Env):
     for lang in ("en", "es"):

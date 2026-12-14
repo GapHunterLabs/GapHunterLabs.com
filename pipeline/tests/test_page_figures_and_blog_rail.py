@@ -15,6 +15,7 @@ ROOT = PIPELINE.parent
 sys.path.insert(0, str(PIPELINE))
 import build_blog as B  # noqa: E402
 import build_page_figures as PF  # noqa: E402
+import iso_figures as F  # noqa: E402
 import regenerate as R  # noqa: E402
 
 RAIL_RE = re.compile(re.escape(B.RAIL_START) + r"(.*?)" + re.escape(B.RAIL_END), re.S)
@@ -35,9 +36,15 @@ class PageFiguresTest(unittest.TestCase):
             with self.subTest(page=rel):
                 self.assertEqual(html.count("<!-- PRERENDER:ISO:%s:START -->" % figure), 1)
                 block = html.split("<!-- PRERENDER:ISO:%s:START -->" % figure)[1].split("<!-- PRERENDER:ISO:%s:END -->" % figure)[0]
-                self.assertTrue(block.startswith('<svg class="iso-figure"'))
-                self.assertIn('id="iso-%s-' % figure, block)
-                self.assertIn('class="page-hero band-dark gh-page-header has-figure"', html)
+                if F.rendered(figure) is None:
+                    self.assertTrue(block.startswith('<svg class="iso-figure"'))
+                    self.assertIn('id="iso-%s-' % figure, block)
+                else:
+                    self.assertTrue(block.startswith('<img class="iso-figure render-figure"'))
+                # the header carries these classes, in any order and next to page-specific ones (contact-hero, ...)
+                header = re.search(r'<(?:header|section|div) class="([^"]*\bgh-page-header\b[^"]*)"', html)
+                self.assertIsNotNone(header)
+                self.assertLessEqual({"page-hero", "band-dark", "gh-page-header", "has-figure"}, set(header.group(1).split()))
 
     def test_the_build_is_idempotent_and_keeps_line_endings(self):
         tmp = self._tree(None)

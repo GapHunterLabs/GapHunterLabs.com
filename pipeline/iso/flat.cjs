@@ -85,13 +85,36 @@ const paint = (name) => {
   return `var(--iso-${name})`;
 };
 
+// Page header figures share one frame (css/shell.css, .page-figure: 4:3) and one safe area inside it: every piece of a
+// hero figure stays inside SAFE, so all of them keep the same margin to the frame and the same visual size.
+const HERO = { w: 640, h: 480 };
+const SAFE = { x: 64, y: 48, w: 512, h: 384 };
+
 class Figure {
   // id: the figure id prefix ('iso-<name>'); w, h: the viewBox in units (32 units = one module of the logo).
-  constructor({ id, w, h }) {
+  // grid: draw the module grid, faint, under the pieces (the internal order of a hero figure).
+  constructor({ id, w, h, grid = false }) {
     check(/^iso-[a-z][a-z0-9-]*$/.test(id), 'bad figure id ' + id);
     finite(w, h);
     check(w > 0 && h > 0, 'empty figure');
     this.id = id; this.w = w; this.h = h; this.parts = [];
+    if (grid) {
+      let d = '';
+      for (let x = 32; x < w; x += 32) d += `M${x} 0V${h}`;
+      for (let y = 32; y < h; y += 32) d += `M0 ${y}H${w}`;
+      this.stroke(d, 'line', 1);
+    }
+  }
+
+  // shapes drawn in their own coordinates, placed with a translate and a uniform scale
+  group(tx, ty, k, fn) {
+    finite(tx, ty, k);
+    check(k > 0, 'scale must be positive');
+    const before = this.parts.length;
+    fn(this);
+    const added = this.parts.splice(before);
+    this.parts.push(`<g transform="translate(${f(tx)} ${f(ty)}) scale(${+k.toFixed(4)})">${added.join('')}</g>`);
+    return this;
   }
 
   // one shape, filled with a theme paint
@@ -101,9 +124,10 @@ class Figure {
   }
 
   // a set of thin strokes in one path (grids, rules)
-  stroke(d, name, width = 1) {
-    finite(width);
-    this.parts.push(`<path d="${d}" fill="none" stroke="${paint(name)}" stroke-width="${f(width)}" stroke-linecap="round"/>`);
+  stroke(d, name, width = 1, dash = 0) {
+    finite(width, dash);
+    const da = dash > 0 ? ` stroke-dasharray="${f(dash)} ${f(dash)}"` : '';
+    this.parts.push(`<path d="${d}" fill="none" stroke="${paint(name)}" stroke-width="${f(width)}" stroke-linecap="round"${da}/>`);
     return this;
   }
 
@@ -127,4 +151,46 @@ function measure(svg) {
            blurFilters: (svg.match(/feGaussianBlur/g) || []).length };
 }
 
-module.exports = { Figure, rr, quarter, band, notched, BUDGET, measure, f };
+// a full disc (two half bands)
+function disc(cx, cy, r) {
+  return band(cx, cy, 0, r, 0, 180) + band(cx, cy, 0, r, 180, 360);
+}
+
+// a ring (two half bands)
+function ring(cx, cy, r1, r2) {
+  return band(cx, cy, r1, r2, 0, 180) + band(cx, cy, r1, r2, 180, 360);
+}
+
+// a polygon through the given points
+function poly(...pts) {
+  check(pts.length >= 3, 'a polygon needs 3 points');
+  for (const p of pts) finite(...p);
+  return 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + 'Z';
+}
+
+// a hero figure: the 640 x 480 frame with the module grid; draw(F) puts the pieces inside SAFE
+function hero(id, draw) {
+  const F = new Figure({ id, w: HERO.w, h: HERO.h, grid: true });
+  draw(F);
+  return F.svg();
+}
+
+// a hero figure whose drawing covers box = [x, y, w, h] in its own units: scaled to fit the safe area and centered in it
+function fitHero(id, box, draw) {
+  check(Array.isArray(box) && box.length === 4, 'box must be [x, y, w, h]');
+  const [bx, by, bw, bh] = box;
+  finite(bx, by, bw, bh);
+  check(bw > 0 && bh > 0, 'empty box');
+  return hero(id, (F) => {
+    const k = Math.min(SAFE.w / bw, SAFE.h / bh);
+    F.group(SAFE.x + (SAFE.w - bw * k) / 2 - bx * k, SAFE.y + (SAFE.h - bh * k) / 2 - by * k, k, draw);
+  });
+}
+
+// a thumbnail (drawn at 256 x 256, its pieces inside box) shown as a hero figure
+function thumbAsHero(id, draw, box) {
+  return fitHero(id, box, draw);
+}
+
+module.exports = { Figure, rr, quarter, band, notched, disc, ring, poly, hero, fitHero, thumbAsHero, HERO, SAFE, BUDGET,
+  measure, f };
