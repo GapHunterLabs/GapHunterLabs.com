@@ -1253,6 +1253,10 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/ruby-shell-injection-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/api-deprecation-header-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
@@ -1265,6 +1269,10 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/php-sql-injection-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/async-self-invocation-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
@@ -1273,15 +1281,11 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/php-sql-injection-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/ruby-shell-injection-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
     <loc>https://gaphunterlabs.com/catalog/flaky-test-marker-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/catalog/grpc-error-status-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1289,7 +1293,7 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/grpc-error-status-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/php-shell-injection-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1305,11 +1309,11 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/php-shell-injection-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/rails-mass-assignment-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/rails-mass-assignment-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/php-open-redirect-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1318,10 +1322,6 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/php-file-inclusion-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/php-open-redirect-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1349,7 +1349,15 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/grpc-streamobserver-contract-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/interface-exception-divergence-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/catalog/php-function-injection-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1365,23 +1373,15 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/grpc-streamobserver-contract-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/php-function-injection-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
     <loc>https://gaphunterlabs.com/catalog/ruby-nethttp-reuse-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/rabbitmq-channel-reuse-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/grpc-missing-deadline-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/grpc-missing-deadline-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/rabbitmq-channel-reuse-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
