@@ -22,3 +22,4 @@ a11y/node_modules/
 
 # Archivo de trabajo de build_i18n.py --extract (se regenera)
 pipeline/i18n/es.todo.json
+pipeline/render3d/out/

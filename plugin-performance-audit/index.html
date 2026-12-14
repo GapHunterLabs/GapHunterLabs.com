@@ -48,7 +48,7 @@
 <meta name="twitter:image" content="https://gaphunterlabs.com/og-audit.png?v=6">
 <meta name="twitter:image:alt" content="Plugin performance audit, USD 10,500 fixed — Gap Hunter Labs">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you diagnose a performance bottleneck in an IntelliJ IDEA plugin?","acceptedAnswer":{"@type":"Answer","text":"I reproduce the plugin in a clean IDE for each version it supports, with freeze detection on and thread dumps captured on every freeze, then measure the time spent on the UI thread when settings pages, actions and tool windows open, cold and warm. In the code review I look for the freeze patterns behind most reports in the JetBrains tracker: blocking read actions in background tasks without cancellation, file or network access on the UI thread, and waits on other threads while holding the read lock. I trace every finding to the exact code that caused it. I report what I find; I cannot prove that no other freeze exists."}},{"@type":"Question","name":"How do you prove a performance fix actually works?","acceptedAnswer":{"@type":"Answer","text":"Each patch I propose comes with a before and after measurement of the same action on the same IDE version, so the improvement is a number you can check, not a claim. I deliver patches as a pull request or a diff with tests where the fix allows them. It is the same method I used on freezes in IntelliJ's own code, which I reported to JetBrains with a root cause and a measurement."}}]}</script>
-<link rel="stylesheet" href="/css/theme.css?v=44ce0b54">
+<link rel="stylesheet" href="/css/theme.css?v=f09c82c4">
 <link rel="stylesheet" href="/css/base.css?v=f5309b4e">
 <style>
   @font-face {
@@ -127,7 +127,7 @@
   }
 
 </style>
-<link rel="stylesheet" href="/css/shell.css?v=b9511aac">
+<link rel="stylesheet" href="/css/shell.css?v=2fb9aaca">
 <link rel="stylesheet" href="/css/tw.css?v=b0984558">
 </head>
 <body>
@@ -155,14 +155,16 @@
 <div class="app-main">
 <div class="main-with-rail">
 <main id="main-content" tabindex="-1" class="methodology-main">
-  <div class="page-hero band-dark gh-page-header">
-    <p class="contact-kicker">Work with me</p>
+  <div class="page-hero band-dark gh-page-header has-figure">
+    <div class="page-hero-copy"><p class="contact-kicker">Work with me</p>
     <h1>Plugin performance audit</h1>
     <p class="contact-lead">For teams that ship an IntelliJ Platform plugin and hear about UI freezes, typing lag or high CPU. One plugin, a fixed scope and a fixed price, with written results and patches.</p>
     <div class="hero-actions">
       <a class="btn primary" href="/contact/?intent=hire&amp;service=audit" data-goatcounter-click="cta-audit-contact">Ask for a quote</a>
       <a class="btn" href="mailto:contact@gaphunterlabs.com?subject=Performance%20audit" data-goatcounter-click="cta-audit-email">Email me</a>
     </div>
+  </div>
+    <div class="page-figure"><!-- PRERENDER:ISO:performance:START --><img class="iso-figure render-figure" src="/images/figures/performance-800.webp" srcset="/images/figures/performance-800.webp 800w, /images/figures/performance-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 600px" width="800" height="600" alt="" decoding="async" loading="lazy"><!-- PRERENDER:ISO:performance:END --></div>
   </div>
 
   <div class="disclosure-list">

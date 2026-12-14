@@ -5,87 +5,185 @@
  },
  "figures": {
   "catalog": {
-   "bytes": 15686,
-   "nodes": 133,
+   "bytes": 2367,
+   "nodes": 16,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
+   "problems": []
+  },
+  "contact": {
+   "bytes": 1625,
+   "nodes": 11,
+   "blurFilters": 0,
+   "turquoise": 0,
+   "problems": []
+  },
+  "dependencies": {
+   "bytes": 1728,
+   "nodes": 10,
+   "blurFilters": 0,
+   "turquoise": 0,
+   "problems": []
+  },
+  "evidence-analysis": {
+   "bytes": 1828,
+   "nodes": 12,
+   "blurFilters": 0,
+   "turquoise": 0,
+   "problems": []
+  },
+  "evidence-audits": {
+   "bytes": 1409,
+   "nodes": 9,
+   "blurFilters": 0,
+   "turquoise": 0,
+   "problems": []
+  },
+  "evidence-reports": {
+   "bytes": 923,
+   "nodes": 6,
+   "blurFilters": 0,
+   "turquoise": 0,
+   "problems": []
+  },
+  "evidence-tickets": {
+   "bytes": 1263,
+   "nodes": 8,
+   "blurFilters": 0,
+   "turquoise": 0,
    "problems": []
   },
   "evidence": {
-   "bytes": 14614,
-   "nodes": 123,
+   "bytes": 1507,
+   "nodes": 12,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
+   "problems": []
+  },
+  "ghl-jail": {
+   "bytes": 1492,
+   "nodes": 9,
+   "blurFilters": 0,
+   "turquoise": 0,
    "problems": []
   },
   "grid": {
-   "bytes": 3537,
-   "nodes": 35,
+   "bytes": 842,
+   "nodes": 2,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
   },
   "hero": {
-   "bytes": 15582,
-   "nodes": 110,
+   "bytes": 5442,
+   "nodes": 41,
    "blurFilters": 0,
    "turquoise": 1,
+   "problems": []
+  },
+  "inspections": {
+   "bytes": 1974,
+   "nodes": 13,
+   "blurFilters": 0,
+   "turquoise": 0,
+   "problems": []
+  },
+  "legal": {
+   "bytes": 1991,
+   "nodes": 14,
+   "blurFilters": 0,
+   "turquoise": 0,
+   "problems": []
+  },
+  "methodology": {
+   "bytes": 2866,
+   "nodes": 19,
+   "blurFilters": 0,
+   "turquoise": 0,
+   "problems": []
+  },
+  "migration": {
+   "bytes": 1573,
+   "nodes": 10,
+   "blurFilters": 0,
+   "turquoise": 0,
+   "problems": []
+  },
+  "performance": {
+   "bytes": 1152,
+   "nodes": 7,
+   "blurFilters": 0,
+   "turquoise": 0,
+   "problems": []
+  },
+  "secret-scanner": {
+   "bytes": 1392,
+   "nodes": 8,
+   "blurFilters": 0,
+   "turquoise": 0,
    "problems": []
   },
   "security": {
-   "bytes": 10898,
-   "nodes": 94,
+   "bytes": 1227,
+   "nodes": 9,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
    "problems": []
   },
   "services": {
-   "bytes": 12811,
-   "nodes": 110,
+   "bytes": 3280,
+   "nodes": 21,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
    "problems": []
   },
   "sponsors": {
-   "bytes": 19421,
-   "nodes": 158,
+   "bytes": 1467,
+   "nodes": 9,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
    "problems": []
   },
   "thumb-analysis": {
-   "bytes": 7089,
-   "nodes": 67,
+   "bytes": 1357,
+   "nodes": 10,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
   },
   "thumb-audits": {
-   "bytes": 7555,
-   "nodes": 72,
+   "bytes": 947,
+   "nodes": 7,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
   },
   "thumb-security": {
-   "bytes": 8125,
-   "nodes": 77,
+   "bytes": 455,
+   "nodes": 4,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
   },
   "thumb-tickets": {
-   "bytes": 7740,
-   "nodes": 74,
+   "bytes": 792,
+   "nodes": 6,
+   "blurFilters": 0,
+   "turquoise": 0,
+   "problems": []
+  },
+  "updates": {
+   "bytes": 1776,
+   "nodes": 12,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
   },
   "writing": {
-   "bytes": 12641,
-   "nodes": 107,
+   "bytes": 1917,
+   "nodes": 14,
    "blurFilters": 0,
-   "turquoise": 1,
+   "turquoise": 0,
    "problems": []
   }
  }

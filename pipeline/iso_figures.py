@@ -65,7 +65,43 @@ def problems(name: str, svg: str) -> list[str]:
     return out
 
 
+RENDERS = Path(__file__).resolve().parents[1] / "images" / "figures"
+EAGER = {"hero"}          # the home hero is the largest element of the first screen: it loads first
+
+
+def rendered(name: str) -> str | None:
+    """The <img> of the 3D render of figure `name` (pipeline/render3d/publish.py), or None if it has none."""
+    # A page figure (4:3, 800 and 1600 px) or a thumbnail (1:1, 256 and 512 px, shown at about 100 px).
+    formats = (((800, 1600), 600, "(max-width: 900px) 92vw, 600px"), ((256, 512), 256, "104px"))
+    found = []
+    for (s, l), h, sizes in formats:
+        small, large = RENDERS / ("%s-%d.webp" % (name, s)), RENDERS / ("%s-%d.webp" % (name, l))
+        if small.is_file() or large.is_file():
+            if not (small.is_file() and large.is_file()):
+                raise FigureError("figure %s: images/figures needs both %s and %s" % (name, small.name, large.name))
+            found.append((s, l, h, sizes))
+    if not found:
+        return None
+    if len(found) > 1:
+        raise FigureError("figure %s: images/figures has both a page figure and a thumbnail; keep one" % name)
+    s, l, h, sizes = found[0]
+    load_attrs = ('loading="eager" fetchpriority="high"' if name in EAGER else 'loading="lazy"')
+    return ('<img class="iso-figure render-figure" src="/images/figures/%s-%d.webp" '
+            'srcset="/images/figures/%s-%d.webp %dw, /images/figures/%s-%d.webp %dw" '
+            'sizes="%s" width="%d" height="%d" alt="" decoding="async" %s>'
+            % (name, s, name, s, s, name, l, l, sizes, s, h, load_attrs))
+
+
 def load(name: str) -> str:
+    """What a page shows for figure `name`: its 3D render if it has one, else its SVG drawing."""
+    if not NAME.match(name or ""):
+        raise FigureError("invalid figure name %r" % (name,))
+    img = rendered(name)
+    return img if img is not None else load_svg(name)
+
+
+def load_svg(name: str) -> str:
+    """The SVG drawing of figure `name` (pipeline/iso/out), checked; kept for every figure, rendered or not."""
     if not NAME.match(name or ""):
         raise FigureError("invalid figure name %r" % (name,))
     path = OUT / (name + ".svg")

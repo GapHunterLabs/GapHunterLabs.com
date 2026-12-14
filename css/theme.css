@@ -96,19 +96,11 @@
     /* Panels: a restrained graphite gradient for hero cards and side panels. */
     --panel-1: #FFFFFF;           /* cards: the lightest step, lifted by --shadow */
     --panel-2: #F3F4F6;
-    /* Isometric figures (pipeline/iso): faces lit from the top left, graphite and metal materials. */
-    --iso-top-1: #FFFFFF; --iso-top-2: #E9EAEC; --iso-top-3: #DADDE1;
-    --iso-left-1: #C2C7CD; --iso-left-2: #AFB5BC;
-    --iso-right-1: #9CA2AA; --iso-right-2: #8A9099;
-    --iso-metal-1: #D2D6DB; --iso-metal-2: #7D838B;
-    --iso-bezel-1: #3A3F46; --iso-bezel-2: #2A2E34;
-    --iso-screen-1: #1F2328; --iso-screen-2: #14171A;
-    --iso-edge: #FFFFFF; --iso-recess: rgba(0, 0, 0, .45); --iso-line: rgba(15, 23, 42, .13);
-    --iso-glass: rgba(120, 140, 160, .14); --iso-glass-edge: rgba(60, 80, 100, .48);
-    --iso-gloss: #FFFFFF; --iso-gloss-op: .35;
-    --iso-ink: #737A84;
-    --iso-shadow: #2B2F36; --iso-shadow-op: .46;
-    --iso-accent: #B43C0A; --iso-accent-2: #0F766E; --iso-halo-op: .20;
+    /* Figures (pipeline/iso): flat pieces on the module grid of the logo. One dominant piece, two quiet ones,
+       one orange accent and at most one turquoise detail. No gradients, no shadows. */
+    --iso-solid: #2A2E34; --iso-soft: #C5CAD1; --iso-faint: #DCDFE4;
+    --iso-line: rgba(15, 23, 42, .10); --iso-ink: #737A84;
+    --iso-accent: #B43C0A; --iso-accent-2: #0F766E;
 }
 
 /* Dark theme. "System" = no data-theme: follows the OS. "Light"/"Dark" =
@@ -156,18 +148,9 @@
       --shadow: none;
       --shadow-lg: none;
       /* Isometric figures (pipeline/iso): faces lit from the top left, graphite and metal materials. */
-      --iso-top-1: #4A4E55; --iso-top-2: #3A3D42; --iso-top-3: #2A2D31;
-      --iso-left-1: #2B2D31; --iso-left-2: #1F2124;
-      --iso-right-1: #18191C; --iso-right-2: #0F1012;
-      --iso-metal-1: #9AA0A8; --iso-metal-2: #5A5F66;
-      --iso-bezel-1: #26292D; --iso-bezel-2: #17191C;
-      --iso-screen-1: #0F1114; --iso-screen-2: #07080A;
-      --iso-edge: rgba(255, 255, 255, .22); --iso-recess: rgba(0, 0, 0, .7); --iso-line: rgba(255, 255, 255, .07);
-      --iso-glass: rgba(150, 170, 190, .10); --iso-glass-edge: rgba(210, 225, 240, .28);
-      --iso-gloss: #FFFFFF; --iso-gloss-op: .10;
-      --iso-ink: #5C626B;
-      --iso-shadow: #000000; --iso-shadow-op: .6;
-      --iso-accent: #FF6A1A; --iso-accent-2: #2FB8A6; --iso-halo-op: .30;
+      --iso-solid: #D9DCE1; --iso-soft: #33373D; --iso-faint: #1C1E21;
+      --iso-line: rgba(255, 255, 255, .07); --iso-ink: #5C626B;
+      --iso-accent: #FF6A1A; --iso-accent-2: #2FB8A6;
   }
 }
 :root[data-theme="dark"] {
@@ -211,18 +194,9 @@
     --shadow: none;
     --shadow-lg: none;
     /* Isometric figures (pipeline/iso): faces lit from the top left, graphite and metal materials. */
-    --iso-top-1: #4A4E55; --iso-top-2: #3A3D42; --iso-top-3: #2A2D31;
-    --iso-left-1: #2B2D31; --iso-left-2: #1F2124;
-    --iso-right-1: #18191C; --iso-right-2: #0F1012;
-    --iso-metal-1: #9AA0A8; --iso-metal-2: #5A5F66;
-    --iso-bezel-1: #26292D; --iso-bezel-2: #17191C;
-    --iso-screen-1: #0F1114; --iso-screen-2: #07080A;
-    --iso-edge: rgba(255, 255, 255, .22); --iso-recess: rgba(0, 0, 0, .7); --iso-line: rgba(255, 255, 255, .07);
-    --iso-glass: rgba(150, 170, 190, .10); --iso-glass-edge: rgba(210, 225, 240, .28);
-    --iso-gloss: #FFFFFF; --iso-gloss-op: .10;
-    --iso-ink: #5C626B;
-    --iso-shadow: #000000; --iso-shadow-op: .6;
-    --iso-accent: #FF6A1A; --iso-accent-2: #2FB8A6; --iso-halo-op: .30;
+    --iso-solid: #D9DCE1; --iso-soft: #33373D; --iso-faint: #1C1E21;
+    --iso-line: rgba(255, 255, 255, .07); --iso-ink: #5C626B;
+    --iso-accent: #FF6A1A; --iso-accent-2: #2FB8A6;
 }
 
 /* .band-dark used to repaint the hero and footer in navy. It now keeps the

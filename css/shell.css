@@ -1220,16 +1220,34 @@ a.sp-person:hover { border-color: var(--signal); }
 /* =====================================================================
    Graphite direction (2026-11-22): isometric figures, page headers with a figure, side panels.
    ===================================================================== */
-/* Isometric figures: static inline SVG built by pipeline/iso, decorative (aria-hidden), colors from --iso-* tokens. */
+/* Figures: static inline SVG built by pipeline/iso (flat pieces of the logo), decorative (aria-hidden), colors from --iso-* tokens. */
 .iso-figure { display: block; width: 100%; height: auto; max-width: 640px; }
 /* Phones: details finer than about 0.4 CSS px read as noise, so they drop out; the volumes stay. */
 @media (max-width: 479px) { .iso-figure .iso-fine { display: none; } }
 @media (forced-colors: active) { .iso-figure { display: none; } }
 
+/* 2026-12-10: an inner page header without a figure carries the corner of the mark as a flat supergraphic: the orange
+   quarter disc and a graphite band one slot away, entering from the bottom-right corner, as in the logo. Hard color
+   stops, no blur. Wide screens only, where the text column (62ch) ends well before it; plugin pages keep their media. */
+@media (min-width: 961px) {
+  .page-hero.gh-page-header:not(.has-figure):not(.plugin-hero)::before {
+    -webkit-mask-image: none; mask-image: none;
+    background: radial-gradient(circle at 100% 100%, var(--iso-accent) 0 88px, transparent 88px 104px,
+      var(--iso-soft) 104px 168px, transparent 168px) no-repeat;
+  }
+}
+
 /* Inner page header with a figure on the right; on narrow screens the figure follows the text, smaller. */
 .gh-page-header.has-figure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 24px 40px; align-items: center; }
 .gh-page-header.has-figure::before { -webkit-mask-image: none; mask-image: none; background: none; }
 .page-figure { justify-self: end; width: 100%; max-width: 420px; }
+/* Every header figure sits in the same frame (4:3, the figure's own module grid inside): the pieces keep one margin to
+   the edge on every page, as the evidence thumbnails do in their boxes. */
+.page-figure .iso-figure, .nb-hero-figure .iso-figure { border: 1px solid var(--border); border-radius: var(--radius-lg);
+  background: var(--surface-2); }
+/* A 3D render has a transparent background and its own contact shadows: it stands on the page and its grid, with no
+   frame of its own. */
+.page-figure .render-figure, .nb-hero-figure .render-figure { border: 0; border-radius: 0; background: none; }
 @media (max-width: 900px) {
   .gh-page-header.has-figure { grid-template-columns: minmax(0, 1fr); }
   .page-figure { justify-self: start; max-width: 360px; }
@@ -1243,6 +1261,9 @@ a.sp-person:hover { border-color: var(--signal); }
 .ee-case { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 18px; border: 1px solid var(--border);
   border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--panel-1), var(--panel-2)); }
 .ee-thumb { align-self: start; padding: 6px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
+/* A 3D thumbnail stands on its own pedestal and shadow: no box around it, as with the header figures. */
+.ee-thumb:has(.render-figure) { padding: 0; border: 0; border-radius: 0; background: none; }
+.ee-thumb .render-figure { border: 0; border-radius: 0; background: none; }
 .ee-case-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ee-chips, .ee-case-meta, .ee-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .ee-chip { padding: 2px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-dim); font: 500 12px / 1.5 var(--sans); }

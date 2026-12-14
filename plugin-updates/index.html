@@ -48,7 +48,7 @@
 <meta name="twitter:image" content="https://gaphunterlabs.com/og-plugin-updates.png?v=6">
 <meta name="twitter:image:alt" content="Plugin updates for new IDE versions, from USD 4,500 — Gap Hunter Labs">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you update a JetBrains plugin for a new IntelliJ Platform version without breaking it?","acceptedAnswer":{"@type":"Answer","text":"I replace calls to APIs removed or deprecated in the target versions with their supported equivalent, migrate the Gradle build to the current IntelliJ Platform Gradle Plugin and its new configuration, and build and test the plugin under the new Kotlin compiler mode where the target versions require it. I resolve or explain every Plugin Verifier error and warning for each target version, and I deliver the changes as a pull request that builds green against each IDE version in scope."}},{"@type":"Question","name":"What is the difference between a minor and a major plugin update?","acceptedAnswer":{"@type":"Answer","text":"A minor update covers deprecated APIs, the move to the current Gradle plugin and Plugin Verifier warnings. A major update covers removed APIs, the new Kotlin compiler mode, or a plugin with several modules. I deliver both as a pull request with the Plugin Verifier report for every version you support."}}]}</script>
-<link rel="stylesheet" href="/css/theme.css?v=44ce0b54">
+<link rel="stylesheet" href="/css/theme.css?v=f09c82c4">
 <link rel="stylesheet" href="/css/base.css?v=f5309b4e">
 <style>
   @font-face {
@@ -127,7 +127,7 @@
   }
 
 </style>
-<link rel="stylesheet" href="/css/shell.css?v=b9511aac">
+<link rel="stylesheet" href="/css/shell.css?v=2fb9aaca">
 <link rel="stylesheet" href="/css/tw.css?v=b0984558">
 </head>
 <body>
@@ -155,14 +155,16 @@
 <div class="app-main">
 <div class="main-with-rail">
 <main id="main-content" tabindex="-1" class="methodology-main">
-  <div class="page-hero band-dark gh-page-header">
-    <p class="contact-kicker">Work with me</p>
+  <div class="page-hero band-dark gh-page-header has-figure">
+    <div class="page-hero-copy"><p class="contact-kicker">Work with me</p>
     <h1>Plugin updates for new IDE versions</h1>
     <p class="contact-lead">For teams that maintain a JetBrains plugin and need it compatible with each new IntelliJ Platform release. A fixed scope and a fixed price, delivered as a pull request with the Plugin Verifier report for every version you support.</p>
     <div class="hero-actions">
       <a class="btn primary" href="/contact/?intent=hire&amp;service=updates" data-goatcounter-click="cta-updates-contact">Ask for a quote</a>
       <a class="btn" href="mailto:contact@gaphunterlabs.com?subject=Plugin%20update" data-goatcounter-click="cta-updates-email">Email me</a>
     </div>
+  </div>
+    <div class="page-figure"><!-- PRERENDER:ISO:updates:START --><img class="iso-figure render-figure" src="/images/figures/updates-800.webp" srcset="/images/figures/updates-800.webp 800w, /images/figures/updates-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 600px" width="800" height="600" alt="" decoding="async" loading="lazy"><!-- PRERENDER:ISO:updates:END --></div>
   </div>
 
   <div class="disclosure-list">

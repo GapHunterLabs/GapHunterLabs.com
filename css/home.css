@@ -85,7 +85,7 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
   align-items: start;
   padding: 64px 0 52px;
 }
-/* Background: the isometric floor grid (pipeline/iso), faded towards the edges. */
+/* Background: the module grid of the figures (pipeline/iso), faded towards the edges. */
 .nb-hero-grid { position: absolute; z-index: -1; inset: 0 0 auto auto; width: 72%; pointer-events: none; opacity: 0.9;
   -webkit-mask-image: radial-gradient(ellipse at 60% 30%, #000 25%, transparent 70%);
   mask-image: radial-gradient(ellipse at 60% 30%, #000 25%, transparent 70%); }
@@ -386,7 +386,15 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
 @media (max-width: 960px) {
   .nb-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "figure" "svc" "card"; padding-top: 48px; }
   .nb-hero-figure { width: 100%; max-width: 420px; }
-  .nb-hero-grid { width: 100%; }
+  /* One column: the figure follows the copy, below the reach of the SVG grid. The grid becomes a CSS one with the
+     desktop module (24 px) and line colour, placed in the figure's own grid area (an absolutely positioned grid item
+     takes its area as containing block): it runs under the figure and never under the copy or the buttons. */
+  .nb-hero-grid { grid-area: figure; inset: 0; width: auto; opacity: 1;
+    background-image: linear-gradient(var(--iso-line) 1px, transparent 1px), linear-gradient(90deg, var(--iso-line) 1px, transparent 1px);
+    background-size: 24px 24px; background-position: center;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); }
+  .nb-hero-grid .iso-figure { display: none; }
   .nb-profile { max-width: 560px; }
   .tool { grid-template-columns: 1fr; }
   .inv-meta .inv-status { justify-self: start; }

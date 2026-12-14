@@ -49,7 +49,7 @@
 <meta name="twitter:image" content="https://gaphunterlabs.com/og-plugin-updates.es.png?v=6">
 <meta name="twitter:image:alt" content="Plugin updates for new IDE versions, from USD 4.500 — Gap Hunter Labs">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Cómo se actualiza un plugin de JetBrains a una nueva versión de la IntelliJ Platform sin romperlo?","acceptedAnswer":{"@type":"Answer","text":"Reemplazo las llamadas a API eliminadas u obsoletas en las versiones objetivo por su equivalente soportado, migro la compilación de Gradle al IntelliJ Platform Gradle Plugin vigente y a su nueva configuración, y compilo y pruebo el plugin con el nuevo modo del compilador de Kotlin donde las versiones objetivo lo exigen. Resuelvo o explico cada error y advertencia de Plugin Verifier para cada versión objetivo, y entrego los cambios como un pull request que compila en verde contra cada versión del IDE incluida en el alcance."}},{"@type":"Question","name":"¿Cuál es la diferencia entre una actualización menor y una mayor de un plugin?","acceptedAnswer":{"@type":"Answer","text":"Una actualización menor cubre las API obsoletas, el paso al plugin de Gradle vigente y las advertencias de Plugin Verifier. Una actualización mayor cubre las API eliminadas, el nuevo modo del compilador de Kotlin o un plugin con varios módulos. Entrego ambas como un pull request con el informe de Plugin Verifier de cada versión que soportas."}}]}</script>
-<link rel="stylesheet" href="/css/theme.css?v=44ce0b54">
+<link rel="stylesheet" href="/css/theme.css?v=f09c82c4">
 <link rel="stylesheet" href="/css/base.css?v=f5309b4e">
 <style>
   @font-face {
@@ -128,7 +128,7 @@
   }
 
 </style>
-<link rel="stylesheet" href="/css/shell.css?v=b9511aac">
+<link rel="stylesheet" href="/css/shell.css?v=2fb9aaca">
 <link rel="stylesheet" href="/css/tw.css?v=b0984558">
 </head>
 <body>
@@ -156,14 +156,16 @@
 <div class="app-main">
 <div class="main-with-rail">
 <main id="main-content" tabindex="-1" class="methodology-main">
-  <div class="page-hero band-dark gh-page-header">
-    <p class="contact-kicker">Contratar</p>
+  <div class="page-hero band-dark gh-page-header has-figure">
+    <div class="page-hero-copy"><p class="contact-kicker">Contratar</p>
     <h1>Actualización de plugins para versiones nuevas del IDE</h1>
     <p class="contact-lead">Para equipos que mantienen un plugin de JetBrains y lo necesitan compatible con cada nueva versión de IntelliJ Platform. Alcance fijo y precio fijo, entregado como un pull request con el informe del Plugin Verifier por cada versión que soportas.</p>
     <div class="hero-actions">
       <a class="btn primary" href="/es/contacto/?intent=hire&amp;service=updates" data-goatcounter-click="cta-updates-contact">Pide una cotización</a>
       <a class="btn" href="mailto:contact@gaphunterlabs.com?subject=Plugin%20update" data-goatcounter-click="cta-updates-email">Escríbeme</a>
     </div>
+  </div>
+    <div class="page-figure"><!-- PRERENDER:ISO:updates:START --><img class="iso-figure render-figure" src="/images/figures/updates-800.webp" srcset="/images/figures/updates-800.webp 800w, /images/figures/updates-1600.webp 1600w" sizes="(max-width: 900px) 92vw, 600px" width="800" height="600" alt="" decoding="async" loading="lazy"><!-- PRERENDER:ISO:updates:END --></div>
   </div>
 
   <div class="disclosure-list">

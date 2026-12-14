@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""build_page_figures.py -- inlines the isometric figure of each hand-made English page that has one.
+"""build_page_figures.py -- inlines the figure of each hand-made English page that has one.
 
 The pages built by their own generator inline their figure there (home and sponsors in build_home.py, the catalog in
 build_catalog_grid.py, the evidence hub in build_evidence.py). This covers the hand-made pages: each one holds
@@ -24,6 +24,22 @@ PAGES = (
     ("services/index.html", "services"),
     ("security/index.html", "security"),
     ("writing/index.html", "writing"),
+    ("contact/index.html", "contact"),
+    ("methodology/index.html", "methodology"),
+    ("custom-plugins-inspections/index.html", "inspections"),
+    ("dependency-security-review/index.html", "dependencies"),
+    ("plugin-performance-audit/index.html", "performance"),
+    ("plugin-updates/index.html", "updates"),
+    ("spring-boot-4-migration/index.html", "migration"),
+    ("secret-scanner-cli/index.html", "secret-scanner"),
+    ("ghl-jail/index.html", "ghl-jail"),
+    ("engineering-evidence/case-studies/index.html", "evidence-analysis"),
+    ("engineering-evidence/jetbrains-platform-tickets/index.html", "evidence-tickets"),
+    ("engineering-evidence/open-source-security-reports/index.html", "evidence-reports"),
+    ("engineering-evidence/third-party-plugin-audits/index.html", "evidence-audits"),
+    ("privacy/index.html", "legal"),
+    ("terms/index.html", "legal"),
+    ("eula/index.html", "legal"),
 )
 
 
