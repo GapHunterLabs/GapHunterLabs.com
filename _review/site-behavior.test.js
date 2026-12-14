@@ -272,7 +272,8 @@ test('home: six blocks, offer in the hero, counts from the data, short proof, no
       lede: q('.nb-hero .nb-lede').length,
       ledeText: (document.querySelector('.nb-hero .nb-lede') || {}).textContent || '',
       proof: q('.nb-hero .nb-proof span').map((s) => s.textContent.trim()),
-      figure: q('.nb-hero-figure svg.iso-figure[aria-hidden=true]').length,
+      // one decorative figure: the inline SVG hidden from screen readers, or the 3D render with an empty alt
+      figure: q('.nb-hero-figure svg.iso-figure[aria-hidden=true], .nb-hero-figure img.iso-figure[alt=""]').length,
       tiles: q('.nb-svc-tile').map((a) => a.getAttribute('href')),
       pitches: q('.nb-svc-tile .nb-svc-pitch').filter((p) => p.textContent.trim().length > 20).length,
       cases: q('.nb-case-card').map((a) => a.getAttribute('href')),
