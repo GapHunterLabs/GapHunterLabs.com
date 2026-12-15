@@ -977,11 +977,11 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/dependency-vulnerability-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/firestore-companion/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/firestore-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/dependency-vulnerability-companion/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
@@ -1033,6 +1033,10 @@
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/cmake-companion/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/prometheus-metric-naming-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
@@ -1042,10 +1046,6 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/spreadsheet-companion/</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/cmake-companion/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
   <url>
@@ -1245,11 +1245,11 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/redos-catastrophic-backtracking-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/jwt-webhook-timing-safe-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/jwt-webhook-timing-safe-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/redos-catastrophic-backtracking-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1381,6 +1381,10 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/material-companion/</loc>
+    <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/rabbitmq-channel-reuse-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
@@ -1395,10 +1399,6 @@
   <url>
     <loc>https://gaphunterlabs.com/catalog/integer-overflow-widening-companion/</loc>
     <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/material-companion/</loc>
-    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/mongo-client-reuse-companion/</loc>
@@ -1425,11 +1425,11 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/xpath-injection-sink-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/jwt-signature-verification-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/jwt-signature-verification-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/xpath-injection-sink-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
