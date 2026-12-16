@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15 15:55:18 UTC",
+  "generatedAt": "2026-12-16 00:51:10 UTC",
   "totalPlugins": 147,
   "totalDownloads": 18271,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-09",
-      "totalDownloads": 17737
-    },
     {
       "date": "2026-12-10",
       "totalDownloads": 17841
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-15",
       "totalDownloads": 18271
+    },
+    {
+      "date": "2026-12-16",
+      "totalDownloads": 18271
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-15",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 16
-    },
-    {
-      "date": "2026-12-15",
-      "type": "growth",
-      "name": "CMake Companion",
-      "niche": "CMake / Build Tooling",
-      "delta": 5
-    },
-    {
-      "date": "2026-12-15",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 3
-    },
-    {
-      "date": "2026-12-15",
-      "type": "growth",
-      "name": "Material Companion",
-      "niche": "Editor Theme",
-      "delta": 3
-    },
-    {
-      "date": "2026-12-15",
-      "type": "growth",
-      "name": "Firestore Companion",
-      "niche": "Firestore / Database",
-      "delta": 3
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
