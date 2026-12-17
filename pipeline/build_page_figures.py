@@ -28,6 +28,7 @@ PAGES = (
     ("methodology/index.html", "methodology"),
     ("custom-plugins-inspections/index.html", "inspections"),
     ("dependency-security-review/index.html", "dependencies"),
+    ("root-cause-investigation/index.html", "methodology"),   # three steps from the symptom to the cause
     ("plugin-performance-audit/index.html", "performance"),
     ("plugin-updates/index.html", "updates"),
     ("spring-boot-4-migration/index.html", "migration"),
