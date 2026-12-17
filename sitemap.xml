@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://gaphunterlabs.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/</loc>
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/eula/</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/plugin-performance-audit/</loc>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/services/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/ghl-jail/</loc>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/engineering-evidence/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/engineering-evidence/case-studies/</loc>
@@ -70,7 +70,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/engineering-evidence/jetbrains-platform-tickets/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/engineering-evidence/open-source-security-reports/</loc>
@@ -82,7 +82,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/</loc>
@@ -94,7 +94,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/ingenieria-y-evidencia/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/ingenieria-y-evidencia/casos-de-estudio/</loc>
@@ -102,7 +102,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/ingenieria-y-evidencia/tickets-jetbrains-platform/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/contacto/</loc>
@@ -830,7 +830,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/eula/</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/auditoria-de-rendimiento/</loc>
@@ -842,7 +842,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/servicios/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/vscode/dockerfile-missing-user-companion/</loc>
@@ -878,7 +878,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/escritos/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/escritos/background-readaction-freeze/</loc>
@@ -886,7 +886,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/writing/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/writing/background-readaction-freeze/</loc>
@@ -935,6 +935,14 @@
   <url>
     <loc>https://gaphunterlabs.com/es/catalogo/de-pago/</loc>
     <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/root-cause-investigation/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/es/investigacion-de-causa-raiz/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/vscode/</loc>

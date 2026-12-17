@@ -2,6 +2,17 @@
   "about": "Single source for the published services: names, URLs, levels, prices in whole US dollars and delivery in business days. Edit here, then run python pipeline/build_services.py. Page text binds each figure with <!--svc:<key>.<level>.<usd|days>-->.",
   "services": [
     {
+      "key": "rootcause",
+      "name": "One-day root-cause investigation",
+      "shortName": "One-day investigation",
+      "path": "/root-cause-investigation/",
+      "group": "any",
+      "contactLabel": {"en": "One-day root-cause investigation", "es": "Investigación de causa raíz en un día"},
+      "tiers": [
+        {"id": "day", "usd": 1500, "days": 1}
+      ]
+    },
+    {
       "key": "audit",
       "name": "Plugin performance audit",
       "shortName": "Performance audit",

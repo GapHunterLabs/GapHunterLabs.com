@@ -270,11 +270,13 @@ class RepositoryTest(unittest.TestCase):
 
     def test_a_price_change_reaches_every_page(self):
         data = json.loads(S.SERVICES_FILE.read_text(encoding="utf-8"))
-        data["services"][0]["tiers"][0]["usd"] += 1
+        first = data["services"][0]["tiers"][0]
+        first["usd"] += 1
         changes = B.build(data=data)
         self.assertGreaterEqual(set(changes), {"index.html", "services/index.html",
                                                data["services"][0]["path"].strip("/") + "/index.html"})
-        self.assertTrue(any("10,501" in t for t in changes.values()))
+        self.assertFalse(any(S.usd(first["usd"]) in (S.ROOT / rel).read_text(encoding="utf-8") for rel in changes))
+        self.assertTrue(all(S.usd(first["usd"]) in changes[rel] for rel in ("index.html", "services/index.html")))
 
 
 if __name__ == "__main__":

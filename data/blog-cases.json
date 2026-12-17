@@ -247,15 +247,19 @@
     {
       "id": "idea-279282",
       "cat": "custom",
-      "status": "review",
+      "status": "fixed",
       "title": "map.remove(key, value) in Simplifiable Map operations",
       "problem": "IDEA-279282 asked to detect a get, compare and remove sequence that one call replaces; a JetBrains maintainer requested it.",
       "work": "I extended the existing inspection to offer <code>map.remove(key, value)</code>, guarded against null values and side effects.",
-      "result": "Not merged yet: the pull request awaits review.",
+      "result": "JetBrains integrated it into master.",
       "events": [
         {
           "t": "pr",
           "d": "2026-10-13"
+        },
+        {
+          "t": "merged",
+          "d": "2026-11-11"
         }
       ],
       "refs": [

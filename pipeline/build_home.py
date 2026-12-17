@@ -395,14 +395,16 @@ def reach_html(reach):
     return grid + facts + "".join(notes)
 
 
-# ---- Hero: the five services and one real case -------------------------------------------------------------------
+# ---- Hero: the six services and one real case -------------------------------------------------------------------
 # Service tiles: name, starting price and delivery time come from data/services.json (the same figures the service
 # pages print). The icon is the only thing chosen here.
-SERVICE_ICONS = {"audit": "gauge", "updates": "layers", "depsec": "shield", "custom": "code", "springboot": "java"}
+SERVICE_ICONS = {"rootcause": "search", "audit": "gauge", "updates": "layers", "depsec": "shield", "custom": "code",
+                 "springboot": "java"}
 
 
 # One line per service on the home tiles (services.json has no free-text field; it rejects unknown keys).
 SERVICE_PITCH = {
+    "rootcause": "One problem, one day: I trace the failure to its cause and send you the evidence in writing.",
     "audit": "I find why your plugin freezes the IDE and patch it, with timings before and after.",
     "updates": "Your plugin rebuilt and verified for the IDE versions you need to support.",
     "custom": "Inspections for your own code, delivered as a plugin your team installs.",
@@ -412,10 +414,10 @@ SERVICE_PITCH = {
 
 
 def service_tiles_html(services):
-    # 2026-11-26: five services (Spring Boot 4 migration joined). The grid in css/home.css has five columns on wide
-    # screens, 3 + 2 without a hole from 701 to 1180 px, and two on phones, where the last tile spans the row.
-    if len(services) != 5:
-        die("services.json: the hero has room for exactly 5 services, found %d" % len(services))
+    # 2026-12-17: six services (the one-day investigation joined). The grid in css/home.css has three columns, and two
+    # on phones: no hole in either.
+    if len(services) != 6:
+        die("services.json: the hero has room for exactly 6 services, found %d" % len(services))
     tiles = []
     for s in services:
         if s.get("key") not in SERVICE_ICONS:
@@ -425,9 +427,12 @@ def service_tiles_html(services):
             die("services.json: %r needs a shortName, a path and a priced tier" % s.get("key"))
         first = min(priced, key=lambda t: t["usd"])
         # The <!--svc:...--> comments bind each figure to data/services.json; build_services.py checks them.
-        terms = "From USD <!--svc:%s.%s.usd-->%s" % (s["key"], first["id"], format(first["usd"], ","))
+        # "From" only when the service can cost more than this: a single level without add-ons is the exact price.
+        prefix = "From " if len(priced) > 1 or s.get("addOns") or first.get("openEnded") else ""
+        terms = "%sUSD <!--svc:%s.%s.usd-->%s" % (prefix, s["key"], first["id"], format(first["usd"], ","))
         if isinstance(first.get("days"), int) and first["days"] > 0:
-            terms += " &middot; <!--svc:%s.%s.days-->%d business days" % (s["key"], first["id"], first["days"])
+            terms += " &middot; <!--svc:%s.%s.days-->%d business day%s" % (s["key"], first["id"], first["days"],
+                                                                         "" if first["days"] == 1 else "s")
         if not SERVICE_PITCH.get(s["key"]):
             die("services.json: no one-line pitch in build_home.SERVICE_PITCH for the service %r" % s["key"])
         tiles.append('<li><a class="nb-svc-tile" href="%s" data-goatcounter-click="cta-hero-svc-%s">%s'
