@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16 15:44:01 UTC",
+  "generatedAt": "2026-12-17 02:01:37 UTC",
   "totalPlugins": 147,
   "totalDownloads": 18550,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-10",
-      "totalDownloads": 17841
-    },
     {
       "date": "2026-12-11",
       "totalDownloads": 17872
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-16",
       "totalDownloads": 18550
+    },
+    {
+      "date": "2026-12-17",
+      "totalDownloads": 18550
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-16",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 21
-    },
-    {
-      "date": "2026-12-16",
-      "type": "growth",
-      "name": "JWT Companion",
-      "niche": "JWT / Auth Tooling",
-      "delta": 6
-    },
-    {
-      "date": "2026-12-16",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 5
-    },
-    {
-      "date": "2026-12-16",
-      "type": "growth",
-      "name": "Prometheus Metric Registration Companion",
-      "niche": "Observability Tooling",
-      "delta": 4
-    },
-    {
-      "date": "2026-12-16",
-      "type": "growth",
-      "name": "Jenkinsfile Companion",
-      "niche": "Jenkins CI/CD",
-      "delta": 4
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
