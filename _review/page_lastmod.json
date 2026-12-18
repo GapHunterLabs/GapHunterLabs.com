@@ -748,12 +748,12 @@
   "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/custom-plugins-inspections/": {
-  "fingerprint": "f411a78be0270fc08d13",
-  "lastmod": "2026-11-10"
+  "fingerprint": "0f0e80a993f6b65bbd66",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/dependency-security-review/": {
-  "fingerprint": "df8005c486309dffb2cd",
-  "lastmod": "2026-11-10"
+  "fingerprint": "4eb643c80f21482c2ce4",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/engineering-evidence/": {
   "fingerprint": "01b58e59e92c835b0d96",
@@ -780,12 +780,12 @@
   "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/actualizacion-de-plugins/": {
-  "fingerprint": "8bcb88dfdaa89f9bdb94",
-  "lastmod": "2026-11-10"
+  "fingerprint": "e38747ce85f960f9f3bf",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/auditoria-de-rendimiento/": {
-  "fingerprint": "a2f91d296fa9534ebbd0",
-  "lastmod": "2026-11-10"
+  "fingerprint": "596dc4706e9d0d000969",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/catalogo/": {
   "fingerprint": "2f2839ef989f4804a64e",
@@ -1576,28 +1576,28 @@
   "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/metodologia/": {
-  "fingerprint": "2319dd3f8d9ba480f7e5",
-  "lastmod": "2026-10-29"
+  "fingerprint": "7cc414eabe26adfdbacf",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/migracion-a-spring-boot-4/": {
-  "fingerprint": "162cc469dacf7a3d00fd",
-  "lastmod": "2026-11-26"
+  "fingerprint": "d3b6a2c678d29f83f122",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/patrocinadores/": {
   "fingerprint": "414a5366767c1527e7e9",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/plugins-e-inspecciones-a-medida/": {
-  "fingerprint": "f0fe314364be604ac5a9",
-  "lastmod": "2026-11-10"
+  "fingerprint": "07df5342559e2df907d6",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/privacidad/": {
   "fingerprint": "a0d9bf70280fb7546ae5",
   "lastmod": "2026-11-03"
  },
  "https://gaphunterlabs.com/es/revision-de-seguridad-de-dependencias/": {
-  "fingerprint": "1e687b41095868b90059",
-  "lastmod": "2026-11-10"
+  "fingerprint": "5f4431deff7500b50e99",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/secret-scanner-cli/": {
   "fingerprint": "4fb197179a7d3aa60f66",
@@ -1608,7 +1608,7 @@
   "lastmod": "2026-10-29"
  },
  "https://gaphunterlabs.com/es/servicios/": {
-  "fingerprint": "15e88fc4aa6e5bba7c9a",
+  "fingerprint": "69f55d28ce27734fdbaa",
   "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/terminos/": {
@@ -1624,16 +1624,16 @@
   "lastmod": "2026-10-29"
  },
  "https://gaphunterlabs.com/methodology/": {
-  "fingerprint": "3d976410d1ed320f024f",
-  "lastmod": "2026-10-29"
+  "fingerprint": "768e11c237aafe344b71",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/plugin-performance-audit/": {
-  "fingerprint": "e0134dcfb58097ac23a7",
-  "lastmod": "2026-11-10"
+  "fingerprint": "1aa2e7a257c8f530abc5",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/plugin-updates/": {
-  "fingerprint": "e184bf0d60ed364b72a9",
-  "lastmod": "2026-11-10"
+  "fingerprint": "43177673a97b3ef9883f",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/privacy/": {
   "fingerprint": "76172cd8447a0b7603bf",
@@ -1652,7 +1652,7 @@
   "lastmod": "2026-10-29"
  },
  "https://gaphunterlabs.com/services/": {
-  "fingerprint": "daa11690bd848dbc8455",
+  "fingerprint": "45b8d51ce4dbc0e1d6af",
   "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/sponsors/": {
@@ -1660,8 +1660,8 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/spring-boot-4-migration/": {
-  "fingerprint": "65b0a29e873ed8fa8dd8",
-  "lastmod": "2026-11-26"
+  "fingerprint": "edb6d874b0fb0dc69028",
+  "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/terms/": {
   "fingerprint": "94d311d8c8c024a07260",
