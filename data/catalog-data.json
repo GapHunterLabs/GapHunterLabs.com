@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18 10:53:10 UTC",
+  "generatedAt": "2026-12-19 01:00:40 UTC",
   "totalPlugins": 147,
   "totalDownloads": 18659,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-12",
-      "totalDownloads": 18164
-    },
     {
       "date": "2026-12-13",
       "totalDownloads": 18206
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-18",
       "totalDownloads": 18659
+    },
+    {
+      "date": "2026-12-19",
+      "totalDownloads": 18659
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-18",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 9
-    },
-    {
-      "date": "2026-12-18",
-      "type": "growth",
-      "name": "CompletableFuture Cancellation Propagation Companion",
-      "niche": "Concurrency / Async Bugs",
-      "delta": 5
-    },
-    {
-      "date": "2026-12-18",
-      "type": "growth",
-      "name": "JWT Companion",
-      "niche": "JWT / Auth Tooling",
-      "delta": 4
-    },
-    {
-      "date": "2026-12-18",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 3
-    },
-    {
-      "date": "2026-12-18",
-      "type": "growth",
-      "name": "Kafka Topic Feedback-Loop Companion",
-      "niche": "Kafka / Messaging Bugs",
-      "delta": 2
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
