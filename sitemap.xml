@@ -878,7 +878,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/escritos/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/es/escritos/background-readaction-freeze/</loc>
@@ -886,7 +886,7 @@
   </url>
   <url>
     <loc>https://gaphunterlabs.com/writing/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/writing/background-readaction-freeze/</loc>
@@ -943,6 +943,14 @@
   <url>
     <loc>https://gaphunterlabs.com/es/investigacion-de-causa-raiz/</loc>
     <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/writing/bigdecimal-equals-compareto/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/es/escritos/bigdecimal-equals-compareto/</loc>
+    <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/vscode/</loc>

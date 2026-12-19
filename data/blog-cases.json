@@ -2,6 +2,18 @@
   "note": "Cases shown on /writing/ (Blog). Every date was checked against its public source on 2026-11-04: YouTrack (created, resolved, my comments as Joel_Diaz.ybjx), GitHub (issue/PR created, closed, merged) and the fixing commit. Texts summarize the entries on /engineering-evidence/; change both together. Run pipeline/build_blog.py after editing.",
   "posts": [
     {
+      "id": "post-bigdecimal-equals-compareto",
+      "href": "/writing/bigdecimal-equals-compareto/",
+      "title": "Did you know? 1.0 and 1.00 are not equal, until you compare them",
+      "summary": "In Java, BigDecimal equals and compareTo disagree on scale. What that does to HashSet, TreeSet and HashMap, and what to do.",
+      "events": [
+        {
+          "t": "published",
+          "d": "2026-12-19"
+        }
+      ]
+    },
+    {
       "id": "post-edt-write-lock-waits",
       "href": "/writing/edt-write-lock-waits/",
       "title": "Which background thread froze the UI? Measuring write-lock waits from a test",
