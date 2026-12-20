@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19 10:24:55 UTC",
+  "generatedAt": "2026-12-20 00:23:24 UTC",
   "totalPlugins": 147,
   "totalDownloads": 18685,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-13",
-      "totalDownloads": 18206
-    },
     {
       "date": "2026-12-14",
       "totalDownloads": 18221
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-19",
       "totalDownloads": 18685
+    },
+    {
+      "date": "2026-12-20",
+      "totalDownloads": 18685
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-19",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 11
-    },
-    {
-      "date": "2026-12-19",
-      "type": "growth",
-      "name": "Kafka Topic Feedback-Loop Companion",
-      "niche": "Kafka / Messaging Bugs",
-      "delta": 3
-    },
-    {
-      "date": "2026-12-19",
-      "type": "growth",
-      "name": "Test Scaffold Companion",
-      "niche": "Testing / Codegen",
-      "delta": 1
-    },
-    {
-      "date": "2026-12-19",
-      "type": "growth",
-      "name": "Ruby Gemfile Group Companion",
-      "niche": "Ruby / Bundler Tooling",
-      "delta": 1
-    },
-    {
-      "date": "2026-12-19",
-      "type": "growth",
-      "name": "JSON to Code Companion",
-      "niche": "Codegen",
-      "delta": 1
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
