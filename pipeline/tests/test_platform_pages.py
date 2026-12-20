@@ -128,11 +128,12 @@ class BrokenSourceTest(unittest.TestCase):
             with self.subTest(case=label), self.assertRaises(P.PlatformPageError):
                 P.derive(broken, "vscode", DATA["vscode"], alternates_html, lang_switch_html)
 
-    def test_a_hidden_panel_in_the_source_fails(self):
-        broken = CATALOG.replace('id="vsxSection" role="tabpanel"', 'id="vsxSection" role="tabpanel" hidden', 1)
-        self.assertNotEqual(broken, CATALOG)
-        with self.assertRaises(P.PlatformPageError):
-            P.derive(broken, "vscode", DATA["vscode"], alternates_html, lang_switch_html)
+    def test_a_panel_hidden_on_the_catalog_is_shown_on_its_own_page(self):
+        self.assertRegex(CATALOG, r'id="vsxSection" role="tabpanel" aria-labelledby="tab-vscode" hidden>')
+        page = P.derive(CATALOG, "vscode", DATA["vscode"], alternates_html, lang_switch_html)
+        opening = re.search(r'<section [^>]*id="vsxSection"[^>]*>', page).group(0)
+        for attribute in (" hidden", "tabpanel", "aria-labelledby"):
+            self.assertNotIn(attribute, opening)
 
     def test_sections_out_of_order_fail(self):
         about = re.search(r'\n\s*<section class="catalog-about".*?</section>', CATALOG, re.S).group(0)

@@ -179,8 +179,11 @@ def _panels(html, cfg):
     bounds = dict(zip(PANEL_IDS, zip(starts, starts[1:] + [services])))
     keep_from, keep_to = bounds[cfg["panel"]]
     kept = html[keep_from:keep_to]
-    if "hidden" in re.match(r"\n[ \t]*<section[^>]*>", kept).group(0):
-        raise PlatformPageError("panel #%s is hidden in the source page" % cfg["panel"])
+    # On /catalog/ this panel is one of three tabs (hidden until picked). On its own page there are no tabs: it is
+    # always visible and is not a tab panel, so those attributes go.
+    opening = re.match(r"\n[ \t]*<section[^>]*>", kept).group(0)
+    plain = re.sub(r'\s(?:hidden|role="tabpanel"|aria-labelledby="tab-[a-z]+")(?=[\s>])', "", opening)
+    kept = plain + kept[len(opening):]
     return html[:starts[0]] + kept + html[about_end + len("</section>"):]
 
 

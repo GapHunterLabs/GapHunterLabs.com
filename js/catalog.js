@@ -105,6 +105,12 @@
 
   // Mismo criterio que el catalogo tenia en JS puro: un valor ausente
   // (null/undefined) siempre queda al final, sin importar la direccion.
+  // Plugins with the same value keep one order (by name), so a date or a count shared by many always lists alike.
+  function byName(a, b) {
+    var x = a.dataset.name || '', y = b.dataset.name || '';
+    return x < y ? -1 : x > y ? 1 : 0;
+  }
+
   function cmp(a, b) {
     var av, bv;
     if (sortKey === 'name') {
@@ -118,12 +124,12 @@
     }
     var an = (av === null || av === undefined || av === '');
     var bn = (bv === null || bv === undefined || bv === '');
-    if (an && bn) return 0;
+    if (an && bn) return byName(a, b);
     if (an) return 1;
     if (bn) return -1;
     if (av < bv) return -1 * sortDir;
     if (av > bv) return 1 * sortDir;
-    return 0;
+    return byName(a, b);
   }
 
   function pagerHtml(total) {
@@ -309,7 +315,7 @@
         var arrow = document.createElement('span');
         arrow.className = 'arrow';
         arrow.textContent = sortDir === 1 ? '▲' : '▼';
-        t.appendChild(arrow);
+        (t.querySelector('button') || t).appendChild(arrow);
       }
     });
     if (sortSelect) {
@@ -352,10 +358,7 @@
         tbody.classList.add('just-sorted');
       }
     };
-    th.addEventListener('click', sort);
-    th.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sort(); }
-    });
+    th.addEventListener('click', sort); // Enter and Space come from the <button> inside, as clicks
   });
 
   var searchDebounceTimer = null;

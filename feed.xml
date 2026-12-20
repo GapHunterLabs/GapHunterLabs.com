@@ -6,7 +6,15 @@
 <atom:link href="https://gaphunterlabs.com/feed.xml" rel="self" type="application/rss+xml"/>
 <description>New JetBrains plugins and VS Code extensions from Gap Hunter Labs, each built for a documented gap in developer tooling.</description>
 <language>en</language>
-<lastBuildDate>Wed, 14 Oct 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Tue, 17 Nov 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>Disposed Project Callback Companion</title>
+<link>https://gaphunterlabs.com/catalog/disposed-project-callback-companion/</link>
+<guid isPermaLink="true">https://gaphunterlabs.com/catalog/disposed-project-callback-companion/</guid>
+<pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
+<category>JetBrains plugin · Other</category>
+<description>IntelliJ-family plugin, for people who write IntelliJ Platform plugins. Flags a callback that the IDE will run later when it uses a captured Project with no disposal guard and no expiry on the scheduling call -- the shape behind the "Already disposed" errors users report against plugins.</description>
+</item>
 <item>
 <title>Undeclared Dependency Companion</title>
 <link>https://gaphunterlabs.com/catalog/vscode/undeclared-dependency-companion/</link>
@@ -86,6 +94,14 @@
 <pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate>
 <category>VS Code extension · VCS / Git Workflow</category>
 <description>Finds leftover Git conflict markers (&lt;&lt;&lt;&lt;&lt;&lt;&lt;, =======, &gt;&gt;&gt;&gt;&gt;&gt;&gt;) accidentally committed in any file.</description>
+</item>
+<item>
+<title>Dependency Vulnerability Companion</title>
+<link>https://gaphunterlabs.com/catalog/dependency-vulnerability-companion/</link>
+<guid isPermaLink="true">https://gaphunterlabs.com/catalog/dependency-vulnerability-companion/</guid>
+<pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate>
+<category>JetBrains plugin · Security</category>
+<description>IntelliJ-family plugin. Flags known-vulnerable dependency versions directly in pom.xml, build.gradle(.kts), package.json, and requirements.txt, matched against a vulnerability database bundled inside the plugin — zero account, zero token, zero network call, ever.</description>
 </item>
 <item>
 <title>Circular Dependency Companion</title>
@@ -272,60 +288,44 @@
 <description>Flags a permission declared in AndroidManifest.xml that no Kotlin/Java source actually uses.</description>
 </item>
 <item>
-<title>gRPC Missing Deadline Companion</title>
-<link>https://gaphunterlabs.com/catalog/grpc-missing-deadline-companion/</link>
-<guid isPermaLink="true">https://gaphunterlabs.com/catalog/grpc-missing-deadline-companion/</guid>
-<pubDate>Wed, 02 Sep 2026 00:00:00 +0000</pubDate>
-<category>JetBrains plugin · API</category>
-<description>Warning on an RPC call made through a generated gRPC blocking stub (XxxGrpc.newBlockingStub(channel)....call(request)) whose stub-construction chain never passes through .withDeadline(...)/.withDeadlineAfter(...).</description>
-</item>
-<item>
-<title>Unsafe Deserialization Sink Companion</title>
-<link>https://gaphunterlabs.com/catalog/unsafe-deserialization-sink-companion/</link>
-<guid isPermaLink="true">https://gaphunterlabs.com/catalog/unsafe-deserialization-sink-companion/</guid>
-<pubDate>Wed, 02 Sep 2026 00:00:00 +0000</pubDate>
+<title>XPath Injection Sink Companion</title>
+<link>https://gaphunterlabs.com/catalog/xpath-injection-sink-companion/</link>
+<guid isPermaLink="true">https://gaphunterlabs.com/catalog/xpath-injection-sink-companion/</guid>
+<pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
 <category>JetBrains plugin · Security</category>
-<description>Warning on a new ObjectInputStream(...).readObject() call inside a Spring MVC/JAX-RS endpoint method whose constructor argument traces back (within the same method, one direct hop) to an untrusted parameter -- CWE-502, Deserialization of Untrusted Data.</description>
+<description>Flags an XPath.evaluate(...)/.compile(...) call whose argument is built from an HTTP endpoint parameter.</description>
 </item>
 <item>
-<title>Terraform IAM Wildcard Companion</title>
-<link>https://gaphunterlabs.com/catalog/terraform-iam-wildcard-companion/</link>
-<guid isPermaLink="true">https://gaphunterlabs.com/catalog/terraform-iam-wildcard-companion/</guid>
-<pubDate>Wed, 02 Sep 2026 00:00:00 +0000</pubDate>
-<category>JetBrains plugin · Security</category>
-<description>Warning on an IAM policy statement (inside a Terraform aws_iam_policy/aws_iam_role_policy resource's jsonencode({...}) block) whose Action or Resource is "*" with no Condition scoping it down.</description>
-</item>
-<item>
-<title>SSRF via Unsanitized URL Companion</title>
-<link>https://gaphunterlabs.com/catalog/ssrf-unsanitized-url-companion/</link>
-<guid isPermaLink="true">https://gaphunterlabs.com/catalog/ssrf-unsanitized-url-companion/</guid>
-<pubDate>Wed, 02 Sep 2026 00:00:00 +0000</pubDate>
-<category>JetBrains plugin · Security</category>
-<description>Warning on an HTTP call (HttpRequest.newBuilder(...)/Spring RestTemplate/OkHttp's Request.Builder) whose URL/host argument traces back (within the same method, one direct hop) to an untrusted Spring MVC/JAX-RS controller parameter, with no allowlist validation found in the same method -- CWE-918, Server-Side Request Forgery.</description>
-</item>
-<item>
-<title>Retry Without Backoff+Jitter Companion</title>
-<link>https://gaphunterlabs.com/catalog/retry-backoff-jitter-companion/</link>
-<guid isPermaLink="true">https://gaphunterlabs.com/catalog/retry-backoff-jitter-companion/</guid>
-<pubDate>Wed, 02 Sep 2026 00:00:00 +0000</pubDate>
-<category>JetBrains plugin · DevOps</category>
-<description>Warning on a retry mechanism with a FIXED interval between attempts instead of exponential backoff + jitter: a manual for/while retry loop that Thread.sleep(constant)s in its catch, Spring @Retryable with no real exponential @Backoff, or Resilience4j's RetryConfig built with a fixed .waitDuration(...) and no .intervalFunction(...).</description>
-</item>
-<item>
-<title>Redis/Redisson Distributed Lock Missing TTL Companion</title>
-<link>https://gaphunterlabs.com/catalog/redis-lock-missing-ttl-companion/</link>
-<guid isPermaLink="true">https://gaphunterlabs.com/catalog/redis-lock-missing-ttl-companion/</guid>
-<pubDate>Wed, 02 Sep 2026 00:00:00 +0000</pubDate>
+<title>Try/Catch Consistency Companion</title>
+<link>https://gaphunterlabs.com/catalog/trycatch-consistency-companion/</link>
+<guid isPermaLink="true">https://gaphunterlabs.com/catalog/trycatch-consistency-companion/</guid>
+<pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
 <category>JetBrains plugin · Code Quality</category>
-<description>Warning on a SET ... NX call (Jedis's SetParams.nx()/Lettuce's SetArgs.Builder.nx() manual distributed-lock pattern) with no EX/PX expiry chained onto the same builder.</description>
+<description>IntelliJ-family plugin. Learns the dominant checked-exception-handling convention your own file already established for a method, and flags the call sites that break with it.</description>
 </item>
 <item>
-<title>ReDoS Catastrophic-Backtracking Companion</title>
-<link>https://gaphunterlabs.com/catalog/redos-catastrophic-backtracking-companion/</link>
-<guid isPermaLink="true">https://gaphunterlabs.com/catalog/redos-catastrophic-backtracking-companion/</guid>
-<pubDate>Wed, 02 Sep 2026 00:00:00 +0000</pubDate>
+<title>Thread-Confinement Escape Companion</title>
+<link>https://gaphunterlabs.com/catalog/thread-confinement-escape-companion/</link>
+<guid isPermaLink="true">https://gaphunterlabs.com/catalog/thread-confinement-escape-companion/</guid>
+<pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
+<category>JetBrains plugin · Code Quality</category>
+<description>Flags a mutable local variable shared with a background thread that the same method also touches afterward without synchronization.</description>
+</item>
+<item>
+<title>Terraform IAM Privesc Companion</title>
+<link>https://gaphunterlabs.com/catalog/terraform-iam-privesc-companion/</link>
+<guid isPermaLink="true">https://gaphunterlabs.com/catalog/terraform-iam-privesc-companion/</guid>
+<pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
 <category>JetBrains plugin · Security</category>
-<description>Warning on a Pattern.compile("...")/"...".matches("...") call in Java whose literal regex argument has a structural catastrophic-backtracking pattern: a nested unbounded quantifier ((a+)+), or an unbounded-quantified alternation with overlapping branches ((a|a)*). A single crafted input against either pattern can hang a server thread indefinitely.</description>
+<description>Flags a Terraform aws_iam_role that can reach an admin-equivalent role through a real, whole-project AssumeRole trust chain.</description>
+</item>
+<item>
+<title>SpEL Injection Sink Companion</title>
+<link>https://gaphunterlabs.com/catalog/spel-injection-sink-companion/</link>
+<guid isPermaLink="true">https://gaphunterlabs.com/catalog/spel-injection-sink-companion/</guid>
+<pubDate>Thu, 03 Sep 2026 00:00:00 +0000</pubDate>
+<category>JetBrains plugin · Security</category>
+<description>Flags a Spring ExpressionParser.parseExpression(...) call whose argument is built from an HTTP endpoint parameter, or is a hardcoded constant referencing a dangerous T(...) type.</description>
 </item>
 </channel>
 </rss>

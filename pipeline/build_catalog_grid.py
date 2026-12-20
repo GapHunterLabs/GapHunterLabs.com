@@ -36,6 +36,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_plugin_pages import Sources, PluginRenderer, esc, thousands, die, plain_text, pitch_text, atl_icon_html  # noqa: E402
 import json  # noqa: E402
+import card_text  # noqa: E402
 import iso_figures  # noqa: E402
 import platform_pages  # noqa: E402
 from build_chrome import alternates_html, lang_switch_html  # noqa: E402
@@ -76,6 +77,16 @@ def atl_spec_text(apps: list) -> str:
     return "%d apps (%d pending review)" % (total, pending)
 
 
+def decorative(svg: str) -> str:
+    """An icon next to its own text: hidden from screen readers and out of the tab order."""
+    return svg if "aria-hidden" in svg else svg.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
+
+
+def date_attr(value) -> str:
+    date = card_text.iso_date(value)
+    return ' data-firstpublished="%s"' % date if date else ""
+
+
 def card_html(p, renderer: PluginRenderer, src: Sources) -> str:
     is_pending = p.get("downloads") is None
     cat = src.cat_by_key.get(p["categoryKey"], src.cat_by_key["other"])
@@ -100,15 +111,15 @@ def card_html(p, renderer: PluginRenderer, src: Sources) -> str:
         attrs.append('data-rating="%s"' % p["rating"])
     if p.get("stars") is not None:
         attrs.append('data-stars="%d"' % p["stars"])
-    if p.get("firstPublished"):
-        attrs.append('data-firstpublished="%s"' % esc(p["firstPublished"]))
+    if card_text.iso_date(p.get("firstPublished")):
+        attrs.append('data-firstpublished="%s"' % card_text.iso_date(p["firstPublished"]))
 
     price_badge = ('<span class="price-badge price-pending">Pending</span>' if is_pending else
                    '<span class="price-badge price-%s">%s</span>'
                    % ((p.get("pricing") or "FREE").lower(), PRICE_LABEL.get(p.get("pricing"), esc(pr_text))))
     downloads = ("Pending moderation" if is_pending else
                  '<span class="dl-icon">%s</span><span class="card-dl">%s</span> downloads'
-                 % (src.icons["downloads"], thousands(p["downloads"])))
+                 % (decorative(src.icons["downloads"]), thousands(p["downloads"])))
     # No aria-label: the card's visible text (name, niche, pitch, downloads,
     # "Details") is the accessible name, so it satisfies WCAG 2.5.3 (Label in
     # Name). A short aria-label here would drop most of that visible text and
@@ -122,7 +133,7 @@ def card_html(p, renderer: PluginRenderer, src: Sources) -> str:
         '<div class="card-metrics"><span class="card-dl-wrap">%s</span><span class="card-go">Details</span></div></a>'
     ) % (esc(p["repo"]), " ".join(attrs), color, esc(cat["label"]),
          renderer.cat_icon_html(p["categoryKey"]), price_badge, esc(p["name"]), esc(p.get("niche")),
-         esc(pitch_text(p.get("pitch")) or ""), downloads)
+         esc(card_text.card_pitch("jetbrains", p["repo"], pitch_text(p.get("pitch")))), downloads)
 
 
 def table_row_html(p, renderer: PluginRenderer, src: Sources) -> str:
@@ -286,15 +297,16 @@ def build(dry_run: bool = False) -> None:
         n = e.get("installs") or 0
         # No aria-label: visible text is the accessible name (WCAG 2.5.3).
         return (
-            '<a class="vsx-card" href="/catalog/vscode/%s/">'
+            '<a class="vsx-card" href="/catalog/vscode/%s/"%s>'
             '<div class="card-header"><span class="card-cat vsx-mark" aria-hidden="true">%s</span>'
             '<span class="price-badge price-free">Free</span></div>'
             '<div class="card-top"><div class="card-name">%s</div><div class="card-niche">%s</div></div>'
             '<p class="card-pitch">%s</p>'
             '<div class="card-metrics"><span class="card-dl-wrap">%s %s</span>'
             '<span class="card-go">Details</span></div></a>'
-            % (esc(e.get("name")), VS_ICON, esc(e.get("displayName")), esc(e.get("niche")),
-               esc(pitch_text(e.get("pitch"))), thousands(n), "install" if n == 1 else "installs"))
+            % (esc(e.get("name")), date_attr(e.get("publishedDate")), VS_ICON, esc(e.get("displayName")), esc(e.get("niche")),
+               esc(card_text.card_pitch("vscode", e.get("name"), pitch_text(e.get("pitch")))), thousands(n),
+               "install" if n == 1 else "installs"))
 
     html = inject(html, "<!-- PRERENDER:VSXSUB:START -->", "<!-- PRERENDER:VSXSUB:END -->",
                   "%d extensions, built with the same evidence-driven approach and free on the VS Code Marketplace." % len(vsx),
@@ -316,15 +328,16 @@ def build(dry_run: bool = False) -> None:
         metrics = ("Pending moderation" if is_pending else
                    "%s %s" % (thousands(n), "install" if n == 1 else "installs"))
         return (
-            '<a class="vsx-card atl-card" href="/catalog/atlassian/%s/">'
+            '<a class="vsx-card atl-card" href="/catalog/atlassian/%s/"%s>'
             '<div class="card-header">%s'
             '%s</div>'
             '<div class="card-top"><div class="card-name">%s</div><div class="card-niche">%s</div></div>'
             '<p class="card-pitch">%s</p>'
             '<div class="card-metrics"><span class="card-dl-wrap">%s</span>'
             '<span class="card-go">Details</span></div></a>'
-            % (esc(e.get("name")), atl_icon_html(e, src.icons["atlassian"]), price_badge, esc(e.get("displayName")), esc(e.get("niche")),
-               esc(pitch_text(e.get("pitch"))), metrics))
+            % (esc(e.get("name")), date_attr(e.get("publishedDate")), atl_icon_html(e, src.icons["atlassian"]), price_badge,
+               esc(e.get("displayName")), esc(e.get("niche")),
+               esc(card_text.card_pitch("atlassian", e.get("name"), pitch_text(e.get("pitch")))), metrics))
 
     html = inject(html, "<!-- PRERENDER:ATLSUB:START -->", "<!-- PRERENDER:ATLSUB:END -->",
                   ("Apps for Jira Cloud, built with the same evidence-driven approach as the rest of the catalog."

@@ -60,9 +60,11 @@ class CatalogStructuredDataTest(unittest.TestCase):
         self.assertEqual(en["isPartOf"], {"@id": SITE + "/#website"})
 
     def test_one_organization_entity_across_home_and_catalog(self):
-        home = organization(read("index.html"))
+        homes = {"en": organization(read("index.html")), "es": organization(read("es/index.html"))}
+        self.assertNotEqual(homes["en"]["description"], homes["es"]["description"])
         for rel in PAGES.values():
             org = organization(read(rel))
+            home = homes["es" if rel.startswith("es/") else "en"]
             self.assertEqual(org["@id"], home["@id"])
             self.assertEqual(org["description"], home["description"], rel)
 

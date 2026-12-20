@@ -1664,3 +1664,27 @@
 @media (max-width: 760px) {
   .catalog-v2 .platform-panel > .cv-head .cv-lead { display: none; }
 }
+
+/* 2026-12-19: hero secondary button, card and category states, sortable headers. */
+.catalog-v2 .hero-actions .btn { transition: background-color 150ms ease, border-color 150ms ease; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .catalog-v2 .hero-actions .btn:not(.primary) { background: color-mix(in srgb, var(--text) 6%, transparent); }
+  :root:not([data-theme="light"]) .catalog-v2 .hero-actions .btn:not(.primary):hover { background: color-mix(in srgb, var(--text) 11%, transparent); }
+}
+:root[data-theme="dark"] .catalog-v2 .hero-actions .btn:not(.primary) { background: color-mix(in srgb, var(--text) 6%, transparent); }
+:root[data-theme="dark"] .catalog-v2 .hero-actions .btn:not(.primary):hover { background: color-mix(in srgb, var(--text) 11%, transparent); }
+.catalog-v2 .plugin-card, .catalog-v2 .vsx-card { height: 100%; transition: border-color 150ms ease, background-color 150ms ease; }
+.catalog-v2 .plugin-card .card-metrics, .catalog-v2 .vsx-card .card-metrics { margin-top: auto; }
+/* The name block used to grow, which pushed a short description down to the footer. */
+.catalog-v2 .plugin-card .card-top, .catalog-v2 .vsx-card .card-top { flex: none; }
+.catalog-v2 .plugin-card:hover, .catalog-v2 .vsx-card:hover { border-color: var(--accent); background: var(--surface-2); }
+.catalog-v2 .catalog-explore .cat-cell { transition: border-color 150ms ease, background-color 150ms ease; }
+.catalog-v2 .catalog-explore .cat-cell:hover { border-color: color-mix(in srgb, var(--cat) 55%, var(--border)); background: var(--surface-2); }
+.catalog-v2 .catalog-explore .cat-cell.is-active { border-color: var(--cat); background: color-mix(in srgb, var(--cat) 16%, var(--surface-2)); }
+.catalog-v2 .catalog-explore .cat-cell.is-active:not(:focus-visible) { outline: 1px solid var(--cat); outline-offset: -2px; }
+.catalog-v2 .catalog-explore .cat-cell.is-active .cat-cell-count { color: var(--text-dim); }
+.catalog-v2 thead th .th-sort { font: inherit; letter-spacing: inherit; text-transform: inherit; white-space: nowrap; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
+.catalog-v2 thead th .th-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .catalog-v2 .hero-actions .btn, .catalog-v2 .plugin-card, .catalog-v2 .vsx-card, .catalog-v2 .catalog-explore .cat-cell { transition: none; }
+}

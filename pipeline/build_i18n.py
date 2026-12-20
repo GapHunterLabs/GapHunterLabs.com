@@ -38,6 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_chrome import ES_PATHS, SITE, LANG_START, LANG_END, lang_switch_html, es_path_for  # noqa: E402
 import services_data  # noqa: E402
+import card_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DICT_PATH = ROOT / "pipeline" / "i18n" / "es.json"
@@ -547,13 +548,18 @@ def _pitch_tables():
     for key, path, pitch in rows:
         entry = stored.get(key)
         prose = pitch_prose(pitch)
+        # A card shows its own short text (card_pitches.json), translated next to it, whatever the long one says.
+        card = card_text.table().get(key)
+        if card:
+            blocks[('card-pitch', esc(card["en"]))] = esc(card["es"])
         if entry is None or entry["en"] != prose.strip():
             stale.append(key)
             continue
         es = entry["es"]
         by_path[path] = es
         blocks[('ph-lead', md_inline(prose or "") or "—")] = md_inline(es)
-        blocks[('card-pitch', esc(pitch_text(pitch) or ""))] = esc(plain_text(es))
+        if not card:
+            blocks[('card-pitch', esc(card_text.shorten(pitch_text(pitch) or "")))] = esc(card_text.shorten(plain_text(es)))
         blocks[('rel-pitch', esc(pitch_text(pitch) or ""))] = esc(plain_text(es))
         blocks[('jsonld', pitch_text(pitch) or "")] = plain_text(es)   # SoftwareApplication.description, sin recortar
     _PITCH = (by_path, blocks, stale)
@@ -645,6 +651,60 @@ def translate_pitches(text, page, missing):
         es = table.get(value) or blocks.get(("jsonld", value))
         return m.group(0) if es is None else m.group(1) + json.dumps(es, ensure_ascii=False)[1:-1] + m.group(3)
     return JSONLD_DESC_RE.sub(jsonld_sub, text)
+
+
+# ---- tarjetas del catalogo: nicho en espanol (2026-12-19) ---------------------------------------------------------
+NICHES_FILE = Path(__file__).resolve().parent / "i18n" / "niches.es.json"
+CARD_RE = re.compile(r'<a class="(?:plugin-card|vsx-card(?: atl-card)?)"[^>]*>.*?</a>', re.S)
+NICHE_RE = re.compile(r'(<div class="card-niche">)(.*?)(</div>)', re.S)
+SEARCH_RE = re.compile(r'(\sdata-search=")([^"]*)(")')
+
+
+def translate_card_niches(text, page, missing, niches=None):
+    """The niche of every card in Spanish. A card that can be searched is also found by the Spanish niche."""
+    if 'class="card-niche"' not in text:
+        return text
+    if niches is None:
+        niches = json.loads(NICHES_FILE.read_text(encoding="utf-8"))
+    table = {html_escape_attr(en): html_escape_attr(es) for en, es in niches.items()}
+
+    def card_sub(m):
+        card = m.group(0)
+        found = NICHE_RE.search(card)
+        if not found or not found.group(2).strip():
+            return card
+        es = table.get(found.group(2))
+        if es is None:
+            missing.setdefault("card niche %r (pipeline/i18n/niches.es.json)" % found.group(2), set()).add(page)
+            return card
+        card = NICHE_RE.sub(lambda n: n.group(1) + es + n.group(3), card, count=1)
+        return SEARCH_RE.sub(lambda s: s.group(1) + s.group(2) + " " + es.lower() + s.group(3), card, count=1)
+    return CARD_RE.sub(card_sub, text)
+
+
+def localize_organization(text, table):
+    """The description of the Organization block in Spanish, on any page that carries the English one."""
+    def script_sub(m):
+        try:
+            data = json.loads(m.group(2))
+        except ValueError:
+            return m.group(0)
+        nodes = data.get("@graph", [data]) if isinstance(data, dict) else []
+        changed = False
+        for node in nodes:
+            if isinstance(node, dict) and node.get("@type") == "Organization" and node.get("description"):
+                key, vals = normalize(node["description"])
+                found = lookup(key, table)
+                if found is not None and restore(found, vals) != node["description"]:
+                    node["description"], changed = restore(found, vals), True
+        if not changed:
+            return m.group(0)
+        if "\n" in m.group(2):
+            body = "\n" + json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+        else:
+            body = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        return m.group(1) + body.replace("</", "<\\/") + m.group(3)
+    return LD_SCRIPT_RE.sub(script_sub, text)
 
 
 # ---- ajustes estructurales ---------------------------------------------------
@@ -824,6 +884,7 @@ def structural(text, en_path, es_path, table):
     text = translate_jsonld_text(text, table)
     if en_path == "/":
         text = localize_home_jsonld(text, table)
+    text = localize_organization(text, table)
     return localize_speculation(text)
 
 
@@ -898,9 +959,9 @@ def main() -> int:
     used_context: set = set()
     for en_path, es_path in list(ES_PATHS.items()) + list(PLUGIN_PAGES.items()):
         src = file_for(en_path).read_text(encoding="utf-8")
-        out = structural(translate_gap(translate_pitches(translate(src, table, missing, en_path, used_context), en_path,
-                                                         missing), en_path),
-                         en_path, es_path, table)
+        out = translate_pitches(translate(src, table, missing, en_path, used_context), en_path, missing)
+        out = translate_card_niches(out, en_path, missing)
+        out = structural(translate_gap(out, en_path), en_path, es_path, table)
         out = apply_writing_es_body(out, en_path)
         out = sync_social_titles(out, src)
         if not args.extract:
