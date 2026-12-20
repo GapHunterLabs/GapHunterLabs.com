@@ -80,6 +80,35 @@ def fetch_reviews(numeric_id):
     return len(comments), avg
 
 
+def first_release_date(numeric_id, fetch=None):
+    """YYYY-MM-DD (UTC) of the oldest release the Marketplace lists for a plugin; None when it cannot be read."""
+    fetch = fetch or get
+    stamps = []
+    for page in range(1, 21):
+        try:
+            batch = fetch("%s/plugins/%s/updates?page=%d&size=100" % (API, numeric_id, page))
+        except Exception as e:
+            print(f"  [warn] release list unavailable for plugin {numeric_id}: {e}", file=sys.stderr)
+            return None
+        if not isinstance(batch, list):
+            return None
+        stamps += [int(u["cdate"]) for u in batch if isinstance(u, dict) and str(u.get("cdate", "")).isdigit()]
+        if len(batch) < 100:
+            break
+    if not stamps:
+        return None
+    return datetime.fromtimestamp(min(stamps) / 1000, timezone.utc).strftime("%Y-%m-%d")
+
+
+def previous_dates(path=None):
+    """{repo: firstPublished} of the last generated data, so a date is looked up only once."""
+    try:
+        with open(path or DATA_PATH, encoding="utf-8") as f:
+            return {p["repo"]: p["firstPublished"] for p in json.load(f)["plugins"] if p.get("firstPublished")}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
 def github_stars(repo):
     try:
         out = subprocess.run(
@@ -383,6 +412,7 @@ def main():
     # chequeo real despues del loop.
     stars_attempted = 0
     stars_succeeded = 0
+    known_dates = previous_dates()
 
     print(f"[auto_update] {len(static)} plugins en metadata estatica")
     for repo, meta in sorted(static.items()):
@@ -434,6 +464,7 @@ def main():
             "growth": growth,
             "growthSince": base_date,
             "growthFrom": base_downloads,
+            "firstPublished": meta.get("firstPublished") or known_dates.get(repo) or first_release_date(numeric_id),
         })
         results[repo] = entry
         snapshot_for_history[xml_id] = {"downloads": downloads}

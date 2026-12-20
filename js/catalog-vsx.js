@@ -28,20 +28,26 @@
     var all = data.extensions;
     // 2026-11-09: the Spanish page comes with every card prerendered with its Spanish description (build_i18n). Keep
     // that text when the grid is redrawn, and search it, instead of the English text of the data file.
-    var pitchEs = {};
-    if (ES) {
-      Array.prototype.forEach.call(grid.querySelectorAll('a.vsx-card'), function (a) {
-        var m = /\/vscode\/([^/]+)\/$/.exec(a.getAttribute('href') || '');
-        var p = a.querySelector('.card-pitch');
-        if (m && p) pitchEs[m[1]] = p.textContent;
-      });
+    // The prerendered cards carry the short description and the niche in the page language: the redrawn cards reuse
+    // them, and the search looks at them as well as at the data file.
+    var shown = {};
+    Array.prototype.forEach.call(grid.querySelectorAll('a.vsx-card'), function (a) {
+      var m = /\/vscode\/([^/]+)\/$/.exec(a.getAttribute('href') || '');
+      var p = a.querySelector('.card-pitch'), n = a.querySelector('.card-niche');
+      if (m && p && n) shown[m[1]] = { pitch: p.textContent, niche: n.textContent };
+    });
+    function pitchOf(e) { return (shown[e.name] && shown[e.name].pitch) || e.pitch || ''; }
+    function nicheOf(e) { return (shown[e.name] && shown[e.name].niche) || e.niche || ''; }
+    function dateAttr(e) {
+      var date = String(e.publishedDate || '').slice(0, 10);
+      return /^\d{4}-\d{2}-\d{2}$/.test(date) ? ' data-firstpublished="' + date + '"' : '';
     }
-    function pitchOf(e) { return (ES && pitchEs[e.name]) || e.pitch || ''; }
 
     function filtered() {
       if (!query) return all;
       return all.filter(function (e) {
-        return ((e.displayName || '') + ' ' + (e.niche || '') + ' ' + pitchOf(e)).toLowerCase().indexOf(query) !== -1;
+        return ((e.displayName || '') + ' ' + (e.niche || '') + ' ' + nicheOf(e) + ' ' + (e.pitch || '') + ' ' + pitchOf(e))
+          .toLowerCase().indexOf(query) !== -1;
       });
     }
     // 2026-09-27: cada extension tiene su ficha propia en /catalog/vscode/<name>/
@@ -49,10 +55,10 @@
     function cardHtml(e) {
       var n = Number(e.installs) || 0;
       // No aria-label: visible text is the accessible name (WCAG 2.5.3).
-      return '<a class="vsx-card" href="' + (ES ? '/es/catalogo/vscode/' : '/catalog/vscode/') + esc(e.name) + '/">' +
+      return '<a class="vsx-card" href="' + (ES ? '/es/catalogo/vscode/' : '/catalog/vscode/') + esc(e.name) + '/"' + dateAttr(e) + '>' +
         '<div class="card-header"><span class="card-cat vsx-mark" aria-hidden="true">' + VS_ICON + '</span>' +
         '<span class="price-badge price-free">' + (ES ? 'Gratis' : 'Free') + '</span></div>' +
-        '<div class="card-top"><div class="card-name">' + esc(e.displayName) + '</div><div class="card-niche">' + esc(e.niche) + '</div></div>' +
+        '<div class="card-top"><div class="card-name">' + esc(e.displayName) + '</div><div class="card-niche">' + esc(nicheOf(e)) + '</div></div>' +
         '<p class="card-pitch">' + esc(pitchOf(e)) + '</p>' +
         '<div class="card-metrics"><span class="card-dl-wrap">' + thousands(n) +
         (ES ? (n === 1 ? ' instalación' : ' instalaciones') : (n === 1 ? ' install' : ' installs')) + '</span>' +

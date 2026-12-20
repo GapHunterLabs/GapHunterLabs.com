@@ -1,0 +1,892 @@
+{
+ "atlassian:workflow-gap-companion": {
+  "src": "28ff963d8f",
+  "en": "Finds Jira workflow states with no way out, including closed loops that never reach Done.",
+  "es": "Encuentra estados sin salida en un workflow de Jira, incluidos ciclos que nunca llegan a Done."
+ },
+ "jetbrains:ansible-companion": {
+  "src": "fb43bc573f",
+  "en": "Encrypt and decrypt Ansible Vault (1.1/AES256) in the editor, without installing ansible-vault.",
+  "es": "Cifra y descifra Ansible Vault (1.1/AES256) en el editor, sin instalar ansible-vault."
+ },
+ "jetbrains:apache-httpclient-reuse-companion": {
+  "src": "37439b6392",
+  "en": "Flags Apache HttpClient instances built in place, in both the 4.x and 5.x packages.",
+  "es": "Marca instancias de Apache HttpClient creadas en el sitio, en los paquetes 4.x y 5.x."
+ },
+ "jetbrains:api-deprecation-header-companion": {
+  "src": "23c7268f87",
+  "en": "Flags @Deprecated Spring MVC endpoints that never set a deprecation HTTP response header.",
+  "es": "Marca endpoints @Deprecated de Spring MVC que nunca envían una cabecera HTTP de deprecación."
+ },
+ "jetbrains:api-security-companion": {
+  "src": "04853f54f9",
+  "en": "Local API security checks for Java and Kotlin: secrets, plain HTTP, TLS and OWASP patterns.",
+  "es": "Revisiones locales de seguridad de API en Java y Kotlin: secretos, HTTP sin cifrar, TLS y OWASP."
+ },
+ "jetbrains:async-self-invocation-companion": {
+  "src": "92bda236ff",
+  "en": "Flags calls to a Spring @Async method from its own class, which bypass the AOP proxy.",
+  "es": "Marca llamadas a un método @Async de Spring desde su propia clase, que se saltan el proxy AOP."
+ },
+ "jetbrains:asyncapi-companion": {
+  "src": "bd56a78065",
+  "en": "Go-to-definition for $ref values in AsyncAPI JSON and YAML documents, fully local.",
+  "es": "Ir a la definición para valores $ref en documentos AsyncAPI JSON y YAML, todo en local."
+ },
+ "jetbrains:aws-s3-public-acl-sdk-companion": {
+  "src": "a7375614fe",
+  "en": "Warns when application code uses the AWS SDK for Java to set a public ACL on an S3 bucket or object.",
+  "es": "Avisa si el código usa el SDK de AWS para Java y pone una ACL pública en un bucket u objeto S3."
+ },
+ "jetbrains:aws-sdk-client-reuse-companion": {
+  "src": "088555587d",
+  "en": "Flags AWS SDK for Java 2.x clients built inside a regular method body.",
+  "es": "Marca clientes del AWS SDK para Java 2.x creados dentro del cuerpo de un método común."
+ },
+ "jetbrains:background-readaction-freeze-companion": {
+  "src": "502ab2c254",
+  "en": "Flags background entry points in your plugin that can reach a blocking, non-cancellable read lock.",
+  "es": "Marca hilos en segundo plano de tu plugin que pueden llegar a un bloqueo de lectura no cancelable."
+ },
+ "jetbrains:bean-copy-companion": {
+  "src": "dfacd8a1e5",
+  "en": "Generates a compiling object-copy method between two Java or Kotlin classes from the Project view.",
+  "es": "Genera un método de copia que compila entre dos clases Java o Kotlin, desde la vista Project."
+ },
+ "jetbrains:binding-result-position-companion": {
+  "src": "c989707341",
+  "en": "Flags a BindingResult that does not immediately follow its @Valid parameter in a Spring MVC method.",
+  "es": "Marca un BindingResult que no va justo después de su parámetro @Valid en un método de Spring MVC."
+ },
+ "jetbrains:cache-invalidation-companion": {
+  "src": "8405013997",
+  "en": "Warns when a .save() call leaves a hand-rolled Map cache in the same class untouched.",
+  "es": "Avisa cuando un .save() deja sin actualizar una caché Map hecha a mano en la misma clase."
+ },
+ "jetbrains:cassandra-cqlsession-reuse-companion": {
+  "src": "de99bba4fe",
+  "en": "Flags Cassandra CqlSession instances built inside a regular method body.",
+  "es": "Marca instancias CqlSession de Cassandra creadas dentro del cuerpo de un método común."
+ },
+ "jetbrains:cert-companion": {
+  "src": "34d40987cd",
+  "en": "View X.509 certificates and keystores (.pem, .crt, .jks, .p12 and more) without leaving the IDE.",
+  "es": "Mira certificados X.509 y almacenes de claves (.pem, .crt, .jks, .p12 y más) sin salir del IDE."
+ },
+ "jetbrains:change-case-companion": {
+  "src": "2bd1dba836",
+  "en": "Convert an identifier between camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE.",
+  "es": "Convierte un identificador entre camelCase, PascalCase, snake_case, kebab-case y CONSTANT_CASE."
+ },
+ "jetbrains:changelog-fragment-companion": {
+  "src": "349c805f82",
+  "en": "Manages one changelog fragment per pull request, so changes stop colliding in CHANGELOG.md.",
+  "es": "Gestiona un fragmento de changelog por pull request y evita conflictos en CHANGELOG.md."
+ },
+ "jetbrains:circular-dependency-companion": {
+  "src": "c7d8fd0cbc",
+  "en": "Maps Gradle and Maven module dependencies and highlights real circular dependencies.",
+  "es": "Dibuja las dependencias entre módulos Gradle y Maven y resalta los ciclos reales."
+ },
+ "jetbrains:cmake-companion": {
+  "src": "4ea04954bf",
+  "en": "Syntax and command highlighting plus an unmatched-parenthesis inspection for CMake files.",
+  "es": "Resaltado de sintaxis y comandos, más una inspección de paréntesis sin cerrar en archivos CMake."
+ },
+ "jetbrains:commit-message-convention-companion": {
+  "src": "33079150ba",
+  "en": "Validates your commit message against Conventional Commits and shows the rule it breaks.",
+  "es": "Valida tu mensaje de commit contra Conventional Commits y muestra la regla que incumple."
+ },
+ "jetbrains:completablefuture-cancellation-companion": {
+  "src": "13af5bdfd8",
+  "en": "Flags .thenCompose() chains where cancelling the result never cancels the inner future.",
+  "es": "Marca cadenas .thenCompose() donde cancelar el resultado no cancela el futuro interno."
+ },
+ "jetbrains:config-secrets-file-companion": {
+  "src": "64c367306e",
+  "en": "Warns on likely real secrets hardcoded in config files such as .properties and .env.",
+  "es": "Avisa de secretos probablemente reales escritos en archivos como .properties y .env."
+ },
+ "jetbrains:connection-pool-config-companion": {
+  "src": "c1be430652",
+  "en": "Warns on HikariCP pool settings outside their documented safe range in config files.",
+  "es": "Avisa de ajustes del pool HikariCP fuera de su rango seguro documentado."
+ },
+ "jetbrains:correlation-id-propagation-companion": {
+  "src": "d1f847f9d4",
+  "en": "Flags Spring handlers that receive a correlation id and drop it on their outbound HTTP call.",
+  "es": "Marca handlers de Spring que reciben un id de correlación y lo pierden en su llamada HTTP saliente."
+ },
+ "jetbrains:cors-policy-companion": {
+  "src": "670b7be96b",
+  "en": "Flags Spring CORS settings that combine a wildcard origin with credentials.",
+  "es": "Marca configuraciones CORS de Spring que combinan un origen comodín con credenciales."
+ },
+ "jetbrains:deadlock-lock-order-companion": {
+  "src": "fecc0faca1",
+  "en": "Flags lock-order cycles inside a Java class before they deadlock at runtime.",
+  "es": "Marca ciclos en el orden de bloqueos de una clase Java antes de que haya un deadlock."
+ },
+ "jetbrains:dependency-vulnerability-companion": {
+  "src": "7cc029e93e",
+  "en": "Flags vulnerable dependency versions in Maven, Gradle, npm and pip files, using an offline database.",
+  "es": "Marca versiones vulnerables en archivos de Maven, Gradle, npm y pip, con una base sin conexión."
+ },
+ "jetbrains:disposed-project-callback-companion": {
+  "src": "2009a8b8fe",
+  "en": "For plugin authors: flags callbacks that use a captured Project with no disposal guard.",
+  "es": "Para autores de plugins: marca callbacks que usan un Project capturado sin comprobar su disposal."
+ },
+ "jetbrains:dockerfile-layer-size-companion": {
+  "src": "79eca07cd7",
+  "en": "Shows the on-disk size of each COPY and ADD layer inline in your Dockerfile, without Docker.",
+  "es": "Muestra en el Dockerfile el tamaño en disco de cada capa COPY y ADD, sin necesitar Docker."
+ },
+ "jetbrains:dockerfile-missing-user-companion": {
+  "src": "b380a4656f",
+  "en": "Warns when the final Dockerfile stage never sets a non-root USER.",
+  "es": "Avisa cuando la etapa final del Dockerfile nunca fija un USER distinto de root."
+ },
+ "jetbrains:dockerfile-unused-stage-companion": {
+  "src": "d32441a6e9",
+  "en": "Warns on named Dockerfile build stages that nothing copies from.",
+  "es": "Avisa de etapas con nombre en el Dockerfile que ningún COPY llega a usar."
+ },
+ "jetbrains:elasticsearch-client-reuse-companion": {
+  "src": "eb024d220c",
+  "en": "Flags Elasticsearch clients constructed inside a regular method body.",
+  "es": "Marca clientes de Elasticsearch creados dentro del cuerpo de un método común."
+ },
+ "jetbrains:enum-ordinal-persistence-companion": {
+  "src": "3d9c4d8bef",
+  "en": "Warns on JPA @Enumerated fields without EnumType.STRING, which store the ordinal by default.",
+  "es": "Avisa de campos JPA @Enumerated sin EnumType.STRING, que guardan el ordinal por defecto."
+ },
+ "jetbrains:env-diff-companion": {
+  "src": "d6c261e0ba",
+  "en": "Compare two env files and get a report of the keys each one is missing.",
+  "es": "Compara dos archivos env y obtén un informe de las claves que le faltan a cada uno."
+ },
+ "jetbrains:env-var-missing-companion": {
+  "src": "7424231cd0",
+  "en": "Checks every environment variable your open file reads against your project's env files.",
+  "es": "Contrasta cada variable de entorno que lee el archivo abierto con los archivos env del proyecto."
+ },
+ "jetbrains:environment-specific-constant-companion": {
+  "src": "125d3e7c22",
+  "en": "Flags hardcoded URLs or host:port strings in Java that also appear in your config files.",
+  "es": "Marca URLs o host:puerto escritos en Java que también aparecen en tus archivos de configuración."
+ },
+ "jetbrains:error-lens-companion": {
+  "src": "a7344dbd6f",
+  "en": "Shows the most severe error or warning of each line inline, at the end of the line.",
+  "es": "Muestra al final de cada línea su error o aviso más grave, sin tener que pasar el ratón."
+ },
+ "jetbrains:exception-escape-chain-companion": {
+  "src": "53cdae1d39",
+  "en": "Warns when a broad catch silently swallows a checked exception the try block can throw.",
+  "es": "Avisa cuando un catch genérico traga en silencio una excepción comprobada del bloque try."
+ },
+ "jetbrains:feature-flag-reference-companion": {
+  "src": "bc1c00180f",
+  "en": "Shows next to each feature-flag key how many times it is referenced in your code.",
+  "es": "Muestra junto a cada clave de feature flag cuántas veces se usa en tu código."
+ },
+ "jetbrains:feign-fallback-config-companion": {
+  "src": "b91162ab73",
+  "en": "Flags Feign fallbacks that never run because the circuit breaker is not enabled.",
+  "es": "Marca fallbacks de Feign que nunca se ejecutan porque el circuit breaker no está activado."
+ },
+ "jetbrains:firestore-companion": {
+  "src": "b20ed1b566",
+  "en": "Browse and edit Firestore collections and documents from a tool window, with a service account key.",
+  "es": "Explora y edita colecciones y documentos de Firestore desde una ventana, con una cuenta de servicio."
+ },
+ "jetbrains:flaky-test-marker-companion": {
+  "src": "67c0708109",
+  "en": "Flags tests disabled without a reason, or whose dated revisit note has already passed.",
+  "es": "Marca tests desactivados sin motivo, o cuya fecha de revisión ya pasó."
+ },
+ "jetbrains:format-converter-companion": {
+  "src": "3293fa35f4",
+  "en": "Convert JSON, YAML and XML in the editor from the right-click menu.",
+  "es": "Convierte JSON, YAML y XML en el editor desde el menú contextual."
+ },
+ "jetbrains:gcp-client-reuse-companion": {
+  "src": "7986fe0984",
+  "en": "Flags Google Cloud clients built inside a regular method body.",
+  "es": "Marca clientes de Google Cloud creados dentro del cuerpo de un método común."
+ },
+ "jetbrains:git-hygiene-companion": {
+  "src": "67d53bc5cc",
+  "en": "Lightweight inline git blame for the current line, designed never to block the editor.",
+  "es": "Git blame ligero en la línea actual, pensado para no bloquear nunca el editor."
+ },
+ "jetbrains:github-actions-pwn-request-companion": {
+  "src": "f9e04eb4c0",
+  "en": "Flags jobs that check out untrusted pull request code while secrets are reachable.",
+  "es": "Marca jobs que descargan código de un pull request no confiable con secretos al alcance."
+ },
+ "jetbrains:gitlab-ci-companion": {
+  "src": "deca701620",
+  "en": "Static syntax and structure checks for .gitlab-ci.yml, before you run a pipeline.",
+  "es": "Comprueba la sintaxis y la estructura de .gitlab-ci.yml antes de lanzar un pipeline."
+ },
+ "jetbrains:go-timer-leak-companion": {
+  "src": "755af46130",
+  "en": "Warns on time.After inside select loops, where each timer is held until it fires.",
+  "es": "Avisa de time.After en bucles con select, donde cada timer queda retenido hasta disparar."
+ },
+ "jetbrains:gradle-task-graph-companion": {
+  "src": "8025725985",
+  "en": "Draws the dependsOn graph of your Gradle tasks in layers and calls out real cycles.",
+  "es": "Dibuja en capas el grafo dependsOn de tus tareas Gradle y señala los ciclos reales."
+ },
+ "jetbrains:graphql-companion": {
+  "src": "3aaf70458a",
+  "en": "Fast GraphQL syntax highlighting and multi-schema discovery, with or without .graphqlconfig.",
+  "es": "Resaltado rápido de GraphQL y detección de varios esquemas, con o sin .graphqlconfig."
+ },
+ "jetbrains:grpc-error-status-companion": {
+  "src": "009008d9e7",
+  "en": "Flags gRPC onError() calls that pass a raw exception instead of a Status.",
+  "es": "Marca llamadas onError() de gRPC que pasan la excepción cruda en vez de un Status."
+ },
+ "jetbrains:grpc-missing-deadline-companion": {
+  "src": "f31aa3d6ec",
+  "en": "Warns on gRPC blocking stub calls that never set a deadline.",
+  "es": "Avisa de llamadas con stubs bloqueantes de gRPC que nunca fijan un deadline."
+ },
+ "jetbrains:grpc-streamobserver-contract-companion": {
+  "src": "b831745863",
+  "en": "Flags onNext() or onError() calls made after onCompleted() on a gRPC StreamObserver.",
+  "es": "Marca llamadas a onNext() u onError() hechas después de onCompleted() en un StreamObserver."
+ },
+ "jetbrains:highlight-companion": {
+  "src": "81e75fc1e8",
+  "en": "Shows the cognitive complexity of each Java and Kotlin method as a colored gutter badge.",
+  "es": "Muestra la complejidad cognitiva de cada método Java y Kotlin como insignia de color."
+ },
+ "jetbrains:http-status-inline-companion": {
+  "src": "8b614c81ae",
+  "en": "Shows the official name of an HTTP status code inline, such as 404 Not Found.",
+  "es": "Muestra en línea el nombre oficial de cada código HTTP, por ejemplo 404 Not Found."
+ },
+ "jetbrains:idempotency-key-companion": {
+  "src": "ee66f71bab",
+  "en": "Flags Spring POST and PUT endpoints that accept no idempotency key header.",
+  "es": "Marca endpoints POST y PUT de Spring que no reciben una cabecera de idempotencia."
+ },
+ "jetbrains:import-cost-companion": {
+  "src": "f9f2755386",
+  "en": "Reports every node_modules package a JS or TS file imports, sorted by size on disk.",
+  "es": "Informa cada paquete de node_modules que importa un archivo JS o TS, ordenado por tamaño."
+ },
+ "jetbrains:integer-overflow-widening-companion": {
+  "src": "ddbae8eb6d",
+  "en": "Warns on int arithmetic assigned to a long without a cast, where the result can overflow.",
+  "es": "Avisa de aritmética int asignada a un long sin cast, donde el resultado puede desbordar."
+ },
+ "jetbrains:interface-exception-divergence-companion": {
+  "src": "0797463bb8",
+  "en": "Flags interface calls in a broad catch whose implementations throw different exceptions.",
+  "es": "Marca llamadas por interfaz en un catch amplio cuyas implementaciones lanzan excepciones distintas."
+ },
+ "jetbrains:interface-resource-close-divergence-companion": {
+  "src": "04936d9c50",
+  "en": "Flags resources passed through an interface whose implementations do not all close them.",
+  "es": "Marca recursos pasados por una interfaz cuyas implementaciones no siempre los cierran."
+ },
+ "jetbrains:interface-sink-divergence-companion": {
+  "src": "927c57a9b0",
+  "en": "Flags HTTP input passed through an interface where some implementations log it unsanitized.",
+  "es": "Marca entrada HTTP pasada por una interfaz donde alguna implementación la registra sin sanear."
+ },
+ "jetbrains:interprocedural-resource-leak-companion": {
+  "src": "68f42ae3d6",
+  "en": "Flags resources handed to a helper that may not close them, when the caller never does.",
+  "es": "Marca recursos entregados a un helper que puede no cerrarlos, y que el llamador tampoco cierra."
+ },
+ "jetbrains:jdbc-double-close-companion": {
+  "src": "2eec13c0d2",
+  "en": "Flags a JDBC resource .close()/use reached with the resource already closed on some or every path.",
+  "es": "Marca un .close() o un uso de un recurso JDBC que puede llegar ya cerrado por algún camino."
+ },
+ "jetbrains:jenkinsfile-companion": {
+  "src": "427a0f1445",
+  "en": "Groovy highlighting and two structural checks for Jenkinsfiles, with no network calls.",
+  "es": "Resaltado Groovy y dos comprobaciones de estructura para Jenkinsfile, sin llamadas de red."
+ },
+ "jetbrains:json-path-builder-companion": {
+  "src": "f95a6a8ef1",
+  "en": "Type a JSONPath against sample JSON and see every match highlighted live, with a count.",
+  "es": "Prueba un JSONPath sobre un JSON de ejemplo y mira cada coincidencia resaltada, con su total."
+ },
+ "jetbrains:json-schema-companion": {
+  "src": "52d12ccb74",
+  "en": "Ctrl+Click go-to-definition for $ref values in JSON Schema files, resolved against local files.",
+  "es": "Ctrl+clic para ir a la definición de un $ref en archivos JSON Schema, solo con archivos locales."
+ },
+ "jetbrains:json-to-code-companion": {
+  "src": "92dc62222d",
+  "en": "Generate a Java POJO or Kotlin data class from a selected JSON object, with inferred types.",
+  "es": "Genera un POJO de Java o una data class de Kotlin desde un objeto JSON, con tipos inferidos."
+ },
+ "jetbrains:jwt-companion": {
+  "src": "bffcd00ce8",
+  "en": "Decode and verify JSON Web Tokens in a tool window, without your data leaving the IDE.",
+  "es": "Decodifica y verifica JSON Web Tokens en una ventana, sin que tus datos salgan del IDE."
+ },
+ "jetbrains:jwt-signature-verification-companion": {
+  "src": "4011f14bbb",
+  "en": "Flags jjwt parse() calls that accept a token with an empty or mismatched signature.",
+  "es": "Marca llamadas parse() de jjwt que aceptan un token con firma vacía o incorrecta."
+ },
+ "jetbrains:jwt-webhook-timing-safe-companion": {
+  "src": "5fc655fe74",
+  "en": "Warns on webhook signature checks with equals() instead of a constant-time comparison.",
+  "es": "Avisa de firmas de webhook comparadas con equals() en vez de en tiempo constante."
+ },
+ "jetbrains:k6-companion": {
+  "src": "df42aa7481",
+  "en": "A Run Configuration for k6 load test scripts, plus a tool window for k6's --summary-export JSON.",
+  "es": "Run Configuration para pruebas de carga de k6 y una ventana para el JSON de --summary-export."
+ },
+ "jetbrains:k8s-label-selector-exposure-companion": {
+  "src": "68bb1dbd73",
+  "en": "Flags a workload exposed by a Service and silently left out of every NetworkPolicy.",
+  "es": "Marca un workload expuesto por un Service que ninguna NetworkPolicy del proyecto cubre."
+ },
+ "jetbrains:k8s-readiness-liveness-probe-companion": {
+  "src": "658e72c0f6",
+  "en": "Warns on Kubernetes containers with no readinessProbe or livenessProbe.",
+  "es": "Avisa de contenedores de Kubernetes sin readinessProbe o livenessProbe."
+ },
+ "jetbrains:k8s-resource-limit-companion": {
+  "src": "22fa433d5c",
+  "en": "Warns on Kubernetes containers without resource requests and limits.",
+  "es": "Avisa de contenedores de Kubernetes sin requests ni limits de recursos."
+ },
+ "jetbrains:kafka-premature-offset-commit-companion": {
+  "src": "e1c4e72a85",
+  "en": "Warns when a Kafka poll loop commits offsets without waiting for its asynchronous work.",
+  "es": "Avisa cuando un bucle poll de Kafka confirma offsets sin esperar su trabajo asíncrono."
+ },
+ "jetbrains:kafka-producer-reuse-companion": {
+  "src": "7b7b3b5c92",
+  "en": "Flags KafkaProducer instances built inside a regular method body; the producer should be shared.",
+  "es": "Marca instancias KafkaProducer creadas dentro de un método común; el producer se comparte."
+ },
+ "jetbrains:kafka-topic-feedback-loop-companion": {
+  "src": "5ab1f41a60",
+  "en": "Flags @KafkaListener methods that can send a message back to the topic they consume.",
+  "es": "Marca métodos @KafkaListener que pueden volver a enviar al mismo topic que consumen."
+ },
+ "jetbrains:kafka-topic-schema-companion": {
+  "src": "0f0a3b72ac",
+  "en": "Validates Kafka sample messages against their JSON Schema in the editor, with no broker.",
+  "es": "Valida mensajes Kafka de ejemplo contra su JSON Schema en el editor, sin broker."
+ },
+ "jetbrains:ktor-httpclient-reuse-companion": {
+  "src": "9b5e5b7ea1",
+  "en": "Flags Ktor HttpClient instances built inside a function body instead of being reused.",
+  "es": "Marca instancias HttpClient de Ktor creadas dentro de una función en vez de reutilizarse."
+ },
+ "jetbrains:kubernetes-rbac-wildcard-companion": {
+  "src": "a94282dd5c",
+  "en": "Warns on RBAC rules that combine wildcards with secrets, pods/exec or clusterrolebindings.",
+  "es": "Avisa de reglas RBAC que combinan comodines con secrets, pods/exec o clusterrolebindings."
+ },
+ "jetbrains:ldap-injection-sink-companion": {
+  "src": "b91e031435",
+  "en": "Flags a DirContext.search(...) call whose filter argument is built from an HTTP endpoint parameter.",
+  "es": "Marca un DirContext.search(...) cuyo filtro se arma con un parámetro de un endpoint HTTP."
+ },
+ "jetbrains:log-format-string-companion": {
+  "src": "00218d8666",
+  "en": "Flags log messages whose placeholder count does not match the argument count.",
+  "es": "Marca mensajes de log cuyo número de marcadores no coincide con el de argumentos."
+ },
+ "jetbrains:log-injection-companion": {
+  "src": "a53587e339",
+  "en": "Flags unsanitized logging reachable from an HTTP endpoint parameter, across the call graph.",
+  "es": "Marca registros sin sanear a los que llega un parámetro HTTP, siguiendo el grafo de llamadas."
+ },
+ "jetbrains:lucene-query-injection-companion": {
+  "src": "9df13e11a7",
+  "en": "Flags query-string searches built from an HTTP endpoint parameter.",
+  "es": "Marca búsquedas de tipo query string armadas con un parámetro de un endpoint HTTP."
+ },
+ "jetbrains:material-companion": {
+  "src": "91d49e554c",
+  "en": "A Material-inspired dark color scheme, with no forced UI elements and no paywalled options.",
+  "es": "Esquema de color oscuro de estilo Material, sin elementos impuestos ni opciones de pago."
+ },
+ "jetbrains:merge-conflict-leftover-companion": {
+  "src": "91b903c9e2",
+  "en": "Flags Git merge-conflict markers left behind in any file.",
+  "es": "Marca marcadores de conflictos de merge de Git que quedaron olvidados en cualquier archivo."
+ },
+ "jetbrains:mermaid-companion": {
+  "src": "21bf15ed04",
+  "en": "Syntax highlighting and validation for Mermaid flowchart, sequence and class diagram files.",
+  "es": "Resaltado y validación de sintaxis para diagramas Mermaid de flujo, secuencia y clases."
+ },
+ "jetbrains:micrometer-timer-sample-companion": {
+  "src": "934ae9dfa6",
+  "en": "Flags Micrometer Timer.Sample instances that are started and never stopped.",
+  "es": "Marca muestras Timer.Sample de Micrometer que se inician y nunca se detienen."
+ },
+ "jetbrains:micronaut-httpclient-create-companion": {
+  "src": "4d54fdbda1",
+  "en": "Flags HttpClient.create() calls in Micronaut application code.",
+  "es": "Marca llamadas HttpClient.create() en el código de una aplicación Micronaut."
+ },
+ "jetbrains:mismatched-lock-object-companion": {
+  "src": "df6a56a5a2",
+  "en": "Flags synchronized blocks that can never share a lock with others guarding the same field.",
+  "es": "Marca bloques synchronized que nunca comparten lock con otros que protegen el mismo campo."
+ },
+ "jetbrains:module-boundary-leak-companion": {
+  "src": "e74c6e4cfb",
+  "en": "Warns on imports of another Gradle or Maven module's internal packages.",
+  "es": "Avisa de imports de paquetes internos que pertenecen a otro módulo Gradle o Maven."
+ },
+ "jetbrains:mongo-client-reuse-companion": {
+  "src": "8d0531fe52",
+  "en": "Flags MongoClient instances built inside a regular method body instead of being shared.",
+  "es": "Marca instancias MongoClient creadas dentro de un método común en vez de compartirse."
+ },
+ "jetbrains:mutable-state-leak-companion": {
+  "src": "b9b24247a0",
+  "en": "Flags a mutation of a value from a getter that hands back one of its own mutable fields.",
+  "es": "Marca la mutación de un valor que un getter entrega directo desde un campo mutable propio."
+ },
+ "jetbrains:n-plus-one-query-companion": {
+  "src": "2a633bbb5f",
+  "en": "Flags loops that read a lazy JPA association per element, the classic N+1 query.",
+  "es": "Marca bucles que leen una asociación JPA lazy por cada elemento, la clásica consulta N+1."
+ },
+ "jetbrains:npm-peer-dependency-companion": {
+  "src": "7a6bc0754e",
+  "en": "Flags peer dependencies that are missing or whose installed version is out of range.",
+  "es": "Marca peer dependencies que faltan o cuya versión instalada está fuera de rango."
+ },
+ "jetbrains:object-mapper-reuse-companion": {
+  "src": "8ac10fad23",
+  "en": "Flags Jackson mappers created inside a regular method body instead of being reused.",
+  "es": "Marca mappers de Jackson creados dentro de un método común en vez de reutilizarse."
+ },
+ "jetbrains:okhttp-client-reuse-companion": {
+  "src": "6599e1a83a",
+  "en": "Flags OkHttpClient instances built inside a regular method body instead of being shared.",
+  "es": "Marca instancias OkHttpClient creadas dentro de un método común en vez de compartirse."
+ },
+ "jetbrains:openapi-companion": {
+  "src": "33612c92b2",
+  "en": "Go-to-definition for $ref values in OpenAPI specs, with a warning on any that do not resolve.",
+  "es": "Ir a la definición en valores $ref de specs OpenAPI, con aviso si alguno no se resuelve."
+ },
+ "jetbrains:otel-span-naming-companion": {
+  "src": "3ca4943632",
+  "en": "Flags OpenTelemetry span names built from dynamic values.",
+  "es": "Marca nombres de span de OpenTelemetry construidos con valores dinámicos."
+ },
+ "jetbrains:php-composer-script-companion": {
+  "src": "0b52776177",
+  "en": "Shows whether each script in composer.json is used or is an orphan candidate.",
+  "es": "Muestra si cada script de composer.json se usa o es candidato a quedar huérfano."
+ },
+ "jetbrains:php-file-inclusion-companion": {
+  "src": "2d689101f3",
+  "en": "Warns on include or require paths taken directly from a PHP superglobal.",
+  "es": "Avisa de rutas en include o require tomadas directamente de una superglobal de PHP."
+ },
+ "jetbrains:php-function-injection-companion": {
+  "src": "95b1947251",
+  "en": "Warns on call_user_func calls whose function name comes from a PHP superglobal.",
+  "es": "Avisa de call_user_func cuyo nombre de función viene de una superglobal de PHP."
+ },
+ "jetbrains:php-open-redirect-companion": {
+  "src": "080fa97ea9",
+  "en": "Warns on Location headers built directly from a PHP superglobal.",
+  "es": "Avisa de cabeceras Location construidas directamente con una superglobal de PHP."
+ },
+ "jetbrains:php-shell-injection-companion": {
+  "src": "bc1a65f7e5",
+  "en": "Warns on PHP shell and eval calls that interpolate or concatenate a variable.",
+  "es": "Avisa de llamadas eval o de shell en PHP que interpolan o concatenan una variable."
+ },
+ "jetbrains:php-sql-injection-companion": {
+  "src": "cf62473708",
+  "en": "Warns on mysqli and PDO queries that build SQL with variables instead of placeholders.",
+  "es": "Avisa de consultas mysqli y PDO que arman SQL con variables en vez de parámetros."
+ },
+ "jetbrains:pii-field-annotation-companion": {
+  "src": "54669ab838",
+  "en": "Flags fields that look like personal data and carry no annotation at all.",
+  "es": "Marca campos que parecen datos personales y no tienen ninguna anotación."
+ },
+ "jetbrains:pii-tostring-leak-companion": {
+  "src": "65aa046e6d",
+  "en": "Warns when logging an object whose toString() exposes personal data.",
+  "es": "Avisa al registrar un objeto cuyo toString() expone datos personales."
+ },
+ "jetbrains:postman-openapi-drift-companion": {
+  "src": "e6b21fdf1d",
+  "en": "Warns on Postman endpoints that no longer exist in your OpenAPI spec.",
+  "es": "Avisa de endpoints de Postman que ya no existen en tu spec OpenAPI."
+ },
+ "jetbrains:prometheus-metric-naming-companion": {
+  "src": "70b81aa63e",
+  "en": "Flags metric names that break the Prometheus naming conventions.",
+  "es": "Marca nombres de métricas que incumplen las convenciones de Prometheus."
+ },
+ "jetbrains:prometheus-metric-registration-companion": {
+  "src": "6f5dae8f74",
+  "en": "Flags Prometheus metrics registered inside a regular method body.",
+  "es": "Marca métricas de Prometheus registradas dentro del cuerpo de un método común."
+ },
+ "jetbrains:rabbitmq-channel-reuse-companion": {
+  "src": "30db5bdefd",
+  "en": "Flags RabbitMQ channels created just to publish inside the same method.",
+  "es": "Marca canales de RabbitMQ creados solo para publicar dentro del mismo método."
+ },
+ "jetbrains:rails-mass-assignment-companion": {
+  "src": "91c04626cd",
+  "en": "Warns on params.permit!, which allows mass assignment of every model attribute.",
+  "es": "Avisa de params.permit!, que permite la asignación masiva de todos los atributos del modelo."
+ },
+ "jetbrains:rate-limiter-fallback-companion": {
+  "src": "5ed278942a",
+  "en": "Flags Resilience4j fallbackMethod names that match no method.",
+  "es": "Marca nombres fallbackMethod de Resilience4j que no corresponden a ningún método."
+ },
+ "jetbrains:react-native-companion": {
+  "src": "f232e18be1",
+  "en": "Run React Native commands (run-android, run-ios, Metro) from a tool window without freezing the IDE.",
+  "es": "Ejecuta run-android, run-ios y Metro de React Native en una ventana, sin congelar el IDE."
+ },
+ "jetbrains:redis-lock-missing-ttl-companion": {
+  "src": "bebb652df3",
+  "en": "Warns on Redis SET NX locks that have no expiry.",
+  "es": "Avisa de locks de Redis con SET NX que no tienen caducidad."
+ },
+ "jetbrains:redisson-client-reuse-companion": {
+  "src": "c498327d59",
+  "en": "Flags Redisson clients created inside a regular method body instead of being shared.",
+  "es": "Marca clientes Redisson creados dentro de un método común en vez de compartirse."
+ },
+ "jetbrains:redos-catastrophic-backtracking-companion": {
+  "src": "f4672a0154",
+  "en": "Warns on Java regex literals that can backtrack catastrophically.",
+  "es": "Avisa de expresiones regulares de Java que pueden sufrir retroceso catastrófico."
+ },
+ "jetbrains:refactor-simulator": {
+  "src": "93d55e8aa6",
+  "en": "Preview the impact of a rename in an in-memory sandbox before you apply it.",
+  "es": "Previsualiza el impacto de un renombrado en un entorno aislado antes de aplicarlo."
+ },
+ "jetbrains:regex-named-group-companion": {
+  "src": "81812885b1",
+  "en": "Shows the named groups of a regex inline, on the line of its Java or Kotlin literal.",
+  "es": "Muestra los grupos con nombre de una regex en la misma línea del literal Java o Kotlin."
+ },
+ "jetbrains:regex-preview-companion": {
+  "src": "d5ed3c665f",
+  "en": "Type a regex against sample text and see every match highlighted live, with a count.",
+  "es": "Prueba una regex sobre un texto de ejemplo y mira cada coincidencia resaltada, con su total."
+ },
+ "jetbrains:resilience-self-invocation-companion": {
+  "src": "fa6dfe7f83",
+  "en": "Flags Retry or CircuitBreaker methods called from their own class, which bypass the proxy.",
+  "es": "Marca métodos con Retry o CircuitBreaker llamados desde su clase, que se saltan el proxy."
+ },
+ "jetbrains:retry-backoff-jitter-companion": {
+  "src": "9cbd56c262",
+  "en": "Warns on retries with a fixed delay instead of exponential backoff with jitter.",
+  "es": "Avisa de reintentos con intervalo fijo en vez de backoff exponencial con jitter."
+ },
+ "jetbrains:review-companion": {
+  "src": "4b41126d07",
+  "en": "Local, rule-based code review hints for Java and Kotlin: no account, no rate limit, no cloud call.",
+  "es": "Sugerencias de revisión locales y por reglas para Java y Kotlin: sin cuenta, límites ni nube."
+ },
+ "jetbrains:ruby-gemfile-group-companion": {
+  "src": "a7365e76e0",
+  "en": "Warns on development or test gems declared outside their Gemfile group.",
+  "es": "Avisa de gemas de desarrollo o test declaradas fuera de su grupo en el Gemfile."
+ },
+ "jetbrains:ruby-nethttp-reuse-companion": {
+  "src": "5c39e24c72",
+  "en": "Warns on one-shot Net::HTTP calls inside loops, which open a connection every time.",
+  "es": "Avisa de llamadas sueltas a Net::HTTP en bucles, que abren una conexión cada vez."
+ },
+ "jetbrains:ruby-shell-injection-companion": {
+  "src": "844387beb6",
+  "en": "Warns on Ruby shell commands that interpolate variables into the string.",
+  "es": "Avisa de comandos de shell en Ruby que interpolan variables dentro de la cadena."
+ },
+ "jetbrains:rxjava-disposable-leak-companion": {
+  "src": "706521b2b3",
+  "en": "Flags RxJava subscribe() calls that throw away the returned Disposable.",
+  "es": "Marca llamadas subscribe() de RxJava que descartan el Disposable devuelto."
+ },
+ "jetbrains:second-order-sqli-field-companion": {
+  "src": "0980420b18",
+  "en": "Flags SQL sinks that read an entity field written from unsanitized HTTP input.",
+  "es": "Marca sinks SQL que leen un campo de entidad escrito con entrada HTTP sin sanear."
+ },
+ "jetbrains:semver-bump-mismatch-companion": {
+  "src": "e2d41d5bc5",
+  "en": "Flags changelog entries that read as breaking changes but ship without a major version.",
+  "es": "Marca entradas de changelog con cambios incompatibles publicadas sin subir la versión mayor."
+ },
+ "jetbrains:session-attribute-type-confusion-companion": {
+  "src": "d52dae21ec",
+  "en": "Flags session attribute casts that no code writing that key can satisfy.",
+  "es": "Marca casts de atributos de sesión incompatibles con lo que se guarda en esa clave."
+ },
+ "jetbrains:spel-injection-sink-companion": {
+  "src": "f8e533eaa1",
+  "en": "Flags SpEL expressions built from HTTP input or referencing dangerous types.",
+  "es": "Marca expresiones SpEL armadas con entrada HTTP o que usan tipos peligrosos."
+ },
+ "jetbrains:spreadsheet-companion": {
+  "src": "84726086bd",
+  "en": "Edit CSV and TSV files in a real table and view XLSX workbooks without leaving the IDE.",
+  "es": "Edita CSV y TSV en una tabla real y consulta libros XLSX sin salir del IDE."
+ },
+ "jetbrains:sql-concatenation-companion": {
+  "src": "82bb2ff9c6",
+  "en": "Flags SQL built by string concatenation in Java, Kotlin and Python, with a quick fix.",
+  "es": "Marca SQL armado concatenando cadenas en Java, Kotlin y Python, con corrección rápida."
+ },
+ "jetbrains:ssrf-allowlist-bypass-companion": {
+  "src": "8fc09c92bf",
+  "en": "Flags outbound calls whose URL was only checked with startsWith or contains.",
+  "es": "Marca llamadas salientes cuya URL solo se validó con startsWith o contains."
+ },
+ "jetbrains:ssrf-unsanitized-url-companion": {
+  "src": "aa08f579d9",
+  "en": "Warns on outbound HTTP URLs that come straight from untrusted request input.",
+  "es": "Avisa de URLs HTTP salientes que vienen directamente de una entrada no confiable."
+ },
+ "jetbrains:terraform-iam-privesc-companion": {
+  "src": "0d93db763e",
+  "en": "Flags Terraform IAM roles that can reach admin access through an AssumeRole chain.",
+  "es": "Marca roles IAM de Terraform que pueden llegar a admin por una cadena de AssumeRole."
+ },
+ "jetbrains:terraform-iam-wildcard-companion": {
+  "src": "13b8a1b1c7",
+  "en": "Warns on Terraform IAM statements with a wildcard and no limiting condition.",
+  "es": "Avisa de sentencias IAM en Terraform con comodín y sin una condición que lo limite."
+ },
+ "jetbrains:test-scaffold-companion": {
+  "src": "f359a0f72d",
+  "en": "Generates a compiling JUnit test skeleton for a Java or Kotlin class.",
+  "es": "Genera un esqueleto de pruebas JUnit que compila para una clase Java o Kotlin."
+ },
+ "jetbrains:theme-companion": {
+  "src": "7eee9b255b",
+  "en": "A dark, high-contrast color scheme with folder icons for source, test and resource roots.",
+  "es": "Esquema oscuro de alto contraste, con iconos para las carpetas de código, test y recursos."
+ },
+ "jetbrains:thread-confinement-escape-companion": {
+  "src": "0ce5c099a1",
+  "en": "Flags mutable locals shared with a background thread and then touched without a lock.",
+  "es": "Marca variables locales mutables compartidas con otro hilo y usadas sin sincronizar."
+ },
+ "jetbrains:trycatch-consistency-companion": {
+  "src": "6fde7c1fa6",
+  "en": "Flags calls that break the exception-handling convention your own file already follows.",
+  "es": "Marca llamadas que rompen la convención de manejo de excepciones de tu propio archivo."
+ },
+ "jetbrains:turbo-log-companion": {
+  "src": "7b58875d5a",
+  "en": "Insert a log statement for the selected variable, with class, method and line number.",
+  "es": "Inserta un log de la variable seleccionada, con clase, método y número de línea."
+ },
+ "jetbrains:unsafe-deserialization-sink-companion": {
+  "src": "041658374f",
+  "en": "Warns on deserialization of untrusted request input in Spring and JAX-RS endpoints.",
+  "es": "Avisa de deserialización de entradas no confiables en endpoints de Spring y JAX-RS."
+ },
+ "jetbrains:unused-npm-script-companion": {
+  "src": "24ca4c6aa3",
+  "en": "Shows which package.json scripts are referenced in your project and which are orphans.",
+  "es": "Muestra qué scripts de package.json se usan en el proyecto y cuáles quedaron huérfanos."
+ },
+ "jetbrains:webhook-signature-companion": {
+  "src": "347398c072",
+  "en": "Flags webhook endpoints with no sign of signature verification.",
+  "es": "Marca endpoints de webhook sin ninguna señal de verificación de firma."
+ },
+ "jetbrains:xpath-injection-sink-companion": {
+  "src": "326467ab24",
+  "en": "Flags an XPath evaluate or compile call whose argument comes from an HTTP endpoint parameter.",
+  "es": "Marca un XPath.evaluate/compile cuyo argumento sale de un parámetro de un endpoint HTTP."
+ },
+ "jetbrains:xsd-companion": {
+  "src": "87c5cdd002",
+  "en": "Go-to-definition and a real structure tree for XSD/WSDL schemas split across multiple files.",
+  "es": "Ir a la definición y un árbol de estructura real para esquemas XSD/WSDL de varios archivos."
+ },
+ "vscode:cargo-audit-companion": {
+  "src": "0c17041139",
+  "en": "Shows cargo audit RustSec advisories on the exact dependency line of Cargo.toml.",
+  "es": "Muestra los avisos RustSec de cargo audit en la línea exacta de la dependencia en Cargo.toml."
+ },
+ "vscode:cert-companion": {
+  "src": "8bf0c0e51d",
+  "en": "Decodes X.509 certificates inline: subject, issuer, validity and fingerprint.",
+  "es": "Decodifica certificados X.509 en el editor: sujeto, emisor, vigencia y huella."
+ },
+ "vscode:circular-dependency-companion": {
+  "src": "a633032664",
+  "en": "Flags circular dependencies between Gradle modules by static parsing, with no daemon.",
+  "es": "Marca ciclos entre módulos Gradle leyendo los archivos, sin necesitar el daemon."
+ },
+ "vscode:codeowners-validator-companion": {
+  "src": "1979e2b575",
+  "en": "Validates a CODEOWNERS file: duplicated patterns, unmatched patterns, invalid owners, syntax errors.",
+  "es": "Valida CODEOWNERS: patrones duplicados o sin coincidencias, dueños inválidos y sintaxis."
+ },
+ "vscode:config-secrets-file-companion": {
+  "src": "e920a21fb2",
+  "en": "Flags hardcoded secrets such as keys, tokens and private keys in config and env files.",
+  "es": "Marca secretos escritos en archivos de configuración y env: claves, tokens y claves privadas."
+ },
+ "vscode:dependency-license-companion": {
+  "src": "42b072eafb",
+  "en": "Reads each node_modules dependency's SPDX license locally and flags copyleft or missing licenses.",
+  "es": "Lee la licencia SPDX de cada dependencia en node_modules y marca las copyleft o ausentes."
+ },
+ "vscode:dockerfile-missing-user-companion": {
+  "src": "76ff8bebe5",
+  "en": "Warns when a Dockerfile's final stage never sets a non-root USER (containers run as root).",
+  "es": "Avisa si la etapa final de un Dockerfile no define un USER distinto de root."
+ },
+ "vscode:embedded-stack-usage-companion": {
+  "src": "65646f53f4",
+  "en": "Parses GCC .su files (-fstack-usage) and flags functions over a configurable stack budget.",
+  "es": "Lee los .su de GCC (-fstack-usage) y marca las funciones que superan el presupuesto de pila."
+ },
+ "vscode:flaky-test-history-companion": {
+  "src": "8fd6fb5f72",
+  "en": "Tracks pass/fail history per test across JUnit XML report runs and flags tests with mixed outcomes.",
+  "es": "Sigue el historial de cada test en informes JUnit XML y marca los de resultados mezclados."
+ },
+ "vscode:infoplist-usage-description-companion": {
+  "src": "8dcce3992a",
+  "en": "Checks Swift and Objective-C imports against the required Info.plist usage keys.",
+  "es": "Contrasta los imports de Swift y Objective-C con las claves de uso que exige Info.plist."
+ },
+ "vscode:jwt-companion": {
+  "src": "29d126ba85",
+  "en": "Decode and inspect JSON Web Tokens on hover or via command: no data leaves your editor.",
+  "es": "Decodifica JSON Web Tokens al pasar el cursor o con un comando, sin sacar datos del editor."
+ },
+ "vscode:log-format-string-companion": {
+  "src": "d8fcbea935",
+  "en": "Flags log calls whose placeholder count does not match the argument count.",
+  "es": "Marca llamadas de log cuyo número de marcadores no coincide con el de argumentos."
+ },
+ "vscode:merge-conflict-leftover-companion": {
+  "src": "bfb63a4e1a",
+  "en": "Finds leftover Git conflict markers (<<<<<<<, =======, >>>>>>>) accidentally committed in any file.",
+  "es": "Encuentra marcadores de conflicto de Git (<<<<<<<, =======, >>>>>>>) commiteados por error."
+ },
+ "vscode:mlflow-companion": {
+  "src": "ca04f866d5",
+  "en": "Browses local MLflow runs (params, metrics, tags) in a sidebar tree, reading the store directly.",
+  "es": "Explora las corridas locales de MLflow (parámetros, métricas, etiquetas) en la barra lateral."
+ },
+ "vscode:n-plus-one-query-companion": {
+  "src": "a97ecb422c",
+  "en": "Flags a TypeORM/Sequelize/Drizzle find/query call inside a loop: the classic N+1 query pattern.",
+  "es": "Marca un find o query de TypeORM, Sequelize o Drizzle dentro de un bucle: la consulta N+1."
+ },
+ "vscode:node-version-drift-companion": {
+  "src": "362830b3aa",
+  "en": "Flags when .nvmrc, .node-version, engines.node, Dockerfile or CI disagree on the Node version.",
+  "es": "Avisa si .nvmrc, .node-version, engines.node, Dockerfile o CI difieren en la versión de Node."
+ },
+ "vscode:oauth2-oidc-flow-companion": {
+  "src": "471af4281d",
+  "en": "Builds and decodes OAuth2 authorization code URLs with PKCE.",
+  "es": "Construye y decodifica URLs de OAuth2 con código de autorización y PKCE."
+ },
+ "vscode:pact-contract-companion": {
+  "src": "37d3bb8cbe",
+  "en": "Lists Pact contracts and flags interactions with no matching provider state.",
+  "es": "Lista contratos Pact y marca interacciones sin un estado de proveedor que les corresponda."
+ },
+ "vscode:php-composer-script-companion": {
+  "src": "5a5bc221b6",
+  "en": "Flags an orphan composer.json script: never called from itself, CI configs, or README.md.",
+  "es": "Marca un script de composer.json que nadie llama: ni el archivo, ni el CI, ni el README.md."
+ },
+ "vscode:php-security-companion": {
+  "src": "4bcf218941",
+  "en": "Five PHP injection checks: SQL, shell, file inclusion, function injection and open redirect.",
+  "es": "Cinco revisiones de inyección en PHP: SQL, shell, inclusión, funciones y redirección abierta."
+ },
+ "vscode:postman-openapi-drift-companion": {
+  "src": "f09b280729",
+  "en": "Warns when a Postman endpoint's method and path no longer exist in the OpenAPI/Swagger spec.",
+  "es": "Avisa si el método y la ruta de un endpoint de Postman ya no existen en la spec OpenAPI."
+ },
+ "vscode:prometheus-alert-rule-companion": {
+  "src": "3927a902df",
+  "en": "Lints Prometheus alert rule YAML: duplicate alert names, missing 'for', missing annotations.",
+  "es": "Revisa reglas de alerta de Prometheus: nombres duplicados, sin 'for' o sin anotaciones."
+ },
+ "vscode:ruby-companion": {
+  "src": "a7b5e1dffc",
+  "en": "Three Ruby checks: shell injection, Net::HTTP reuse in loops and ungrouped dev gems.",
+  "es": "Tres revisiones de Ruby: inyección de shell, Net::HTTP en bucles y gemas de desarrollo sueltas."
+ },
+ "vscode:sql-concatenation-companion": {
+  "src": "61faa8a754",
+  "en": "Finds SQL built by string concatenation and then executed, in Java, Kotlin and Python.",
+  "es": "Encuentra SQL armado concatenando cadenas y luego ejecutado, en Java, Kotlin y Python."
+ },
+ "vscode:turborepo-graph-companion": {
+  "src": "c53dbbe52a",
+  "en": "Shows your Turborepo workspace dependency graph as a sidebar tree, from turbo.json and package.json.",
+  "es": "Muestra el grafo de dependencias de tu workspace de Turborepo como árbol en la barra lateral."
+ },
+ "vscode:typosquat-dependency-companion": {
+  "src": "1ae10424f6",
+  "en": "Flags a package.json dependency whose name nearly matches a much more popular package.",
+  "es": "Marca una dependencia de package.json con un nombre casi igual al de un paquete muy popular."
+ },
+ "vscode:undeclared-dependency-companion": {
+  "src": "cd0b66dcfb",
+  "en": "Flags a package imported in JS/TS but missing from package.json: a common supply-chain risk.",
+  "es": "Marca un paquete importado en JS/TS que falta en package.json: riesgo de cadena de suministro."
+ },
+ "vscode:unleash-flag-usage-companion": {
+  "src": "171079ed0b",
+  "en": "Inventories Unleash feature flags: naming checks, find all usages and stale flags.",
+  "es": "Inventaría los feature flags de Unleash: nombres, búsqueda de usos y flags obsoletos."
+ },
+ "vscode:unreal-uht-macro-companion": {
+  "src": "8da4c22480",
+  "en": "Flags common UnrealHeaderTool macro mistakes in C++ headers.",
+  "es": "Marca errores frecuentes en las macros de UnrealHeaderTool en cabeceras C++."
+ },
+ "vscode:webhook-signature-companion": {
+  "src": "f53d6d7058",
+  "en": "Computes and verifies HMAC webhook signatures (sha1, sha256, sha512) against payload and secret.",
+  "es": "Calcula y verifica firmas HMAC de webhooks (sha1, sha256, sha512) con contenido y secreto."
+ },
+ "vscode:wrangler-config-companion": {
+  "src": "069c935108",
+  "en": "Validates wrangler.toml: required fields (name/main/compatibility_date), and missing bindings.",
+  "es": "Valida wrangler.toml: campos obligatorios (name, main, compatibility_date) y bindings faltantes."
+ }
+}

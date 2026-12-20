@@ -81,7 +81,7 @@
       "why": "JetBrains' Platform team has written that many UI freeze reports trace back to one pattern in plugin code: a background thread calling a non-cancellable read action (`ReadAction.compute()`, `ReadAction.run()`, `Application#runReadAction()`), which blocks the write lock and freezes the UI ([UI Freezes and the Dangers of Non-Cancellable Read Actions in Background Threads](https://blog.jetbrains.com/platform/2026/03/ui-freezes-and-the-dangers-of-non-cancellable-read-actions-in-background-threads/)). Today it is found after the fact, from thread dumps of a frozen IDE. I found no static check for it in the Plugin Verifier or in the platform's inspections. This plugin flags the entry point in your own code before it ships.",
       "niche": "Concurrency / Async Bugs",
       "githubUrl": "https://github.com/GapHunterLabs/background-readaction-freeze-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "bean-copy-companion": {
       "xmlId": "dev.gaphunter.beancopycompanion",
@@ -234,7 +234,7 @@
       "why": "Dependency scanning in the IDE usually depends on an account, a token or a cloud service before it shows a single result. That rules it out where code and dependency lists cannot leave the machine: air-gapped networks, regulated environments, and teams under rules such as CMMC 2.0 that restrict cloud tools. Offline vulnerability databases already exist as command-line tools, but none of them works inside the editor. This plugin flags known-vulnerable versions in `pom.xml`, `build.gradle(.kts)`, `package.json` and `requirements.txt` against a database bundled inside it: no account, no token, no network.",
       "xmlId": "dev.gaphunter.dependencyvulnerabilitycompanion",
       "githubUrl": "https://github.com/GapHunterLabs/dependency-vulnerability-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-10"
     },
     "disposed-project-callback-companion": {
       "name": "Disposed Project Callback Companion",
@@ -243,7 +243,7 @@
       "why": "A callback the IDE runs later often captures a `Project` that may be closed before it runs, and the result is the familiar \"Already disposed\" error. The [SDK docs](https://plugins.jetbrains.com/docs/intellij/disposers.html) recommend checking `Disposer.isDisposed()` or passing an expiry condition, and since 2024 there are 86 commits in intellij-community whose fix adds exactly that check (IDEA-394513 and IJPL-253421 among the recent ones). Plugin DevKit has no inspection for this shape. This plugin flags it before the exception does.",
       "xmlId": "dev.gaphunter.disposedprojectcallbackcompanion",
       "githubUrl": "https://github.com/GapHunterLabs/disposed-project-callback-companion",
-      "firstPublished": null
+      "firstPublished": "2026-11-17"
     },
     "dockerfile-layer-size-companion": {
       "xmlId": "dev.gaphunter.dockerfilelayersizecompanion",
@@ -405,7 +405,7 @@
       "why": "GitHub Security Lab's own documented failure pattern (\"Keeping your GitHub Actions and workflows secure: Preventing pwn requests\"): a workflow triggered by `pull_request_target`/`workflow_run` is privileged (repository write access, secrets) by design, but if it also checks out the PR's own head content before any privileged step, an attacker's code runs with that privilege -- a practice GitHub Security Lab warns \"may lead to repository compromise\". zizmor covers workflow security as a CLI tool, not an IDE plugin; no dedicated Marketplace plugin found for this exact, cross-file reusable-workflow angle.",
       "niche": "CI/CD Security",
       "githubUrl": "https://github.com/GapHunterLabs/github-actions-pwn-request-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "gitlab-ci-companion": {
       "xmlId": "dev.gaphunter.gitlabcicompanion",
@@ -522,7 +522,7 @@
       "why": "A real Liskov Substitution violation: a caller written assuming one implementation's behavior (\"PayPalGateway never throws this\") silently breaks when dependency injection hands it a different real implementation at runtime. No PMD/SonarQube/CodeQL rule found with this exact angle (PMD's `MissingOverride` is about a missing `@Override` annotation, a different concern); no dedicated Marketplace plugin found.",
       "niche": "Exception Handling",
       "githubUrl": "https://github.com/GapHunterLabs/interface-exception-divergence-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "interface-resource-close-divergence-companion": {
       "xmlId": "dev.gaphunter.interfaceresourceclosedivergencecompanion",
@@ -531,7 +531,7 @@
       "why": "CWE-772, combined with the Liskov-style concern `interface-exception-divergence-companion` already established: a caller that only ever exercised ONE implementation (which reliably closes the resource) never sees the leak until dependency injection swaps in a different real implementation in production.",
       "niche": "Resource Leak Detection",
       "githubUrl": "https://github.com/GapHunterLabs/interface-resource-close-divergence-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "interface-sink-divergence-companion": {
       "xmlId": "dev.gaphunter.interfacesinkdivergencecompanion",
@@ -540,7 +540,7 @@
       "why": "CWE-117/CWE-532: a caller tested against ONE implementation (which never logs sensitive input) silently gets a different implementation in production that does -- the interface type alone never guarantees which behavior you get once dependency injection swaps implementations. No dedicated Marketplace plugin found for this exact angle.",
       "niche": "Log Injection Detection",
       "githubUrl": "https://github.com/GapHunterLabs/interface-sink-divergence-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "interprocedural-resource-leak-companion": {
       "xmlId": "dev.gaphunter.interproceduralresourceleakcompanion",
@@ -549,7 +549,7 @@
       "why": "CWE-772 (Resource Leak), in the interprocedural form that academic frameworks like LeakChecker (built on Soot, with demand-driven points-to analysis) document as genuinely harder to detect than the single-method case. Real tools exist for it (FindBugs, Coverity, Infer), all as CI or build steps, not inline IDE plugins. The platform's bundled \"JDBC resource opened but not safely closed\" inspection covers the simple case of a resource never closed within one method; this plugin adds the interprocedural angle on top, and deliberately never flags what the bundled inspection already flags.",
       "niche": "Resource Leak Detection",
       "githubUrl": "https://github.com/GapHunterLabs/interprocedural-resource-leak-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "jdbc-double-close-companion": {
       "xmlId": "dev.gaphunter.jdbcdoubleclosecompanion",
@@ -558,7 +558,7 @@
       "why": "CWE-675 (Duplicate Operations on Resource), next to CWE-415 (Double Free): closing a JDBC `Connection` or `Statement` twice can throw `SQLException` on some drivers, or trigger undefined behavior. Coverity and Infer (real enterprise SAST tools) use \"typestate-guided static analysis\" for exactly this class of problem, which confirms it is a real, established technique, but neither is free or an inline IDE plugin. The platform's own bundled \"JDBC resource opened but not safely closed\" inspection covers leaks (never closing), a different bug entirely: never a double close or a use after close, with real branch sensitivity.",
       "niche": "Resource Leak Detection",
       "githubUrl": "https://github.com/GapHunterLabs/jdbc-double-close-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "jenkinsfile-companion": {
       "xmlId": "dev.gaphunter.jenkinsfilecompanion",
@@ -639,7 +639,7 @@
       "why": "\"Namespace-selector-based policies can degrade silently every time a new namespace is created without the expected label\", and \"a pod not selected by any NetworkPolicy is not governed by any policy\" -- both real, documented Kubernetes failure patterns (OWASP Kubernetes Top 10, inadequate network segmentation; CWE-284). kube-score and Checkov are CLI tools; this catalog's own `k8s-resource-limit-companion`/ `k8s-readiness-liveness-probe-companion` scan a single manifest with no selector resolution at all. No dedicated Marketplace plugin found for this exact angle.",
       "niche": "Kubernetes Security",
       "githubUrl": "https://github.com/GapHunterLabs/k8s-label-selector-exposure-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "k8s-readiness-liveness-probe-companion": {
       "xmlId": "dev.gaphunter.k8sreadinesslivenessprobecompanion",
@@ -684,7 +684,7 @@
       "why": "A real self-feeding/\"poison pill\" loop -- a message that triggers its own reprocessing indefinitely can saturate an entire consumer group, documented as a real anti-pattern in Confluent's own guides on avoiding cyclic topic dependencies. None of this catalog's other three Kafka plugins (`kafka-producer-reuse-companion`, `kafka-topic-schema- companion`, `kafka-premature-offset-commit-companion`) cover this angle -- client reuse, schema, and commit timing respectively, never the topic-to-topic call graph. No dedicated Marketplace plugin found.",
       "niche": "Kafka / Messaging Bugs",
       "githubUrl": "https://github.com/GapHunterLabs/kafka-topic-feedback-loop-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "kafka-topic-schema-companion": {
       "xmlId": "dev.gaphunter.kafkatopicschemacompanion",
@@ -720,7 +720,7 @@
       "why": "CWE-90 (LDAP Injection): an attacker's raw input becomes LDAP filter SOURCE TEXT, re-parsed by the directory server. CodeQL and Datadog Code Security have their own rules for this category -- batch/CI or enterprise-SAST-only. No dedicated Marketplace plugin found.",
       "niche": "LDAP Injection Detection",
       "githubUrl": "https://github.com/GapHunterLabs/ldap-injection-sink-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "log-format-string-companion": {
       "xmlId": "dev.gaphunter.logformatstringcompanion",
@@ -738,7 +738,7 @@
       "why": "CWE-117 (Log Injection): an attacker injects a CRLF sequence to forge fake log entries. SEI CERT IDS03-J says \"Do not log unsanitized user input\". Existing detectors for it run in CI or batch scans, not inline while you write code, and I found no dedicated Marketplace plugin. This plugin flags an unsanitized logging call reachable from an HTTP endpoint parameter, anywhere in the project's real call graph.",
       "niche": "Log Injection Detection",
       "githubUrl": "https://github.com/GapHunterLabs/log-injection-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "lucene-query-injection-companion": {
       "xmlId": "dev.gaphunter.lucenequeryinjectioncompanion",
@@ -747,7 +747,7 @@
       "why": "CWE-943 (an attacker's raw input becomes Lucene query SOURCE TEXT, enabling filter bypass) combined with CWE-400: CVE-2023-31419 confirms a real Denial of Service via a maliciously crafted query string against Elasticsearch's own `_search` API (Stack Overflow from deeply nested query syntax). Searched explicitly for a CodeQL/Datadog rule for this exact angle and found none (unlike SQL injection, which both cover extensively). No dedicated Marketplace plugin found.",
       "niche": "Lucene Injection Detection",
       "githubUrl": "https://github.com/GapHunterLabs/lucene-query-injection-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "material-companion": {
       "xmlId": "dev.gaphunter.materialcompanion",
@@ -801,7 +801,7 @@
       "why": "Broken mutual exclusion that looks like real thread-safety but isn't -- SEI CERT LCK06-J/LCK00-J. FindBugs has related detectors (\"lock does not guard\", instance-vs-static lock mismatches) -- bytecode/CI only, not an inline IDE inspection. No dedicated Marketplace plugin found.",
       "niche": "Concurrency / Async Bugs",
       "githubUrl": "https://github.com/GapHunterLabs/mismatched-lock-object-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "module-boundary-leak-companion": {
       "xmlId": "dev.gaphunter.moduleboundaryleakcompanion",
@@ -828,7 +828,7 @@
       "why": "The real `EI_EXPOSE_REP` bug class (SpotBugs' own name for it) -- CWE-374/375. SpotBugs is bytecode-based, a CI/build-step tool, not an inline IDE inspection, and its own heuristic only checks the getter's SHAPE -- it never verifies a caller actually mutates the returned reference. No dedicated Marketplace plugin found that verifies real exploitation.",
       "niche": "Code Quality / Encapsulation",
       "githubUrl": "https://github.com/GapHunterLabs/mutable-state-leak-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "n-plus-one-query-companion": {
       "xmlId": "dev.gaphunter.nplusonequerycompanion",
@@ -1152,7 +1152,7 @@
       "why": "CWE-89 in its second-order form: the tainted value passes through persistent storage (a real database) between the write and the read. It is documented explicitly as the real blind spot of simple SAST tools: \"SAST tools excel at direct input-to-query flows but struggle when malicious data is stored and later used in a different execution context... most simple pattern-matching SAST tools fail because they don't model the database as a taint propagation intermediary.\" Checkmarx and Fortify (real, confirmed enterprise SAST) model this exact pattern, but neither is free, an inline IDE plugin or compatible with Community Edition. I found no dedicated Marketplace plugin.",
       "niche": "SQL Injection Detection",
       "githubUrl": "https://github.com/GapHunterLabs/second-order-sqli-field-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "semver-bump-mismatch-companion": {
       "xmlId": "dev.gaphunter.semverbumpmismatchcompanion",
@@ -1170,7 +1170,7 @@
       "why": "CWE-843. The Servlet API predates Java 5 generics: `getAttribute` always returns `Object`, so nothing in the language stops a mismatch between what one part of the code stores under a key and what another part expects when it reads it back. It is a real, documented pattern in technical forums (Coderanch, Experts Exchange) that otherwise only shows up at runtime as a `ClassCastException`. I searched explicitly for a named competitor (a FindBugs rule, a CodeQL query, a Datadog rule) for this exact angle and found none, and I say so plainly: the evidence for this gap is weaker than for most plugins in this catalog.",
       "niche": "Web Session Security",
       "githubUrl": "https://github.com/GapHunterLabs/session-attribute-type-confusion-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "spel-injection-sink-companion": {
       "xmlId": "dev.gaphunter.spelinjectionsinkcompanion",
@@ -1179,7 +1179,7 @@
       "why": "CWE-917 (Expression Language Injection), the mechanism CVE-2022-22963 (Spring Cloud Function) exploited: an attacker's raw HTTP input becomes SpEL source text, parsed and evaluated. Existing detectors for it run in CI scans or inside broad SAST suites, not as a focused inline check. This plugin flags a `parseExpression(...)` call whose argument is built from an HTTP endpoint parameter, or a hardcoded constant that references a dangerous `T(...)` type.",
       "niche": "SpEL Injection Detection",
       "githubUrl": "https://github.com/GapHunterLabs/spel-injection-sink-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "spreadsheet-companion": {
       "xmlId": "dev.gaphunter.spreadsheetcompanion",
@@ -1206,7 +1206,7 @@
       "why": "CWE-918 (SSRF). Treating a URL as a plain string and checking whether an allowed host is a substring or prefix of it is a well-documented, structurally unsound validation pattern, confirmed real and current by **CVE-2024-22243** (Spring Framework, 2024): a regex mismatch in `UriComponentsBuilder` parsed the userinfo segment differently from the JDK's own URL handling, so `https://evil.com[@127.0.0.1` passed a `startsWith` / `getHost()` style check while the request's real host was a different one. This is not a theoretical weakness: it is a dated, named CVE in the same framework this plugin's checks target.",
       "niche": "SSRF Detection",
       "githubUrl": "https://github.com/GapHunterLabs/ssrf-allowlist-bypass-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "ssrf-unsanitized-url-companion": {
       "xmlId": "dev.gaphunter.ssrfunsanitizedurlcompanion",
@@ -1224,7 +1224,7 @@
       "why": "A single overly-permissive statement (this catalog's own Terraform IAM Wildcard Companion) is one thing; a genuine multi-hop privilege- escalation path across several roles is a different, more dangerous finding entirely (CWE-269) -- the same technique Rhino Security Labs' well-known IAM privilege-escalation research and the IAM-Vulnerable benchmark document. PMapper builds that role-to-role graph by querying a live, already-deployed AWS account (via `boto3`); Cloudsplaining can also scan a single policy file offline and flags known escalation methods in it, but it does not build a role-to-role graph. Both are CLI tools -- neither is an IDE inspection that follows escalation paths across roles in IaC source, before `terraform apply` ever runs. No dedicated Marketplace plugin found for this exact angle.",
       "niche": "IAM / Cloud Security",
       "githubUrl": "https://github.com/GapHunterLabs/terraform-iam-privesc-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "terraform-iam-wildcard-companion": {
       "xmlId": "dev.gaphunter.terraformiamwildcardcompanion",
@@ -1260,7 +1260,7 @@
       "why": "CWE-362/366. Thread confinement (never sharing mutable state across threads) is the standard strategy for avoiding race conditions, and Java has no language-level way to enforce it: exactly the gap a static analyzer needs to cover. It is real and documented in reference material (MIT 6.005/6.031 Thread Safety). I searched explicitly for a named competitor (a FindBugs rule, a CodeQL query, a Datadog rule) for this exact angle and found none, and I say so plainly: unlike some other plugins in this catalog, there is no specific competitor whose absence I could confirm by name.",
       "niche": "Concurrency / Async Bugs",
       "githubUrl": "https://github.com/GapHunterLabs/thread-confinement-escape-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "trycatch-consistency-companion": {
       "xmlId": "dev.gaphunter.trycatchconsistencycompanion",
@@ -1269,7 +1269,7 @@
       "why": "Every other plugin in this catalog (and every linter/inspection found on Marketplace) ships a fixed rule it already knows: \"this specific API call is dangerous\", \"this specific pattern is wrong\". This plugin is a different kind of tool -- it doesn't know anything about your code in advance. It learns a convention FROM your own file (how the majority of calls to a given method handle its checked exceptions) and flags whichever call sites contradict what it just observed.",
       "niche": "Exception Handling",
       "githubUrl": "https://github.com/GapHunterLabs/trycatch-consistency-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "turbo-log-companion": {
       "xmlId": "dev.gaphunter.turbologcompanion",
@@ -1314,7 +1314,7 @@
       "why": "CWE-643 (XPath Injection), documented in the OWASP Testing Guide: an attacker's raw input becomes XPath SOURCE TEXT, re-parsed and evaluated. AWS CodeGuru Detector Library has a dedicated detector (severity High) -- CI/batch, not an inline IDE inspection. No dedicated Marketplace plugin found for this exact angle.",
       "niche": "XPath Injection Detection",
       "githubUrl": "https://github.com/GapHunterLabs/xpath-injection-sink-companion",
-      "firstPublished": null
+      "firstPublished": "2026-09-03"
     },
     "xsd-companion": {
       "xmlId": "dev.gaphunter.xsdcompanion",

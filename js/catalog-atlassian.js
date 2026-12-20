@@ -27,20 +27,26 @@
     var empty = document.getElementById('atlassianNoResults');
     if (!section || !grid || !data.apps.length) return;
     var all = data.apps;
-    var pitchEs = {};
-    if (ES) {
-      Array.prototype.forEach.call(grid.querySelectorAll('a.atl-card'), function (a) {
-        var m = /\/atlassian\/([^/]+)\/$/.exec(a.getAttribute('href') || '');
-        var p = a.querySelector('.card-pitch');
-        if (m && p) pitchEs[m[1]] = p.textContent;
-      });
+    // The prerendered cards carry the short description and the niche in the page language: the redrawn cards reuse
+    // them, and the search looks at them as well as at the data file.
+    var shown = {};
+    Array.prototype.forEach.call(grid.querySelectorAll('a.atl-card'), function (a) {
+      var m = /\/atlassian\/([^/]+)\/$/.exec(a.getAttribute('href') || '');
+      var p = a.querySelector('.card-pitch'), n = a.querySelector('.card-niche');
+      if (m && p && n) shown[m[1]] = { pitch: p.textContent, niche: n.textContent };
+    });
+    function pitchOf(e) { return (shown[e.name] && shown[e.name].pitch) || e.pitch || ''; }
+    function nicheOf(e) { return (shown[e.name] && shown[e.name].niche) || e.niche || ''; }
+    function dateAttr(e) {
+      var date = String(e.publishedDate || '').slice(0, 10);
+      return /^\d{4}-\d{2}-\d{2}$/.test(date) ? ' data-firstpublished="' + date + '"' : '';
     }
-    function pitchOf(e) { return (ES && pitchEs[e.name]) || e.pitch || ''; }
 
     function filtered() {
       if (!query) return all;
       return all.filter(function (e) {
-        return ((e.displayName || '') + ' ' + (e.niche || '') + ' ' + pitchOf(e)).toLowerCase().indexOf(query) !== -1;
+        return ((e.displayName || '') + ' ' + (e.niche || '') + ' ' + nicheOf(e) + ' ' + (e.pitch || '') + ' ' + pitchOf(e))
+          .toLowerCase().indexOf(query) !== -1;
       });
     }
     // 2026-11-17: cada app tiene su ficha propia en /catalog/atlassian/<name>/
@@ -64,10 +70,10 @@
         ? (ES ? 'Pendiente de moderación' : 'Pending moderation')
         : thousands(n) + (ES ? (n === 1 ? ' instalación' : ' instalaciones') : (n === 1 ? ' install' : ' installs'));
       // No aria-label: visible text is the accessible name (WCAG 2.5.3).
-      return '<a class="vsx-card atl-card" href="' + (ES ? '/es/catalogo/atlassian/' : '/catalog/atlassian/') + esc(e.name) + '/">' +
+      return '<a class="vsx-card atl-card" href="' + (ES ? '/es/catalogo/atlassian/' : '/catalog/atlassian/') + esc(e.name) + '/"' + dateAttr(e) + '>' +
         '<div class="card-header">' + iconHtml(e) +
         priceBadge + '</div>' +
-        '<div class="card-top"><div class="card-name">' + esc(e.displayName) + '</div><div class="card-niche">' + esc(e.niche) + '</div></div>' +
+        '<div class="card-top"><div class="card-name">' + esc(e.displayName) + '</div><div class="card-niche">' + esc(nicheOf(e)) + '</div></div>' +
         '<p class="card-pitch">' + esc(pitchOf(e)) + '</p>' +
         '<div class="card-metrics"><span class="card-dl-wrap">' + metrics + '</span>' +
         '<span class="card-go">' + (ES ? 'Detalles' : 'Details') + '</span></div></a>';
