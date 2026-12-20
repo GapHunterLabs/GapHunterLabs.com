@@ -103,9 +103,19 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
   letter-spacing: -0.035em;
 }
 .nb-lede { margin-top: 16px; max-width: 60ch; font-size: 16px; line-height: 1.65; color: var(--text-dim); }
-.nb-proof { margin-top: 16px; font: 600 15px/1.5 var(--mono); letter-spacing: 0.01em; color: var(--text); }
-.nb-proof a { color: inherit; text-decoration: underline 1px; text-underline-offset: 0.2em; }
-.nb-proof a:hover { text-decoration-thickness: 2px; }
+/* The metric bar: three counts, each one a link to its evidence. */
+.nb-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 24px 0 0; padding: 0;
+  list-style: none; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.nb-proof li + li { border-left: 1px solid var(--border); }
+.nb-proof a { display: grid; align-content: start; gap: 2px; height: 100%; padding: 12px 16px; color: inherit;
+  text-decoration: none; }
+.nb-proof li:first-child a { padding-left: 0; }
+.nb-proof a:hover .nb-proof-l { color: var(--text); text-decoration: underline 1px; text-underline-offset: 0.2em; }
+.nb-proof a:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+.nb-proof-n { font: 700 27px/1.15 var(--sans); color: var(--text); }
+.nb-proof-l { font: 500 13px/1.4 var(--sans); color: var(--text-dim); }
+@media (max-width: 520px) { .nb-proof a { padding: 12px 10px; } }
+.nb-cases + .nb-more, .nb-svc-grid + .nb-more { margin-top: 16px; }
 .nb-hero .nb-actions { margin-top: 24px; }
 
 .nb-lede-more { margin-top: 12px; font-size: 14.5px; }
@@ -520,9 +530,9 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
   .nb-hero-figure { max-width: 360px; }
 }
 @media (max-width: 960px) { .nb-assure { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Six tiles: three columns, and two on phones. No hole in either. */
+/* Six tiles: three columns on wide screens, one on phones. No hole in either. */
 @media (max-width: 700px) {
-  .nb-svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .nb-svc-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
   .nb-hero-card { --face: 72px; }
@@ -623,14 +633,15 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
 
 /* ---- Home cut (2026-11-23): six blocks, no eyebrows, no accent word ------------------------------------------
    Hero: copy and figure only. Services: four tiles with one line each. Proof: three short cases and one quote. */
-.nb-hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-areas: "copy figure"; align-items: center; }
+.nb-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 505px); grid-template-areas: "copy figure"; align-items: center;
+  column-gap: 52px; }
+@media (min-width: 961px) { .nb-hero .nb-hero-title { max-width: none; font-size: clamp(40px, 4vw, 54px); } }
 .nb-hero .nb-avail { margin-bottom: 4px; }
-.nb-hero .nb-proof span { display: inline; white-space: nowrap; }
-@media (max-width: 700px) { .nb-hero .nb-proof span { white-space: normal; } }
 .nb-svc-grid-v2 { margin-top: 0; }
 .nb-svc-grid-v2 .nb-svc-tile { gap: 6px; padding: 18px; }
 .nb-svc-pitch { margin: 0; font: 400 14px/1.5 var(--sans); color: var(--text-dim); }
-.nb-svc-grid-v2 .nb-svc-sub { margin-top: auto; padding-top: 8px; color: var(--text); }
+.nb-svc-grid-v2 .nb-svc-sub { align-self: stretch; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border);
+  font: 600 15px/1.4 var(--sans); color: var(--text); }
 .nb-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .nb-case-card { display: grid; align-content: start; gap: 6px; padding: 18px; border: 1px solid var(--border); border-radius: var(--radius-lg);
   background: linear-gradient(180deg, var(--panel-1), var(--panel-2)); box-shadow: var(--shadow); color: inherit; text-decoration: none; }
@@ -657,4 +668,15 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
   .nb-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "figure"; }
   .nb-cases { grid-template-columns: minmax(0, 1fr); }
 }
-@media (min-width: 961px) and (max-width: 1180px) { .nb-hero { grid-template-columns: minmax(0, 1fr) 360px; grid-template-areas: "copy figure"; } }
+@media (min-width: 961px) and (max-width: 1180px) { .nb-hero { grid-template-columns: minmax(0, 1fr) 360px; grid-template-areas: "copy figure"; column-gap: 32px; } }
+
+/* The hero module stands on the page and its grid, with no frame of its own; on phones it sits centred under the
+   call to action. */
+.nb-hero-figure svg.iso-figure { border: 0; border-radius: 0; background: none; }
+@media (max-width: 760px) {
+  .nb-hero { padding-top: 32px; row-gap: 0; }
+  .nb-hero-figure { width: min(320px, 100%); max-width: none; justify-self: center; margin-top: 28px; }
+}
+
+/* Apart from the rules that set the 'font' shorthand with var(): together they serialise empty in Chromium. */
+.nb-proof-n, .nb-svc-grid-v2 .nb-svc-sub { font-variant-numeric: tabular-nums; }

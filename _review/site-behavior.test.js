@@ -255,7 +255,8 @@ async function unreachableData({ b, base }) {
 }
 
 test('home: six blocks, offer in the hero, counts from the data, short proof, no eyebrows', async ({ b, base }) => {
-  // 2026-11-23 home cut (owner feedback: "too much text"): hero, services, proof, catalog, about, closing.
+  // 2026-11-23 home cut (owner feedback: "too much text"), reordered 2026-12-19 so the evidence comes before the prices:
+  // hero, proof, services, catalog, about, closing.
   const data = readData('catalog-data.json');
   const research = readData('research.json');
   const vscode = readData('vscode-catalog-data.json').totalExtensions;
@@ -271,7 +272,7 @@ test('home: six blocks, offer in the hero, counts from the data, short proof, no
       h1: document.querySelector('h1.nb-hero-title').textContent.trim(),
       lede: q('.nb-hero .nb-lede').length,
       ledeText: (document.querySelector('.nb-hero .nb-lede') || {}).textContent || '',
-      proof: q('.nb-hero .nb-proof span').map((s) => s.textContent.trim()),
+      proof: q('.nb-hero .nb-proof a').map((a) => [a.textContent.replace(/\\s+/g, ' ').trim(), a.getAttribute('href')]),
       // one decorative figure: the inline SVG hidden from screen readers, or the 3D render with an empty alt
       figure: q('.nb-hero-figure svg.iso-figure[aria-hidden=true], .nb-hero-figure img.iso-figure[alt=""]').length,
       tiles: q('.nb-svc-tile').map((a) => a.getAttribute('href')),
@@ -286,13 +287,13 @@ test('home: six blocks, offer in the hero, counts from the data, short proof, no
       words: main.innerText.split(/\\s+/).filter(Boolean).length,   // \s: inside this template literal a lone \s would turn into the letter s
     };
   })()`);
-  equal(JSON.stringify(f.blocks), JSON.stringify(['top', 'services', 'proof', 'catalog', 'about', 'start']), 'blocks');
+  equal(JSON.stringify(f.blocks), JSON.stringify(['top', 'proof', 'services', 'catalog', 'about', 'start']), 'blocks');
   // The headline names the offer (audits); the hero names who it's for (JetBrains plugins), in the headline or the lede.
   assert(/audits/i.test(f.h1) && /JetBrains plugins/.test(f.h1 + ' ' + f.ledeText) && f.lede === 1 && f.figure === 1, 'hero: ' + JSON.stringify(f));
   equal(JSON.stringify(f.proof), JSON.stringify([
-    research.upstreamPullRequests.total + ' fixes sent to JetBrains.',
-    research.advisoriesClosedUpstream.count + ' advisories closed upstream.',
-    free + ' free tools.']), 'the hero proof line follows the data');
+    [research.upstreamPullRequests.total + ' fixes sent to JetBrains', '/engineering-evidence/jetbrains-platform-tickets/'],
+    [research.advisoriesClosedUpstream.count + ' advisories closed upstream', '/engineering-evidence/open-source-security-reports/'],
+    [free + ' free tools', '/catalog/']]), 'the hero metric bar follows the data and links to the evidence');
   equal(JSON.stringify(f.tiles), JSON.stringify(services), 'service tiles follow data/services.json');
   equal(f.pitches, services.length, 'every service tile has its one-line pitch');
   assert(f.cases.length === 3 && f.cases.every((h) => h.startsWith('https://')), 'proof cards: ' + JSON.stringify(f.cases));

@@ -101,6 +101,9 @@
     --iso-solid: #2A2E34; --iso-soft: #C5CAD1; --iso-faint: #DCDFE4;
     --iso-line: rgba(15, 23, 42, .10); --iso-ink: #737A84;
     --iso-accent: #B43C0A; --iso-accent-2: #0F766E;
+    --iso-hw-amber: #FF6B1A; --iso-hw-glass: #1C232E; --iso-hw-left-a: #1C222C; --iso-hw-left-b: #141920; --iso-hw-ped-a: #1B202A;
+    --iso-hw-ped-b: #151920; --iso-hw-right-a: #11151C; --iso-hw-right-b: #0C0F14; --iso-hw-rim: #FFFFFF; --iso-hw-shadow: #3A4252;
+    --iso-hw-top-a: #2F3845; --iso-hw-top-b: #222935; --iso-hw-trace: #AEB9CA; --iso-hw-well: #090B0E;
 }
 
 /* Dark theme. "System" = no data-theme: follows the OS. "Light"/"Dark" =
@@ -151,6 +154,9 @@
       --iso-solid: #D9DCE1; --iso-soft: #33373D; --iso-faint: #1C1E21;
       --iso-line: rgba(255, 255, 255, .07); --iso-ink: #5C626B;
       --iso-accent: #FF6A1A; --iso-accent-2: #2FB8A6;
+      --iso-hw-amber: #FF6B1A; --iso-hw-glass: #1C232E; --iso-hw-left-a: #1C222C; --iso-hw-left-b: #141920; --iso-hw-ped-a: #1B202A;
+      --iso-hw-ped-b: #151920; --iso-hw-right-a: #11151C; --iso-hw-right-b: #0C0F14; --iso-hw-rim: #FFFFFF; --iso-hw-shadow: #000000;
+      --iso-hw-top-a: #2F3845; --iso-hw-top-b: #222935; --iso-hw-trace: #AEB9CA; --iso-hw-well: #090B0E;
   }
 }
 :root[data-theme="dark"] {
@@ -197,6 +203,9 @@
     --iso-solid: #D9DCE1; --iso-soft: #33373D; --iso-faint: #1C1E21;
     --iso-line: rgba(255, 255, 255, .07); --iso-ink: #5C626B;
     --iso-accent: #FF6A1A; --iso-accent-2: #2FB8A6;
+    --iso-hw-amber: #FF6B1A; --iso-hw-glass: #1C232E; --iso-hw-left-a: #1C222C; --iso-hw-left-b: #141920; --iso-hw-ped-a: #1B202A;
+    --iso-hw-ped-b: #151920; --iso-hw-right-a: #11151C; --iso-hw-right-b: #0C0F14; --iso-hw-rim: #FFFFFF; --iso-hw-shadow: #000000;
+    --iso-hw-top-a: #2F3845; --iso-hw-top-b: #222935; --iso-hw-trace: #AEB9CA; --iso-hw-well: #090B0E;
 }
 
 /* .band-dark used to repaint the hero and footer in navy. It now keeps the
