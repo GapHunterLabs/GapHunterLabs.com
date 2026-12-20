@@ -1,0 +1,72 @@
+<main id="main-content" tabindex="-1" class="methodology-main writing-article">
+  <div class="page-hero band-dark gh-page-header">
+    <p class="contact-kicker"><a href="/es/escritos/">Blog</a> &middot; ¿Sabías qué?</p>
+    <h1>1.0 y 1.00 no son iguales, hasta que los comparas</h1>
+    <p class="contact-lead" style="margin-bottom:0">En Java, <code>new BigDecimal(&quot;1.0&quot;).equals(new BigDecimal(&quot;1.00&quot;))</code> devuelve <code>false</code>, mientras que <code>compareTo</code> devuelve <code>0</code>.</p>
+    <p class="writing-byline">Joel D&iacute;az &middot; <time datetime="2026-12-19">19&nbsp;de&nbsp;diciembre&nbsp;de&nbsp;2026</time></p>
+  </div>
+
+  <div class="disclosure-list">
+    <section class="disclosure" aria-labelledby="w-run">
+      <h2 id="w-run">Lo que corrí</h2>
+      <p>Corrí este programa en JDK 25.0.5.1 el 19 de diciembre de 2026:</p>
+      <pre class="writing-code no-i18n" tabindex="0"><code>import java.math.BigDecimal;
+import java.util.*;
+
+public class Prices {
+    public static void main(String[] args) {
+        BigDecimal a = new BigDecimal("1.0");
+        BigDecimal b = new BigDecimal("1.00");
+
+        System.out.println(a.equals(b));
+        System.out.println(a.compareTo(b));
+
+        Set&lt;BigDecimal&gt; hash = new HashSet&lt;&gt;(List.of(a, b));
+        Set&lt;BigDecimal&gt; tree = new TreeSet&lt;&gt;(List.of(a, b));
+        System.out.println(hash.size() + " " + tree.size());
+
+        Map&lt;BigDecimal, String&gt; prices = new HashMap&lt;&gt;();
+        prices.put(a, "found");
+        System.out.println(prices.get(b));
+
+        System.out.println(a.stripTrailingZeros().equals(b.stripTrailingZeros()));
+        System.out.println(new BigDecimal("100").stripTrailingZeros());
+        System.out.println(new BigDecimal("100").stripTrailingZeros().toPlainString());
+    }
+}</code></pre>
+      <p>Imprimió:</p>
+      <pre class="writing-code no-i18n" tabindex="0"><code>false
+0
+2 1
+null
+true
+1E+2
+100</code></pre>
+    </section>
+
+    <section class="disclosure" aria-labelledby="w-why">
+      <h2 id="w-why">Por qué equals dice que no</h2>
+      <p><code>equals</code> mira el valor y la escala, y estos dos números tienen uno y dos decimales. <code>compareTo</code> mira solo el número, así que devuelve <code>0</code>.</p>
+    </section>
+
+    <section class="disclosure" aria-labelledby="w-collections">
+      <h2 id="w-collections">Lo que les pasa a tus colecciones</h2>
+      <p>La diferencia no se queda en una comparación. Un <code>HashSet</code> guardó los dos valores y un <code>TreeSet</code> guardó uno. Una entrada guardada con <code>1.0</code> en un <code>HashMap</code> no se encontró con <code>1.00</code>.</p>
+      <p>La <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/math/BigDecimal.html" target="_blank" rel="noopener">documentación de Java</a> lo dice claro: el orden natural de BigDecimal es inconsistente con equals.</p>
+    </section>
+
+    <section class="disclosure" aria-labelledby="w-do">
+      <h2 id="w-do">Qué hacer</h2>
+      <ul>
+        <li><b>Para saber si dos montos son el mismo número</b>, usa <code>compareTo(...) == 0</code>.</li>
+        <li><b>Para usarlos como claves en un HashMap</b>, normaliza todos los valores igual, al guardar y al consultar, por ejemplo con <code>stripTrailingZeros()</code>. En mi corrida los dos valores quedaron iguales.</li>
+        <li><b>Cuando el número lo vaya a leer una persona</b>, usa <code>toPlainString()</code>: después de normalizar, <code>100</code> se imprime como <code>1E+2</code>.</li>
+      </ul>
+    </section>
+
+    <section class="disclosure disclosure-warn" aria-labelledby="w-limits">
+      <h2 id="w-limits">Límites</h2>
+      <p>Probé estos casos en una sola versión del JDK. Las bases de datos y las librerías JSON tienen sus propias reglas para la escala, y no las probé.</p>
+    </section>
+  </div>
+</main>

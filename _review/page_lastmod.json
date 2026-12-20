@@ -1532,12 +1532,16 @@
   "lastmod": "2026-11-08"
  },
  "https://gaphunterlabs.com/es/escritos/": {
-  "fingerprint": "eff0e6ded426bae4c7bf",
-  "lastmod": "2026-12-17"
+  "fingerprint": "dfcc8965a81d2f1f0637",
+  "lastmod": "2026-12-19"
  },
  "https://gaphunterlabs.com/es/escritos/background-readaction-freeze/": {
   "fingerprint": "b0a2a0ac938b0d21c822",
   "lastmod": "2026-11-26"
+ },
+ "https://gaphunterlabs.com/es/escritos/bigdecimal-equals-compareto/": {
+  "fingerprint": "a3b00e61692287ca51b1",
+  "lastmod": "2026-12-19"
  },
  "https://gaphunterlabs.com/es/escritos/edt-write-lock-waits/": {
   "fingerprint": "dc3a62e1818aaedcd419",
@@ -1668,12 +1672,16 @@
   "lastmod": "2026-10-29"
  },
  "https://gaphunterlabs.com/writing/": {
-  "fingerprint": "53ee76c0902c8f1d10fd",
-  "lastmod": "2026-12-17"
+  "fingerprint": "02a67c05be319a270798",
+  "lastmod": "2026-12-19"
  },
  "https://gaphunterlabs.com/writing/background-readaction-freeze/": {
   "fingerprint": "e39543f8774188b3216e",
   "lastmod": "2026-11-26"
+ },
+ "https://gaphunterlabs.com/writing/bigdecimal-equals-compareto/": {
+  "fingerprint": "7565f767cbf74f74857f",
+  "lastmod": "2026-12-19"
  },
  "https://gaphunterlabs.com/writing/edt-write-lock-waits/": {
   "fingerprint": "53e98f954f368e4590d4",

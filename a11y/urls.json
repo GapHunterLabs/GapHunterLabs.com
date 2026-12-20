@@ -11,6 +11,7 @@
     "/writing/",
     "/writing/background-readaction-freeze/",
     "/writing/edt-write-lock-waits/",
+    "/writing/bigdecimal-equals-compareto/",
     "/contact/",
     "/services/",
     "/plugin-performance-audit/",
@@ -36,6 +37,7 @@
     "/es/escritos/",
     "/es/escritos/background-readaction-freeze/",
     "/es/escritos/edt-write-lock-waits/",
+    "/es/escritos/bigdecimal-equals-compareto/",
     "/es/contacto/",
     "/es/servicios/",
     "/es/ingenieria-y-evidencia/"

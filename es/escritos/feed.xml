@@ -4,8 +4,15 @@
   <link href="https://gaphunterlabs.com/es/escritos/feed.xml" rel="self"/>
   <link href="https://gaphunterlabs.com/es/escritos/"/>
   <id>https://gaphunterlabs.com/es/escritos/</id>
-  <updated>2026-11-29T00:00:00Z</updated>
+  <updated>2026-12-19T00:00:00Z</updated>
   <author><name>Joel Díaz</name></author>
+  <entry>
+    <title>¿Sabías qué? BigDecimal 1.0 y 1.00 no son iguales | Gap Hunter Labs</title>
+    <link href="https://gaphunterlabs.com/es/escritos/bigdecimal-equals-compareto/"/>
+    <id>https://gaphunterlabs.com/es/escritos/bigdecimal-equals-compareto/</id>
+    <updated>2026-12-19T00:00:00Z</updated>
+    <summary>En Java, equals de BigDecimal dice que 1.0 y 1.00 difieren y compareTo dice que coinciden. Qué les pasa a HashSet, TreeSet y HashMap, con el código que corrí.</summary>
+  </entry>
   <entry>
     <title>¿Qué hilo en segundo plano congeló la interfaz? Esperas del lock de escritura | Gap Hunter Labs</title>
     <link href="https://gaphunterlabs.com/es/escritos/edt-write-lock-waits/"/>
