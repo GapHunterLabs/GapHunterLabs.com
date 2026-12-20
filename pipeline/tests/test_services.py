@@ -216,7 +216,8 @@ class PageRulesTest(Fixture):
         self.assertEqual(out["hasOfferCatalog"]["name"], "Developer tooling services")
         self.assertEqual([o["priceSpecification"].get("maxPrice") for o in offers], ["15000", None])
         self.assertEqual(offers[1]["priceSpecification"]["minPrice"], "7500")
-        self.assertTrue(offers[0]["url"].endswith("/audit-page/"))
+        self.assertTrue(offers[0]["itemOffered"]["url"].endswith("/audit-page/"))
+        self.assertTrue(all("url" not in o for o in offers))
         for bad in ("{}", text.replace("}\n}", '}, "hasOfferCatalog": {}\n}'), '{"hasOfferCatalog": {}}'):
             with self.subTest(bad=bad[:30]):
                 with self.assertRaises(B.BuildError):

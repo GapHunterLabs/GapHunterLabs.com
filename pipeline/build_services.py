@@ -8,7 +8,7 @@ On the English pages (build_i18n.py makes the Spanish ones afterwards, and the S
      up, so the translation keys do not change.
   2. The social-image alt text of each service page (og:image:alt and twitter:image:alt): its "USD n" is the
      service's lowest price.
-  3. The OfferCatalog of the JSON-LD of the home and of /services/: one Offer per service, with its URL, name and lowest and highest price
+  3. The OfferCatalog of the JSON-LD of the home and of /services/: one Offer per service, with the service's name and URL and its lowest and highest price
      (no highest price when a tier is open-ended).
   4. js/contact.js: the SERVICES list of the engagement form, between its SERVICES:START and SERVICES:END markers.
 The footer column comes from the same file through build_chrome.py, and the social images through build_page_og.py.
@@ -144,8 +144,8 @@ def offer_catalog(text, data, label):
         if S.max_usd(s) is not None:
             spec["maxPrice"] = str(S.max_usd(s))
         spec["priceCurrency"] = "USD"
-        offers.append({"@type": "Offer", "priceSpecification": spec, "url": SITE_URL + s["path"],
-                       "itemOffered": {"@type": "Service", "name": s["name"]}})
+        offers.append({"@type": "Offer", "priceSpecification": spec,
+                       "itemOffered": {"@type": "Service", "name": s["name"], "url": SITE_URL + s["path"]}})
     catalog = {"@type": "OfferCatalog", "name": old.get("name", "Developer tooling services"), "itemListElement": offers}
     dumped = json.dumps(catalog, indent=2, ensure_ascii=False).split("\n")
     block = nl.join([dumped[0]] + [indent + ln for ln in dumped[1:]])

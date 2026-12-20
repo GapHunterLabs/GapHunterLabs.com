@@ -1,6 +1,7 @@
 // Evaluated in a page by pipeline/critical_css.py (Playwright). Two modes:
-//   ["paths", foldPx, []]   the paths ("sheet/rule/rule") of the style rules that apply to an element in the first
-//                           foldPx pixels of this render, plus every @font-face and @property;
+//   ["paths", foldPx, []]   the paths ("sheet/rule/rule#part") of the style rules that apply to an element in the
+//                           first foldPx pixels of this render, one per selector of the list that applies, plus every
+//                           @font-face and @property;
 //   ["emit", 0, paths]      the CSS text of those paths in source order, with their @media/@supports/@layer wrappers,
 //                           followed by the @keyframes that the kept rules name.
 // Only the site's own stylesheets under /css/ are read; the inline <style id="critical-css"> is skipped.
@@ -31,15 +32,16 @@
     out.push(cur);
     return out;
   };
-  const applies = (selectorText) => {
-    for (const part of splitList(selectorText)) {
-      const s = part.replace(PSEUDO_EL, "").replace(DYNAMIC, "").replace(/[>+~]\s*$/, "").trim() || "*";
-      let nodes;
-      try { nodes = document.querySelectorAll(s); } catch (e) { return true; } // cannot test it: keep it
-      for (const n of nodes) if (onFirstScreen(n)) return true;
-    }
+  const partApplies = (part) => {
+    const s = part.replace(PSEUDO_EL, "").replace(DYNAMIC, "").replace(/[>+~]\s*$/, "").trim() || "*";
+    let nodes;
+    try { nodes = document.querySelectorAll(s); } catch (e) { return true; } // cannot test it: keep it
+    for (const n of nodes) if (onFirstScreen(n)) return true;
     return false;
   };
+  // The positions, in its selector list, of the parts of a rule that apply to this render.
+  const applying = (selectorText) => splitList(selectorText)
+    .map((part, i) => (partApplies(part) ? i : -1)).filter((i) => i >= 0);
   const sheets = [...document.styleSheets].filter((sh) => sh.href && new URL(sh.href).pathname.startsWith("/css/"));
   const isGrouping = (r) => r.cssRules && !(r instanceof CSSKeyframesRule) && !(r instanceof CSSStyleRule);
   const alwaysKept = (r) => r instanceof CSSFontFaceRule || (window.CSSPropertyRule && r instanceof CSSPropertyRule)
@@ -50,7 +52,7 @@
     const walk = (rules, prefix) => {
       [...rules].forEach((r, i) => {
         const p = prefix + "/" + i;
-        if (r instanceof CSSStyleRule) { if (applies(r.selectorText)) paths.push(p); }
+        if (r instanceof CSSStyleRule) { for (const n of applying(r.selectorText)) paths.push(p + "#" + n); }
         else if (alwaysKept(r)) paths.push(p);
         else if (isGrouping(r)) walk(r.cssRules, p);
       });
@@ -59,7 +61,21 @@
     return { sheets: sheets.map((sh) => new URL(sh.href).pathname), paths };
   }
 
-  const want = new Set(wanted);
+  // A wanted style rule comes as "path#part", once for each part of its selector list that applied somewhere.
+  const want = new Set();
+  const keptParts = new Map();
+  for (const w of wanted) {
+    const [p, n] = w.split("#");
+    want.add(p);
+    if (n !== undefined) keptParts.set(p, (keptParts.get(p) || new Set()).add(Number(n)));
+  }
+  const textOf = (r, p) => {
+    if (!(r instanceof CSSStyleRule)) return r.cssText;
+    const parts = splitList(r.selectorText);
+    const kept = parts.filter((_, i) => keptParts.get(p).has(i));
+    if (kept.length === parts.length || !r.cssText.startsWith(r.selectorText)) return r.cssText;
+    return kept.map((s) => s.trim()).join(", ") + r.cssText.slice(r.selectorText.length);
+  };
   const parents = new Set();
   for (const p of want) {
     const parts = p.split("/");
@@ -71,7 +87,7 @@
     [...rules].forEach((r, i) => {
       const p = prefix + "/" + i;
       if (want.has(p)) {
-        out += r.cssText;
+        out += textOf(r, p);
         if (r.style) {
           for (const prop of ["animation-name", "animation"]) {
             const v = r.style.getPropertyValue(prop);

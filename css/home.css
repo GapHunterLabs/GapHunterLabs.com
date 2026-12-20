@@ -79,10 +79,10 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 300px) 380px;
-  grid-template-areas: "copy figure card" "svc svc card";
-  gap: 32px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 505px);
+  grid-template-areas: "copy figure";
+  gap: 32px 52px;
+  align-items: center;
   padding: 64px 0 52px;
 }
 /* Background: the module grid of the figures (pipeline/iso), faded towards the edges. */
@@ -394,7 +394,7 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
 
 /* ---- Narrow screens -------------------------------------------------------- */
 @media (max-width: 960px) {
-  .nb-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "figure" "svc" "card"; padding-top: 48px; }
+  .nb-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "figure"; padding-top: 48px; }
   .nb-hero-figure { width: 100%; max-width: 420px; }
   /* One column: the figure follows the copy, below the reach of the SVG grid. The grid becomes a CSS one with the
      desktop module (24 px) and line colour, placed in the figure's own grid area (an absolutely positioned grid item
@@ -416,7 +416,7 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
 @media (max-width: 700px) {
   .wrap { padding: 0 16px 40px; }
   .nb-section { padding: 48px 0; }
-  .nb-hero { padding: 56px 0 40px; }
+  .nb-hero { padding-bottom: 40px; }
   .inv, .tool, .nb-steps li { padding: 20px; }
   .nb-lede { font-size: 15.5px; }
   .tool-facts { grid-template-columns: minmax(0, 1fr); }
@@ -466,7 +466,6 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
 .nb-case-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; }
 .nb-case-head .nb-panel-hero { flex: 1 1 auto; min-width: 0; }
 .nb-case-head .nb-panel-metric { white-space: nowrap; }
-.nb-case-title { margin: 12px 0 0; font: 600 16px/1.3 var(--sans); letter-spacing: -0.015em; color: var(--text); }
 .nb-hero-face { display: grid; flex: none; justify-items: center; gap: 8px; margin: 0; }
 .nb-avatar { display: block; width: var(--face); height: var(--face); border-radius: 50%; object-fit: cover; object-position: 50% 8%;
   border: 2px solid var(--signal); background: var(--surface-2); }
@@ -526,7 +525,6 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
 
 @media (prefers-reduced-motion: reduce) { .nb-svc-tile { transition: none; } }
 @media (min-width: 961px) and (max-width: 1180px) {
-  .nb-hero { grid-template-columns: minmax(0, 1fr) 380px; grid-template-areas: "copy card" "figure card" "svc svc"; }
   .nb-hero-figure { max-width: 360px; }
 }
 @media (max-width: 960px) { .nb-assure { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -633,8 +631,6 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
 
 /* ---- Home cut (2026-11-23): six blocks, no eyebrows, no accent word ------------------------------------------
    Hero: copy and figure only. Services: four tiles with one line each. Proof: three short cases and one quote. */
-.nb-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 505px); grid-template-areas: "copy figure"; align-items: center;
-  column-gap: 52px; }
 @media (min-width: 961px) { .nb-hero .nb-hero-title { max-width: none; font-size: clamp(40px, 4vw, 54px); } }
 .nb-hero .nb-avail { margin-bottom: 4px; }
 .nb-svc-grid-v2 { margin-top: 0; }
@@ -647,7 +643,7 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
   background: linear-gradient(180deg, var(--panel-1), var(--panel-2)); box-shadow: var(--shadow); color: inherit; text-decoration: none; }
 .nb-case-card:hover { border-color: var(--border-strong); }
 .nb-case-metric { font: 700 20px/1.3 var(--sans); color: var(--text); }
-.nb-case-title { font: 400 14px/1.5 var(--sans); color: var(--text-dim); }
+.nb-case-title { margin: 12px 0 0; font: 400 14px/1.5 var(--sans); letter-spacing: -0.015em; color: var(--text-dim); }
 .nb-case-meta { font: 500 14px/1.4 var(--mono); color: var(--text-faint); }
 .nb-quote { grid-column: 1 / -1; margin: 0; padding: 18px 22px; border-left: 3px solid var(--signal); background: var(--surface-2);
   border-radius: var(--radius); }
@@ -665,10 +661,9 @@ a:focus-visible, .btn:focus-visible { outline: none; box-shadow: var(--focus-rin
 .nb-start-sponsor { margin-top: 14px !important; font-size: 14px; }
 .nb-catv3-sub { margin: 0; font: 600 15px/1.3 var(--sans); color: var(--text); }
 @media (max-width: 960px) {
-  .nb-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "figure"; }
   .nb-cases { grid-template-columns: minmax(0, 1fr); }
 }
-@media (min-width: 961px) and (max-width: 1180px) { .nb-hero { grid-template-columns: minmax(0, 1fr) 360px; grid-template-areas: "copy figure"; column-gap: 32px; } }
+@media (min-width: 961px) and (max-width: 1180px) { .nb-hero { grid-template-columns: minmax(0, 1fr) 360px; column-gap: 32px; } }
 
 /* The hero module stands on the page and its grid, with no frame of its own; on phones it sits centred under the
    call to action. */

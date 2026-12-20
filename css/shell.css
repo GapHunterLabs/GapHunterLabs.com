@@ -47,15 +47,6 @@
 
 /* ---- Fase 1: application shell (header + sidebar + main) ----------- */
 
-.app-shell {
-  display: grid;
-  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  grid-template-rows: var(--shell-header-h) 1fr;
-  grid-template-areas:
-    "shell-header shell-header"
-    "shell-sidebar shell-main";
-  min-height: 100vh;
-}
 
 /* El header reusa .topbar ya existente (marca + links externos +
    burger) -- solo se le quita el grid-area por defecto y se lo ubica
@@ -402,7 +393,6 @@
   .app-sidebar { transform: none !important; }
 }
 @media (max-width: 840px) {
-  .app-shell { grid-template-columns: 1fr; grid-template-areas: "shell-header" "shell-main"; }
   /* Bug real reportado 2026-09-12: con bottom:0 + height:auto, un
      elemento position:fixed con top Y bottom fijos se ESTIRA para
      llenar ese hueco (no se ajusta a su contenido) -- el drawer medía
@@ -1245,9 +1235,8 @@ a.sp-person:hover { border-color: var(--signal); }
    the edge on every page, as the evidence thumbnails do in their boxes. */
 .page-figure .iso-figure, .nb-hero-figure .iso-figure { border: 1px solid var(--border); border-radius: var(--radius-lg);
   background: var(--surface-2); }
-/* A 3D render has a transparent background and its own contact shadows: it stands on the page and its grid, with no
-   frame of its own. */
-.page-figure .render-figure, .nb-hero-figure .render-figure { border: 0; border-radius: 0; background: none; }
+/* A hardware figure carries its own base and contact shadow: it stands on the page and its grid, with no frame. */
+.page-figure .iso-hw, .nb-hero-figure .iso-hw { border: 0; border-radius: 0; background: none; }
 @media (max-width: 900px) {
   .gh-page-header.has-figure { grid-template-columns: minmax(0, 1fr); }
   .page-figure { justify-self: start; max-width: 360px; }
@@ -1261,9 +1250,8 @@ a.sp-person:hover { border-color: var(--signal); }
 .ee-case { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 18px; border: 1px solid var(--border);
   border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--panel-1), var(--panel-2)); }
 .ee-thumb { align-self: start; padding: 6px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-2); }
-/* A 3D thumbnail stands on its own pedestal and shadow: no box around it, as with the header figures. */
-.ee-thumb:has(.render-figure) { padding: 0; border: 0; border-radius: 0; background: none; }
-.ee-thumb .render-figure { border: 0; border-radius: 0; background: none; }
+/* A hardware thumbnail stands on its own base and shadow: no box around it, as with the header figures. */
+.ee-thumb:has(.iso-hw) { padding: 0; border: 0; border-radius: 0; background: none; }
 .ee-case-body { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .ee-chips, .ee-case-meta, .ee-row-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .ee-chip { padding: 2px 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-dim); font: 500 12px / 1.5 var(--sans); }

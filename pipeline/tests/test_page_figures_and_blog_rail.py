@@ -36,11 +36,8 @@ class PageFiguresTest(unittest.TestCase):
             with self.subTest(page=rel):
                 self.assertEqual(html.count("<!-- PRERENDER:ISO:%s:START -->" % figure), 1)
                 block = html.split("<!-- PRERENDER:ISO:%s:START -->" % figure)[1].split("<!-- PRERENDER:ISO:%s:END -->" % figure)[0]
-                if F.rendered(figure) is None:
-                    self.assertTrue(block.startswith('<svg class="iso-figure"'))
-                    self.assertIn('id="iso-%s-' % figure, block)
-                else:
-                    self.assertTrue(block.startswith('<img class="iso-figure render-figure"'))
+                self.assertTrue(block.startswith('<svg class="iso-figure iso-hw"'))
+                self.assertIn('id="iso-%s-' % figure, block)
                 # the header carries these classes, in any order and next to page-specific ones (contact-hero, ...)
                 header = re.search(r'<(?:header|section|div) class="([^"]*\bgh-page-header\b[^"]*)"', html)
                 self.assertIsNotNone(header)
