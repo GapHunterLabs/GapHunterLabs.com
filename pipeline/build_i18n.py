@@ -37,6 +37,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_chrome import ES_PATHS, SITE, LANG_START, LANG_END, lang_switch_html, es_path_for  # noqa: E402
+import services_data  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DICT_PATH = ROOT / "pipeline" / "i18n" / "es.json"
@@ -736,6 +737,75 @@ def translate_jsonld_text(text, table):
     return re.sub(r'<script type="application/ld\+json"(?: [^>]*)?>.*?</script>', script_sub, text, flags=re.S)
 
 
+LD_SCRIPT_RE = re.compile(r'(<script type="application/ld\+json"(?: [^>]*)?>)(.*?)(</script>)', re.S)
+SPECULATION_RE = re.compile(r'(<script type="speculationrules">)(.*?)(</script>)', re.S)
+
+
+def localize_speculation(text):
+    """The prefetch rules of a Spanish page match the Spanish URLs ("/es/catalogo/*", not "/catalog/*")."""
+    def script_sub(m):
+        def path_sub(pm):
+            es = ES_PATHS.get(pm.group(2))
+            return pm.group(1) + (es or pm.group(2)) + pm.group(3)
+        body = re.sub(r'("href_matches":\s*")(/[^"*]*)(\*")', path_sub, m.group(2))
+        return m.group(1) + body + m.group(3)
+    return SPECULATION_RE.sub(script_sub, text)
+
+
+def localize_home_jsonld(text, table, services=None):
+    """The WebSite, Organization, OfferCatalog and Person blocks of the Spanish home: Spanish URL, language, names and
+    service pages. The @id values stay: they name the same site, organization and person in both languages."""
+    services = services or services_data.load()
+    home = SITE + "/es/"
+    by_url = {SITE + s["path"]: s for s in services["services"]}
+
+    def spanish(value):
+        key, vals = normalize(value)
+        found = lookup(key, table)
+        if found is None:
+            sys.exit("[build_i18n] ERROR: no Spanish text for the home JSON-LD: %r" % key)
+        return restore(found, vals)
+
+    def offer(node):
+        service = by_url.get(node.get("url"))
+        es = ES_PATHS.get(service["path"]) if service else None
+        if es is None:
+            sys.exit("[build_i18n] ERROR: the home JSON-LD offers a service without a Spanish page: %r"
+                     % node.get("url"))
+        node["name"], node["url"] = service["contactLabel"]["es"], SITE + es
+
+    def script_sub(m):
+        data = json.loads(m.group(2))
+        nodes = data.get("@graph", [data])
+        touched = False
+        for node in nodes:
+            kind = node.get("@type")
+            if kind in ("WebSite", "Organization"):
+                node["url"], node["inLanguage"] = home, "es"
+                if "description" in node:
+                    node["description"] = spanish(node["description"])
+                catalog = node.get("hasOfferCatalog")
+                if catalog:
+                    catalog["url"], catalog["inLanguage"] = home, "es"
+                    catalog["name"] = spanish(catalog["name"])
+                    for item in catalog["itemListElement"]:
+                        offer(item["itemOffered"])
+                touched = True
+            elif kind == "Person":
+                node["url"] = node["url"].replace(SITE + "/#", home + "#")
+                touched = True
+        if not touched:
+            return m.group(0)
+        if "\n" in m.group(2):
+            body = "\n" + json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+            if "\r\n" in m.group(2):
+                body = body.replace("\n", "\r\n")
+        else:
+            body = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+        return m.group(1) + body.replace("</", "<\\/") + m.group(3)
+    return LD_SCRIPT_RE.sub(script_sub, text)
+
+
 def structural(text, en_path, es_path, table):
     text = text.replace('<html lang="en"', '<html lang="es"', 1)
     en_url, es_url = SITE + en_path, SITE + es_path
@@ -752,7 +822,9 @@ def structural(text, en_path, es_path, table):
     text = re.sub(re.escape(LANG_START) + r".*?" + re.escape(LANG_END),
                   lambda _m: lang_switch_html("es", en_path, es_path), text, count=1, flags=re.S)
     text = translate_jsonld_text(text, table)
-    return text
+    if en_path == "/":
+        text = localize_home_jsonld(text, table)
+    return localize_speculation(text)
 
 
 def ensure_sitemap(today):

@@ -48,9 +48,10 @@ class CommercialPagesTest(unittest.TestCase):
                 self.assertEqual(len(offers), len(services))
                 for offer in offers:
                     self.assertEqual(offer["priceSpecification"]["priceCurrency"], "USD")
-                    self.assertTrue(offer["url"].startswith(SITE + ("/es/" if path.startswith("/es/") else "/")))
-                    if path.startswith("/es/"):
-                        self.assertTrue(offer["url"].startswith(SITE + "/es/"), offer["url"])
+                    self.assertNotIn("url", offer)
+                    url = offer["itemOffered"]["url"]
+                    self.assertTrue(url.startswith(SITE + ("/es/" if path.startswith("/es/") else "/")), url)
+                    self.assertEqual(path.startswith("/es/"), url.startswith(SITE + "/es/"), url)
 
 
 class BlogTest(unittest.TestCase):

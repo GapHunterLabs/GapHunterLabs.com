@@ -180,14 +180,32 @@ class PagesTest(unittest.TestCase):
                         self.assertEqual(m.group(1), F.load(name), "stale figure: run the page generator")
 
     def test_figure_ids_are_unique_on_each_page(self):
-        # Only an inline SVG figure carries iso- ids; a page whose figures are all 3D renders has none.
-        for page, names in PAGES.items():
-            inline = [n for n in names if F.rendered(n) is None]
+        for page in PAGES:
             for rel in (page, SPANISH[page]):
                 ids = re.findall(r' id="(iso-[^"]+)"', (ROOT / rel).read_text(encoding="utf-8"))
                 with self.subTest(page=rel):
-                    self.assertEqual(bool(ids), bool(inline), "inline SVG figures: %s" % inline)
+                    self.assertTrue(ids)
                     self.assertEqual(len(ids), len(set(ids)))
+
+
+class NoRasterFiguresTest(unittest.TestCase):
+    """The figures are SVG only: no raster file and no renderer may come back unnoticed."""
+
+    def test_there_are_no_raster_figures_and_no_renderer(self):
+        self.assertEqual([], sorted(p.name for p in (ROOT / "images" / "figures").glob("*")))
+        self.assertEqual([], sorted((ROOT / "pipeline" / "render3d").rglob("*.py")))
+
+    def test_every_figure_of_every_page_is_inline_svg(self):
+        for page, names in PAGES.items():
+            for name in names:
+                with self.subTest(figure=name):
+                    self.assertTrue(F.load(name).startswith("<svg"))
+
+    def test_an_invalid_name_is_refused(self):
+        for bad in (None, "", "../hero", "Hero", "hero.svg"):
+            with self.subTest(name=bad):
+                with self.assertRaises(F.FigureError):
+                    F.load(bad)
 
 
 class BuildTest(unittest.TestCase):
@@ -202,13 +220,14 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("@elchininet/isometric", dev)
         self.assertNotIn("jsdom", dev)
         self.assertFalse((PIPELINE / "iso" / "kit.cjs").exists())
-        for f in [PIPELINE / "iso" / "flat.cjs", PIPELINE / "iso" / "build.cjs"] + sorted((PIPELINE / "iso" / "figures").glob("*.cjs")):
+        kit = [PIPELINE / "iso" / n for n in ("flat.cjs", "build.cjs", "source.cjs")]
+        for f in kit + sorted((PIPELINE / "iso" / "figures").glob("*.cjs")):
             with self.subTest(file=f.name):
                 reqs = re.findall(r"require\('([^']+)'\)", f.read_text(encoding="utf-8"))
                 # a figure may reuse the drawing of a sibling figure (the evidence pages reuse their thumbnails)
                 sibling = [r for r in reqs if re.fullmatch(r"\./[a-z][a-z0-9-]*\.cjs", r) and f.parent.name == "figures"
                            and (f.parent / r[2:]).is_file()]
-                self.assertEqual([r for r in reqs if r not in ("fs", "path", "./flat.cjs", "../flat.cjs")
+                self.assertEqual([r for r in reqs if r not in ("fs", "path", "./flat.cjs", "../flat.cjs", "../source.cjs")
                                   and r not in sibling], [])
 
     @unittest.skipUnless(shutil.which("node"), "needs Node")

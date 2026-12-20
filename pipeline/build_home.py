@@ -175,17 +175,20 @@ def bind_count_pages(data, vscode_total, dry_run=False):
 
 
 def hero_proof_html(data, research, vscode_total):
-    """The hero's proof line, three counts from the data: fixes sent to JetBrains, advisories closed upstream and free
-    tools (free JetBrains plugins plus the VS Code extensions, which are all free). One span per count, so each has a
-    stable translation key."""
+    """The hero's metric bar, three counts from the data: fixes sent to JetBrains, advisories closed upstream and free
+    tools (free JetBrains plugins plus the VS Code extensions, which are all free). One item per count: the number and
+    its label are separate text nodes, so the label has a stable translation key, and the whole item links to the
+    evidence."""
     free = sum(1 for p in data["plugins"] if p.get("pricing") == "FREE") + vscode_total
     prs = research["upstreamPullRequests"]["total"]
     adv = research["advisoriesClosedUpstream"]["count"]
     if min(free, prs, adv) <= 0:
         die("hero proof line: a count is zero (fixes %d, advisories %d, free tools %d)" % (prs, adv, free))
-    return ('<span><a href="/engineering-evidence/jetbrains-platform-tickets/">%d fixes sent to JetBrains.</a></span> '
-            '<span><a href="/engineering-evidence/open-source-security-reports/">%d advisories closed upstream.</a></span> '
-            '<span><a href="/catalog/">%d free tools.</a></span>' % (prs, adv, free))
+    items = (("/engineering-evidence/jetbrains-platform-tickets/", prs, "fixes sent to JetBrains"),
+             ("/engineering-evidence/open-source-security-reports/", adv, "advisories closed upstream"),
+             ("/catalog/", free, "free tools"))
+    return "".join('<li><a href="%s"><strong class="nb-proof-n">%d</strong> <span class="nb-proof-l">%s</span></a></li>'
+                   % item for item in items)
 
 
 # Sponsors: (clave del nivel, titulo del grupo). Platinum/gold/silver llevan logo y enlace; el resto, solo nombre.
