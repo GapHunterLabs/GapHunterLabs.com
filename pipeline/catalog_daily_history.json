@@ -50144,16 +50144,16 @@
       "date": "2026-12-20",
       "plugins": {
         "dev.gaphunter.ansiblecompanion": {
-          "downloads": 469
+          "downloads": 470
         },
         "dev.gaphunter.apachehttpclientreusecompanion": {
-          "downloads": 103
+          "downloads": 104
         },
         "dev.gaphunter.apideprecationheadercompanion": {
           "downloads": 81
         },
         "dev.gaphunter.apisecuritycompanion": {
-          "downloads": 438
+          "downloads": 440
         },
         "dev.gaphunter.asyncselfinvocationcompanion": {
           "downloads": 81
@@ -50192,7 +50192,7 @@
           "downloads": 82
         },
         "dev.gaphunter.circulardependencycompanion": {
-          "downloads": 105
+          "downloads": 106
         },
         "dev.gaphunter.cmakecompanion": {
           "downloads": 161
@@ -50204,7 +50204,7 @@
           "downloads": 111
         },
         "dev.gaphunter.configsecretsfilecompanion": {
-          "downloads": 114
+          "downloads": 115
         },
         "dev.gaphunter.connectionpoolconfigcompanion": {
           "downloads": 71
@@ -50234,7 +50234,7 @@
           "downloads": 134
         },
         "dev.gaphunter.elasticsearchclientreusecompanion": {
-          "downloads": 74
+          "downloads": 75
         },
         "dev.gaphunter.enumordinalpersistencecompanion": {
           "downloads": 65
@@ -50267,7 +50267,7 @@
           "downloads": 79
         },
         "dev.gaphunter.formatconvertercompanion": {
-          "downloads": 155
+          "downloads": 156
         },
         "dev.gaphunter.gcpclientreusecompanion": {
           "downloads": 86
@@ -50279,13 +50279,13 @@
           "downloads": 111
         },
         "dev.gaphunter.gitlabcicompanion": {
-          "downloads": 306
+          "downloads": 307
         },
         "dev.gaphunter.gotimerleakcompanion": {
           "downloads": 104
         },
         "dev.gaphunter.gradletaskgraphcompanion": {
-          "downloads": 100
+          "downloads": 102
         },
         "dev.gaphunter.graphqlcompanion": {
           "downloads": 127
@@ -50348,7 +50348,7 @@
           "downloads": 65
         },
         "dev.gaphunter.jwtwebhooktimingsafecompanion": {
-          "downloads": 86
+          "downloads": 87
         },
         "dev.gaphunter.k6companion": {
           "downloads": 155
@@ -50390,7 +50390,7 @@
           "downloads": 60
         },
         "dev.gaphunter.lucenequeryinjectioncompanion": {
-          "downloads": 59
+          "downloads": 60
         },
         "dev.gaphunter.materialcompanion": {
           "downloads": 72
@@ -50399,13 +50399,13 @@
           "downloads": 139
         },
         "dev.gaphunter.mermaidcompanion": {
-          "downloads": 1955
+          "downloads": 1961
         },
         "dev.gaphunter.micrometertimersamplecompanion": {
           "downloads": 74
         },
         "dev.gaphunter.micronauthttpclientcreatecompanion": {
-          "downloads": 54
+          "downloads": 55
         },
         "dev.gaphunter.mismatchedlockobjectcompanion": {
           "downloads": 54
@@ -50414,10 +50414,10 @@
           "downloads": 61
         },
         "dev.gaphunter.mongoclientreusecompanion": {
-          "downloads": 67
+          "downloads": 68
         },
         "dev.gaphunter.mutablestateleakcompanion": {
-          "downloads": 60
+          "downloads": 61
         },
         "dev.gaphunter.nplusonequerycompanion": {
           "downloads": 124
@@ -50432,7 +50432,7 @@
           "downloads": 62
         },
         "dev.gaphunter.okhttpclientreusecompanion": {
-          "downloads": 65
+          "downloads": 66
         },
         "dev.gaphunter.openapicompanion": {
           "downloads": 361
@@ -50441,13 +50441,13 @@
           "downloads": 69
         },
         "dev.gaphunter.phpcomposerscriptcompanion": {
-          "downloads": 192
+          "downloads": 193
         },
         "dev.gaphunter.phpfileinclusioncompanion": {
-          "downloads": 77
+          "downloads": 79
         },
         "dev.gaphunter.phpfunctioninjectioncompanion": {
-          "downloads": 73
+          "downloads": 75
         },
         "dev.gaphunter.phpopenredirectcompanion": {
           "downloads": 76
@@ -50456,16 +50456,16 @@
           "downloads": 78
         },
         "dev.gaphunter.phpsqlinjectioncompanion": {
-          "downloads": 81
+          "downloads": 83
         },
         "dev.gaphunter.piifieldannotationcompanion": {
-          "downloads": 50
+          "downloads": 51
         },
         "dev.gaphunter.piitostringleakcompanion": {
           "downloads": 56
         },
         "dev.gaphunter.postmanopenapidriftcompanion": {
-          "downloads": 100
+          "downloads": 101
         },
         "dev.gaphunter.prometheusmetricnamingcompanion": {
           "downloads": 158
@@ -50474,7 +50474,7 @@
           "downloads": 62
         },
         "dev.gaphunter.rabbitmqchannelreusecompanion": {
-          "downloads": 70
+          "downloads": 71
         },
         "dev.gaphunter.railsmassassignmentcompanion": {
           "downloads": 76
@@ -50483,7 +50483,7 @@
           "downloads": 58
         },
         "dev.gaphunter.reactnativecompanion": {
-          "downloads": 685
+          "downloads": 688
         },
         "dev.gaphunter.redislockmissingttlcompanion": {
           "downloads": 93
@@ -50513,13 +50513,13 @@
           "downloads": 111
         },
         "dev.gaphunter.rubygemfilegroupcompanion": {
-          "downloads": 99
+          "downloads": 100
         },
         "dev.gaphunter.rubynethttpreusecompanion": {
           "downloads": 71
         },
         "dev.gaphunter.rubyshellinjectioncompanion": {
-          "downloads": 81
+          "downloads": 83
         },
         "dev.gaphunter.rxjavadisposableleakcompanion": {
           "downloads": 72
@@ -50540,7 +50540,7 @@
           "downloads": 156
         },
         "dev.gaphunter.sqlconcatenationcompanion": {
-          "downloads": 196
+          "downloads": 198
         },
         "dev.gaphunter.ssrfallowlistbypasscompanion": {
           "downloads": 55
