@@ -53,8 +53,8 @@ CSS_HERO = """
 
 CSS_HOME = """
   .cols { display:grid; grid-template-columns:minmax(0,1fr) 390px; gap:40px; align-items:center; }
-  .headline { font-size:56px; }
-  .lede { font-size:26px; margin-top:20px; max-width:640px; }
+  .headline { font-size:46px; }
+  .lede { font-size:25px; margin-top:20px; max-width:640px; }
   .evidence { padding:8px 26px; }
   .evidence .row { padding:20px 0; display:grid; gap:10px; }
   .evidence .row + .row { border-top:1px solid #2E2E2E; }
@@ -66,9 +66,9 @@ CSS_HOME = """
 """
 
 CSS_SERVICES = """
-  .headline { font-size:62px; }
-  .table { margin-top:26px; padding:2px 28px; }
-  .table .tr { display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:15px 0; font-size:27px; }
+  .headline { font-size:48px; }
+  .table { margin-top:18px; padding:2px 28px; }
+  .table .tr { display:flex; align-items:baseline; justify-content:space-between; gap:24px; padding:8px 0; font-size:25px; }
   .table .tr + .tr { border-top:1px solid #2E2E2E; }
   .table .nm { color:#EDEDED; font-weight:500; }
   .table .pr { font:600 25px/1 "JetBrains Mono",monospace; color:#FFFFFF; white-space:nowrap; }
@@ -154,6 +154,35 @@ def _from(key, lang="en"):
 
 _LOWEST = min(_S.min_usd(s) for s in _SV["services"])
 
+# The order the home lists the services in.
+SERVICE_ORDER = ("rootcause", "audit", "updates", "depsec", "custom", "springboot")
+_ROW_NAMES = {
+    "rootcause": ("One-day root-cause investigation", "Investigación de causa raíz en un día"),
+    "audit": ("Plugin performance audit", "Auditoría de rendimiento de plugins"),
+    "updates": ("Plugin updates for new IDE versions", "Actualización de plugins para nuevos IDE"),
+    "depsec": ("Dependency and CI/CD security review", "Seguridad de dependencias y CI/CD"),
+    "custom": ("Custom plugins and inspections", "Plugins e inspecciones a medida"),
+    "springboot": ("Spring Boot 4 migration", "Migración a Spring Boot 4"),
+}
+
+
+def _service_rows(lang):
+    """(name, price, delivery) of each service, from its first level; "from" when it has more than one."""
+    by_key = _S.by_key(_SV)
+    rows = []
+    for key in SERVICE_ORDER:
+        tiers = by_key[key]["tiers"]
+        days = tiers[0]["days"]
+        price = "USD %s" % _from(key, lang)
+        if len(tiers) > 1:
+            price = ("from " if lang == "en" else "desde ") + price
+        if lang == "en":
+            delivery = "%d business day%s" % (days, "" if days == 1 else "s")
+        else:
+            delivery = "%d día%s" % (days, " hábil" if days == 1 else "s hábiles")
+        rows.append((_ROW_NAMES[key][lang == "es"], price, delivery))
+    return rows
+
 
 def og_price_texts():
     """Every price or delivery figure these images show, as rendered: the stamp in data/og-prices.json."""
@@ -173,14 +202,14 @@ def og_price_texts():
 # (\n = line break), `lede` one short line of purpose, `badges` keys from og_kit.REG, `note` the footer line.
 PAGES = [
     page("og-image", "home",
-         dict(label="Engineering practice of Joel Díaz", h1="I find the gap.\nI trace the cause.\nI build the fix.",
-              lede="I investigate performance, security and reliability failures in developer tools and open-source software, and I fix them at the root cause.",
+         dict(label="Engineering practice of Joel Díaz", h1="Performance and security\naudits for your internal\ntooling. Zero friction.",
+              lede="Fixed price, written delivery and async by default. For JetBrains plugins, JVM tooling and security reviews of any repository.",
               badges=["static", "perf", "security", "reliability"], gap_label="GAP", fix_label="FIX",
               gap_ref="lsp4ij#1540", gap_text="A UI-thread violation in Red Hat's LSP4IJ",
               fix_ref="commit f38259550e", fix_text="Fixed by the maintainer after the report",
               note="Fixed-scope engagements from USD %s" % _S.usd(_LOWEST)),
-         dict(label="Estudio de ingeniería de Joel Díaz", h1="Encuentro la brecha.\nRastreo la causa.\nConstruyo la corrección.",
-              lede="Investigo fallas de rendimiento, seguridad y fiabilidad en herramientas de desarrollo y código abierto, y las corrijo en su causa raíz.",
+         dict(label="Estudio de ingeniería de Joel Díaz", h1="Auditorías de rendimiento\ny seguridad para tu tooling\ninterno. Cero fricción.",
+              lede="Precio fijo, entrega escrita y trabajo asíncrono. Para plugins de JetBrains, herramientas JVM y seguridad de cualquier repositorio.",
               badges=["static", "perf", "security", "reliability"], gap_label="BRECHA", fix_label="SOLUCIÓN",
               gap_ref="lsp4ij#1540", gap_text="Una violación del hilo de UI en LSP4IJ de Red Hat",
               fix_ref="commit f38259550e", fix_text="Corregido por el mantenedor tras el reporte",
@@ -195,17 +224,11 @@ PAGES = [
               badges=["perf", "security", "reliability"], note="gaphunterlabs.com/es/escritos")),
     page("og-services", "services",
          dict(label="Engineering services", h1="Fixed scope. Published prices.", badges=["jetbrains", "kotlin", "gradle", "actions", "gitlab"],
-              rows=[("Plugin performance audit", "USD %s" % _usd("audit.base"), "%d business days" % _days("audit.base")),
-                    ("Plugin updates for new IDE versions", "from USD %s" % _from("updates"), "%d business days" % _days("updates.minor")),
-                    ("Custom plugins and inspections", "from USD %s" % _from("custom"), "%d business days" % _days("custom.inspections")),
-                    ("Dependency and CI/CD security review", "from USD %s" % _from("depsec"), "%d business days" % _days("depsec.one-repo"))],
+              rows=_service_rows("en"),
               note="Written deliverables · 50% on start, 50% on delivery"),
          dict(label="Servicios de ingeniería", h1="Alcance fijo. Precios publicados.", badges=["jetbrains", "kotlin", "gradle", "actions", "gitlab"],
-              rows=[("Auditoría de rendimiento de plugins", "USD %s" % _usd("audit.base", "es"), "%d días hábiles" % _days("audit.base")),
-                    ("Actualización de plugins para nuevos IDE", "desde USD %s" % _from("updates", "es"), "%d días hábiles" % _days("updates.minor")),
-                    ("Plugins e inspecciones a medida", "desde USD %s" % _from("custom", "es"), "%d días hábiles" % _days("custom.inspections")),
-                    ("Seguridad de dependencias y CI/CD", "desde USD %s" % _from("depsec", "es"), "%d días hábiles" % _days("depsec.one-repo"))],
-              note="Entregables por escrito · 50% al iniciar, 50% al entregar")),
+              rows=_service_rows("es"),
+              note="Entregas por escrito · 50% al empezar, 50% al entregar")),
     page("og-root-cause-investigation", "hero",
          dict(label="One-day investigation", h1="One problem. One day.\nThe cause in writing.",
               lede="I reproduce the failure, trace it to its root cause and send you a written report with the evidence.",
@@ -284,10 +307,10 @@ PAGES = [
               badges=["static", "perf", "security"], note="Ingeniería y evidencia")),
     page("og-evidence-jetbrains-tickets", "hero",
          dict(label="JetBrains Platform tickets", h1="Root-cause reports in the\nIntelliJ Platform",
-              lede="Bugs I filed in JetBrains' YouTrack after my catalog check found them in IntelliJ's source, plus my root-cause analysis on existing tickets.",
+              lede="Six bugs I filed in JetBrains' YouTrack: four found by my code checks and scans, two by measuring the Settings pages. Plus analysis on existing tickets.",
               badges=["idea", "platform"], note="Engineering & Evidence"),
          dict(label="Tickets de JetBrains Platform", h1="Reportes de causa raíz en\nIntelliJ Platform",
-              lede="Errores que reporté en el YouTrack de JetBrains tras hallarlos mi control del catálogo en el código de IntelliJ, y mi análisis de causa raíz en tickets existentes.",
+              lede="Seis errores que reporté en el YouTrack de JetBrains: cuatro hallados con mis comprobaciones de código y dos midiendo Settings. Además, análisis en tickets existentes.",
               badges=["idea", "platform"], note="Ingeniería y evidencia")),
     page("og-evidence-security-reports", "hero",
          dict(label="Open-source security reports", h1="Vulnerable dependencies,\nfixed by maintainers",
