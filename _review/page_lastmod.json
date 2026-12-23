@@ -744,8 +744,8 @@
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/contact/": {
-  "fingerprint": "2fecc378b21e22ce2443",
-  "lastmod": "2026-11-08"
+  "fingerprint": "8b467a35efb25b2de13f",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/custom-plugins-inspections/": {
   "fingerprint": "0f0e80a993f6b65bbd66",
@@ -784,8 +784,8 @@
   "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/auditoria-de-rendimiento/": {
-  "fingerprint": "596dc4706e9d0d000969",
-  "lastmod": "2026-12-17"
+  "fingerprint": "98f4b2bc322409c466f9",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/es/catalogo/": {
   "fingerprint": "8f672644cdedb357c2c3",
@@ -1528,8 +1528,8 @@
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/contacto/": {
-  "fingerprint": "07515655021c5af9bd57",
-  "lastmod": "2026-11-08"
+  "fingerprint": "84f174fd7c9a472e0d6e",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/es/escritos/": {
   "fingerprint": "dfcc8965a81d2f1f0637",
@@ -1548,12 +1548,12 @@
   "lastmod": "2026-11-29"
  },
  "https://gaphunterlabs.com/es/eula/": {
-  "fingerprint": "dbe76a95ea51cae5a6cd",
-  "lastmod": "2026-12-17"
+  "fingerprint": "f6bbf061a81abb7db597",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/es/ghl-jail/": {
-  "fingerprint": "76f74bfe6c54fa3154a5",
-  "lastmod": "2026-10-29"
+  "fingerprint": "0525234cec5989f18192",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/es/ingenieria-y-evidencia/": {
   "fingerprint": "0991aa8ba286e498c8cf",
@@ -1580,8 +1580,8 @@
   "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/metodologia/": {
-  "fingerprint": "7cc414eabe26adfdbacf",
-  "lastmod": "2026-12-17"
+  "fingerprint": "c8f11570ff92a4fde668",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/es/migracion-a-spring-boot-4/": {
   "fingerprint": "d3b6a2c678d29f83f122",
@@ -1596,8 +1596,8 @@
   "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/es/privacidad/": {
-  "fingerprint": "a0d9bf70280fb7546ae5",
-  "lastmod": "2026-11-03"
+  "fingerprint": "9b21dca52a83d45958f8",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/es/revision-de-seguridad-de-dependencias/": {
   "fingerprint": "5f4431deff7500b50e99",
@@ -1608,40 +1608,40 @@
   "lastmod": "2026-12-09"
  },
  "https://gaphunterlabs.com/es/seguridad/": {
-  "fingerprint": "a326509712725fd398cc",
-  "lastmod": "2026-10-29"
+  "fingerprint": "14d1fb6ddc6cf8772c6c",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/es/servicios/": {
-  "fingerprint": "69f55d28ce27734fdbaa",
-  "lastmod": "2026-12-17"
+  "fingerprint": "3f64d17b8b6744e04bdf",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/es/terminos/": {
-  "fingerprint": "c79e0c6345dc97b93e00",
-  "lastmod": "2026-10-29"
+  "fingerprint": "757d2ba9876866b35ecd",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/eula/": {
-  "fingerprint": "5656b4a33555d842d0ab",
-  "lastmod": "2026-12-17"
+  "fingerprint": "6e7ce19be2e883217707",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/ghl-jail/": {
-  "fingerprint": "1972a8945292caf212b1",
-  "lastmod": "2026-10-29"
+  "fingerprint": "3453a340887c71ad12cb",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/methodology/": {
-  "fingerprint": "768e11c237aafe344b71",
-  "lastmod": "2026-12-17"
+  "fingerprint": "42777d06431d8f4e21e4",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/plugin-performance-audit/": {
-  "fingerprint": "1aa2e7a257c8f530abc5",
-  "lastmod": "2026-12-17"
+  "fingerprint": "107dc2ca75621591bb90",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/plugin-updates/": {
   "fingerprint": "43177673a97b3ef9883f",
   "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/privacy/": {
-  "fingerprint": "76172cd8447a0b7603bf",
-  "lastmod": "2026-11-03"
+  "fingerprint": "fe4bbb6dab9005a8ba1a",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/root-cause-investigation/": {
   "fingerprint": "3f39b0bd961971a19aa1",
@@ -1652,12 +1652,12 @@
   "lastmod": "2026-12-09"
  },
  "https://gaphunterlabs.com/security/": {
-  "fingerprint": "4210152e3712b75a474a",
-  "lastmod": "2026-10-29"
+  "fingerprint": "780b5c0714bcdd316547",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/services/": {
-  "fingerprint": "45b8d51ce4dbc0e1d6af",
-  "lastmod": "2026-12-17"
+  "fingerprint": "f6ed0eb40361e812118e",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/sponsors/": {
   "fingerprint": "9a2c453a21dfc7a7a60b",
@@ -1668,8 +1668,8 @@
   "lastmod": "2026-12-17"
  },
  "https://gaphunterlabs.com/terms/": {
-  "fingerprint": "94d311d8c8c024a07260",
-  "lastmod": "2026-10-29"
+  "fingerprint": "b17fee807f480f9d7385",
+  "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/writing/": {
   "fingerprint": "02a67c05be319a270798",

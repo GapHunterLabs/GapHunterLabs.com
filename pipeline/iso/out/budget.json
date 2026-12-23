@@ -12,8 +12,8 @@
    "problems": []
   },
   "contact": {
-   "bytes": 8995,
-   "nodes": 95,
+   "bytes": 6398,
+   "nodes": 74,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
@@ -40,8 +40,8 @@
    "problems": []
   },
   "evidence-reports": {
-   "bytes": 10300,
-   "nodes": 105,
+   "bytes": 7981,
+   "nodes": 85,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
@@ -75,8 +75,8 @@
    "problems": []
   },
   "hero": {
-   "bytes": 23243,
-   "nodes": 206,
+   "bytes": 25006,
+   "nodes": 219,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
@@ -124,15 +124,15 @@
    "problems": []
   },
   "security": {
-   "bytes": 6205,
-   "nodes": 69,
+   "bytes": 7138,
+   "nodes": 79,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
   },
   "services": {
-   "bytes": 13851,
-   "nodes": 138,
+   "bytes": 11498,
+   "nodes": 118,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []
@@ -159,8 +159,8 @@
    "problems": []
   },
   "thumb-security": {
-   "bytes": 4814,
-   "nodes": 51,
+   "bytes": 5991,
+   "nodes": 63,
    "blurFilters": 0,
    "turquoise": 0,
    "problems": []

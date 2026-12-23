@@ -27,26 +27,26 @@
 <link rel="preload" href="/fonts/JetBrainsMono-Latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://gc.zgo.at">
 <link rel="preconnect" href="https://gaphunterlabs.goatcounter.com">
-<title>Plugin performance audit &mdash; Gap Hunter Labs</title>
+<title>Plugin performance audit | Gap Hunter Labs</title>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gap Hunter Labs">
 <meta property="og:url" content="https://gaphunterlabs.com/plugin-performance-audit/">
-<meta property="og:title" content="Plugin performance audit — Gap Hunter Labs">
+<meta property="og:title" content="Plugin performance audit | Gap Hunter Labs">
 <meta property="og:description" content="I audit IntelliJ Platform plugins for performance at a fixed price: UI freezes, typing lag and high CPU, reproduced, measured and patched.">
 <meta property="og:image" content="https://gaphunterlabs.com/og-audit.png?v=8">
 <meta property="og:image:secure_url" content="https://gaphunterlabs.com/og-audit.png?v=8">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Plugin performance audit, USD 10,500 fixed — Gap Hunter Labs">
+<meta property="og:image:alt" content="Plugin performance audit, USD 10,500 fixed | Gap Hunter Labs">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@GapHunterLabs">
-<meta name="twitter:title" content="Plugin performance audit — Gap Hunter Labs">
+<meta name="twitter:title" content="Plugin performance audit | Gap Hunter Labs">
 <meta name="twitter:description" content="I audit IntelliJ Platform plugins for performance at a fixed price: UI freezes, typing lag and high CPU, reproduced, measured and patched.">
 <meta name="twitter:image" content="https://gaphunterlabs.com/og-audit.png?v=8">
-<meta name="twitter:image:alt" content="Plugin performance audit, USD 10,500 fixed — Gap Hunter Labs">
+<meta name="twitter:image:alt" content="Plugin performance audit, USD 10,500 fixed | Gap Hunter Labs">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you diagnose a performance bottleneck in an IntelliJ IDEA plugin?","acceptedAnswer":{"@type":"Answer","text":"I reproduce the plugin in a clean IDE for each version it supports, with freeze detection on and thread dumps captured on every freeze, then measure the time spent on the UI thread when settings pages, actions and tool windows open, cold and warm. In the code review I look for the freeze patterns behind most reports in the JetBrains tracker: blocking read actions in background tasks without cancellation, file or network access on the UI thread, and waits on other threads while holding the read lock. I trace every finding to the exact code that caused it. I report what I find; I cannot prove that no other freeze exists."}},{"@type":"Question","name":"How do you prove a performance fix actually works?","acceptedAnswer":{"@type":"Answer","text":"Each patch I propose comes with a before and after measurement of the same action on the same IDE version, so the improvement is a number you can check, not a claim. I deliver patches as a pull request or a diff with tests where the fix allows them. It is the same method I used on freezes in IntelliJ's own code, which I reported to JetBrains with a root cause and a measurement."}}]}</script>
 <link rel="stylesheet" href="/css/theme.css?v=91f8ca17">
 <link rel="stylesheet" href="/css/base.css?v=f5309b4e">

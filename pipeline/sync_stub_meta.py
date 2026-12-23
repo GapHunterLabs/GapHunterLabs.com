@@ -36,7 +36,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 from site_config import SITE_URL, OG_VERSION  # noqa: E402
 SITE = SITE_URL
 OG_IMAGE = "%s/og-image.png?v=%s" % (SITE, OG_VERSION)
-OG_ALT = "Gap Hunter Labs — performance, security and reliability engineering"
+OG_ALT = "Gap Hunter Labs: performance, security and reliability engineering"
 
 STUBS = (
     ("catalog.html", "catalog/index.html", "/catalog/"),
