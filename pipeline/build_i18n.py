@@ -194,7 +194,8 @@ PATTERNS = (
     (re.compile(r"^(.+): IntelliJ plugin by Gap Hunter Labs$"), r"\1: plugin para IntelliJ de Gap Hunter Labs"),
     (re.compile(r"^(.+): VS Code extension by Gap Hunter Labs$"), r"\1: extensión para VS Code de Gap Hunter Labs"),
     (re.compile(r"^(.+): Atlassian Marketplace app by Gap Hunter Labs$"), r"\1: app de Atlassian Marketplace de Gap Hunter Labs"),
-    (re.compile(r"^(.+) — Gap Hunter Labs$"), r"\1 — Gap Hunter Labs"),   # other pages' social titles, unchanged
+    # No pattern for "<title> | Gap Hunter Labs" (nor for the old em dash form of it): a generic one would pass
+    # any English title as translated, so every page title has its own es.json entry and --strict fails without it.
     (re.compile(r"^(.+): (.+) for IntelliJ$"), r"\1: \2 para IntelliJ"),
     (re.compile(r"^(.+) for IntelliJ$"), r"\1 para IntelliJ"),
     (re.compile(r"^(.+) in action$"), r"\1 en acción"),
@@ -601,7 +602,7 @@ def sync_social_titles(out, src):
         return _html.unescape(s).replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"')
 
     def sub(m):
-        # only a card that repeats the English <title> (a short card like "Name — Gap Hunter Labs" is the same in
+        # only a card that repeats the English <title> (a short card like "Name | Gap Hunter Labs" is the same in
         # both languages on purpose)
         if plain(m.group(2)) == plain(en_title):
             return m.group(1) + html_escape_attr(es_title) + m.group(3)
