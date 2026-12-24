@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23 11:57:03 UTC",
+  "generatedAt": "2026-12-24 02:11:54 UTC",
   "totalPlugins": 147,
   "totalDownloads": 18960,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-17",
-      "totalDownloads": 18721
-    },
     {
       "date": "2026-12-18",
       "totalDownloads": 18659
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-23",
       "totalDownloads": 18960
+    },
+    {
+      "date": "2026-12-24",
+      "totalDownloads": 18960
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-23",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 16
-    },
-    {
-      "date": "2026-12-23",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 3
-    },
-    {
-      "date": "2026-12-23",
-      "type": "growth",
-      "name": "Nginx Companion",
-      "niche": "Nginx Config",
-      "delta": 2
-    },
-    {
-      "date": "2026-12-23",
-      "type": "growth",
-      "name": "Interprocedural Resource Leak Companion",
-      "niche": "Resource Leak Detection",
-      "delta": 2
-    },
-    {
-      "date": "2026-12-23",
-      "type": "growth",
-      "name": "Ansible Companion",
-      "niche": "Ansible / DevOps",
-      "delta": 2
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
