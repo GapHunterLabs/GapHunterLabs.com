@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24 12:01:44 UTC",
+  "generatedAt": "2026-12-25 02:05:30 UTC",
   "totalPlugins": 147,
   "totalDownloads": 19037,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-18",
-      "totalDownloads": 18659
-    },
     {
       "date": "2026-12-19",
       "totalDownloads": 18685
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-24",
       "totalDownloads": 19037
+    },
+    {
+      "date": "2026-12-25",
+      "totalDownloads": 19037
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-24",
-      "type": "growth",
-      "name": "API Security Companion",
-      "niche": "API Security",
-      "delta": 21
-    },
-    {
-      "date": "2026-12-24",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 7
-    },
-    {
-      "date": "2026-12-24",
-      "type": "growth",
-      "name": "Import Cost Companion",
-      "niche": "JS/TS Tooling",
-      "delta": 4
-    },
-    {
-      "date": "2026-12-24",
-      "type": "growth",
-      "name": "Dependency Vulnerability Companion",
-      "niche": "Dependency / SCA Security",
-      "delta": 4
-    },
-    {
-      "date": "2026-12-24",
-      "type": "growth",
-      "name": "Terraform IAM Wildcard Companion",
-      "niche": "IAM / Cloud Security",
-      "delta": 2
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
