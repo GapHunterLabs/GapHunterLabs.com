@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25 11:52:59 UTC",
+  "generatedAt": "2026-12-26 01:59:43 UTC",
   "totalPlugins": 147,
   "totalDownloads": 19133,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-19",
-      "totalDownloads": 18685
-    },
     {
       "date": "2026-12-20",
       "totalDownloads": 18726
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-25",
       "totalDownloads": 19133
+    },
+    {
+      "date": "2026-12-26",
+      "totalDownloads": 19133
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-25",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 10
-    },
-    {
-      "date": "2026-12-25",
-      "type": "growth",
-      "name": "API Security Companion",
-      "niche": "API Security",
-      "delta": 4
-    },
-    {
-      "date": "2026-12-25",
-      "type": "growth",
-      "name": "PII via toString() Leak Companion",
-      "niche": "PII / Compliance",
-      "delta": 2
-    },
-    {
-      "date": "2026-12-25",
-      "type": "growth",
-      "name": "PII Field Annotation Companion",
-      "niche": "PII / Compliance",
-      "delta": 2
-    },
-    {
-      "date": "2026-12-25",
-      "type": "growth",
-      "name": "Format Converter Companion",
-      "niche": "Data Format Conversion",
-      "delta": 2
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
