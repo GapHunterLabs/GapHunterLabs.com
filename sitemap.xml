@@ -1041,12 +1041,12 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/json-schema-companion/</loc>
-    <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
     <loc>https://gaphunterlabs.com/catalog/unused-npm-script-companion/</loc>
     <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/catalog/json-schema-companion/</loc>
+    <lastmod>2026-11-30</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/aws-sdk-client-reuse-companion/</loc>
@@ -1177,16 +1177,16 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/circular-dependency-companion/</loc>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/apache-httpclient-reuse-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/change-case-companion/</loc>
     <lastmod>2026-11-30</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/circular-dependency-companion/</loc>
-    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/go-timer-leak-companion/</loc>
@@ -1233,15 +1233,15 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/npm-peer-dependency-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/k8s-label-selector-exposure-companion/</loc>
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/kafka-premature-offset-commit-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/npm-peer-dependency-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
@@ -1373,6 +1373,10 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
+    <loc>https://gaphunterlabs.com/catalog/rxjava-disposable-leak-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
+  </url>
+  <url>
     <loc>https://gaphunterlabs.com/catalog/deadlock-lock-order-companion/</loc>
     <lastmod>2026-11-30</lastmod>
   </url>
@@ -1385,20 +1389,16 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/rxjava-disposable-leak-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
     <loc>https://gaphunterlabs.com/catalog/exception-escape-chain-companion/</loc>
-    <lastmod>2026-11-26</lastmod>
-  </url>
-  <url>
-    <loc>https://gaphunterlabs.com/catalog/connection-pool-config-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/material-companion/</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://gaphunterlabs.com/catalog/connection-pool-config-companion/</loc>
+    <lastmod>2026-11-26</lastmod>
   </url>
   <url>
     <loc>https://gaphunterlabs.com/catalog/mongo-client-reuse-companion/</loc>
@@ -1453,11 +1453,11 @@
     <lastmod>2026-12-19</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/retry-backoff-jitter-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/unsafe-deserialization-sink-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://gaphunterlabs.com/catalog/unsafe-deserialization-sink-companion/</loc>
+    <loc>https://gaphunterlabs.com/catalog/retry-backoff-jitter-companion/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
