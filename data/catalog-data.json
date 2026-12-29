@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28 13:47:15 UTC",
+  "generatedAt": "2026-12-29 04:07:54 UTC",
   "totalPlugins": 147,
   "totalDownloads": 19355,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-22",
-      "totalDownloads": 18908
-    },
     {
       "date": "2026-12-23",
       "totalDownloads": 18960
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-28",
       "totalDownloads": 19355
+    },
+    {
+      "date": "2026-12-29",
+      "totalDownloads": 19355
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-28",
-      "type": "growth",
-      "name": "Ansible Companion",
-      "niche": "Ansible / DevOps",
-      "delta": 4
-    },
-    {
-      "date": "2026-12-28",
-      "type": "growth",
-      "name": "NPM Peer Dependency Companion",
-      "niche": "Node.js / npm Tooling",
-      "delta": 3
-    },
-    {
-      "date": "2026-12-28",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 3
-    },
-    {
-      "date": "2026-12-28",
-      "type": "growth",
-      "name": "XSD Companion",
-      "niche": "XSD/WSDL Tooling",
-      "delta": 2
-    },
-    {
-      "date": "2026-12-28",
-      "type": "growth",
-      "name": "SQL String Concatenation Companion",
-      "niche": "SQL Injection Detection",
-      "delta": 2
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
