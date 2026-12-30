@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29 13:13:08 UTC",
+  "generatedAt": "2026-12-30 02:24:22 UTC",
   "totalPlugins": 147,
   "totalDownloads": 19451,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-23",
-      "totalDownloads": 18960
-    },
     {
       "date": "2026-12-24",
       "totalDownloads": 19037
@@ -34,45 +30,13 @@
     {
       "date": "2026-12-29",
       "totalDownloads": 19451
+    },
+    {
+      "date": "2026-12-30",
+      "totalDownloads": 19451
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2026-12-29",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 27
-    },
-    {
-      "date": "2026-12-29",
-      "type": "growth",
-      "name": "Ansible Companion",
-      "niche": "Ansible / DevOps",
-      "delta": 14
-    },
-    {
-      "date": "2026-12-29",
-      "type": "growth",
-      "name": "OpenAPI Companion",
-      "niche": "OpenAPI/Swagger Tooling",
-      "delta": 11
-    },
-    {
-      "date": "2026-12-29",
-      "type": "growth",
-      "name": "Firestore Companion",
-      "niche": "Firestore / Database",
-      "delta": 4
-    },
-    {
-      "date": "2026-12-29",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 3
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
