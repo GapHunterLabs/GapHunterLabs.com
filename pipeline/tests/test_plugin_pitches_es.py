@@ -83,10 +83,10 @@ class SpanishPagesTest(unittest.TestCase):
     def test_spanish_plugin_page_reads_in_spanish(self):
         page = (ROOT / "es" / "catalogo" / "ansible-companion" / "index.html").read_text(encoding="utf-8")
         es = STORED["jetbrains:ansible-companion"]["es"]
-        self.assertIn("Cifra y descifra Ansible Vault", page)
-        self.assertNotIn("Encrypt and decrypt Ansible Vault", page)
-        self.assertIn('<meta name="description" content="Cifra y descifra', page)
-        self.assertTrue(es.startswith("**Cifra"))
+        self.assertIn("Nueve comprobaciones de seguridad gratis para YAML de Ansible", page)
+        self.assertNotIn("Nine free safety checks", page)
+        self.assertIn('<meta name="description" content="Nueve comprobaciones de seguridad gratis', page)
+        self.assertTrue(es.startswith("**Nueve comprobaciones"))
 
 
 if __name__ == "__main__":

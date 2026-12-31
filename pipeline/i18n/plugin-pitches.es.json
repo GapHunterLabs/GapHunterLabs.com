@@ -4,8 +4,8 @@
   "es": "Encuentra estados de un workflow de Jira sin salida, incluidos ciclos cerrados que nunca llegan a Done."
  },
  "jetbrains:ansible-companion": {
-  "en": "**Encrypt and decrypt Ansible Vault (1.1/AES256 format) directly in the editor**, without depending on `ansible-vault` being installed.",
-  "es": "**Cifra y descifra Ansible Vault (formato 1.1/AES256) directamente en el editor**, sin depender de que `ansible-vault` esté instalado."
+  "en": "**Nine free safety checks for Ansible YAML**, with no `ansible-lint` or `ansible-core` binary required. Pro adds quick fixes for six of the nine, a project safety report, a baseline and the ansible-core 2.20 migration check. Ansible Vault works in the editor without `ansible-vault`.",
+  "es": "**Nueve comprobaciones de seguridad gratis para YAML de Ansible**, sin necesitar los binarios `ansible-lint` ni `ansible-core`. Pro agrega arreglos rápidos para seis de las nueve, un informe de seguridad del proyecto, una línea base y la comprobación de migración a ansible-core 2.20. Ansible Vault funciona en el editor sin `ansible-vault`."
  },
  "jetbrains:apache-httpclient-reuse-companion": {
   "en": "Warning icon on a `HttpClients.createDefault()`, `HttpClients.createSystem()`, or `HttpClients.custom().build()` construction (Apache HttpClient, both the 4.x `org.apache.http` and 5.x `org.apache.hc.client5.http` packages use `HttpClients` as the factory class) written inside a regular method body: Apache's own javadoc annotates `CloseableHttpClient` `@Contract(threading = ThreadingBehavior.SAFE",

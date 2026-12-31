@@ -4,12 +4,12 @@
   "lastmod": "2026-12-19"
  },
  "https://gaphunterlabs.com/catalog/": {
-  "fingerprint": "4b6b4a45696794f26b98",
-  "lastmod": "2026-12-20"
+  "fingerprint": "52dc8f98d254ac956d5d",
+  "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/catalog/ansible-companion/": {
-  "fingerprint": "166beb280681ec58e3f4",
-  "lastmod": "2026-11-30"
+  "fingerprint": "90cb8085dbb4059fdd75",
+  "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/catalog/apache-httpclient-reuse-companion/": {
   "fingerprint": "d35275fbd80f5108264b",
@@ -412,8 +412,8 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/paid/": {
-  "fingerprint": "e45f4eab56580f1a4504",
-  "lastmod": "2026-12-20"
+  "fingerprint": "8ad55b05a238a9ff53bf",
+  "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/catalog/php-composer-script-companion/": {
   "fingerprint": "d9d63b10495c19e73b4f",
@@ -788,12 +788,12 @@
   "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/es/catalogo/": {
-  "fingerprint": "8f672644cdedb357c2c3",
-  "lastmod": "2026-12-20"
+  "fingerprint": "865b8d3170d9a69eeb93",
+  "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/es/catalogo/ansible-companion/": {
-  "fingerprint": "39a3c312a1642941384b",
-  "lastmod": "2026-11-30"
+  "fingerprint": "cd6fb14a784cf659e726",
+  "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/es/catalogo/apache-httpclient-reuse-companion/": {
   "fingerprint": "38065f8c40eb81af55ed",
@@ -896,8 +896,8 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/de-pago/": {
-  "fingerprint": "5ebfc40d9a50037b0dd1",
-  "lastmod": "2026-12-20"
+  "fingerprint": "156fa646432ea3ea4ea5",
+  "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/es/catalogo/deadlock-lock-order-companion/": {
   "fingerprint": "92f0f86116ece379902a",

@@ -5,8 +5,8 @@
     "ansible-companion": {
       "xmlId": "dev.gaphunter.ansiblecompanion",
       "name": "Ansible Companion",
-      "pitch": "IntelliJ/PyCharm plugin. **Encrypt and decrypt Ansible Vault (1.1/AES256 format) directly in the editor**, without depending on `ansible-vault` being installed.",
-      "why": "Encrypting or decrypting an Ansible Vault value usually means leaving the IDE for the `ansible-vault` CLI, which also has to be installed on the machine. Vault encrypt and decrypt is one of the Ansible features developers value most inside the IDE, and it can be built without an external language server. This plugin does it in the editor, in the Vault 1.1/AES256 format.",
+      "pitch": "IntelliJ/PyCharm plugin. **Nine free safety checks for Ansible YAML**, with no `ansible-lint` or `ansible-core` binary required. Pro adds quick fixes for six of the nine, a project safety report, a baseline and the ansible-core 2.20 migration check. Ansible Vault works in the editor without `ansible-vault`.",
+      "why": "Safety checks for Ansible, such as a password argument without `no_log` (CVE-2021-20191) or a shell pipe without `pipefail`, usually run in `ansible-lint`, which installs `ansible-core` and doesn't install on Windows outside WSL. This plugin runs nine safety checks in the editor, free and without either binary. Pro adds quick fixes for six of them, a project safety report in Markdown and SARIF, and a baseline. Ansible Vault encrypt and decrypt works in the editor too, without `ansible-vault`.",
       "niche": "Ansible / DevOps",
       "githubUrl": "https://github.com/GapHunterLabs/ansible-companion",
       "firstPublished": "2026-08-27"
