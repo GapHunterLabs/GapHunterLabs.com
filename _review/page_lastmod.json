@@ -4,7 +4,7 @@
   "lastmod": "2026-12-19"
  },
  "https://gaphunterlabs.com/catalog/": {
-  "fingerprint": "52dc8f98d254ac956d5d",
+  "fingerprint": "142033fd9825df388d40",
   "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/catalog/ansible-companion/": {
@@ -404,15 +404,15 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/openapi-companion/": {
-  "fingerprint": "8eba3accaf88d5747c6e",
-  "lastmod": "2026-11-30"
+  "fingerprint": "5e66d0e5bf7098f9601f",
+  "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/catalog/otel-span-naming-companion/": {
   "fingerprint": "8e2c0e990bc454396cd6",
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/paid/": {
-  "fingerprint": "8ad55b05a238a9ff53bf",
+  "fingerprint": "4f8b9e22f118e4483caa",
   "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/catalog/php-composer-script-companion/": {
@@ -788,7 +788,7 @@
   "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/es/catalogo/": {
-  "fingerprint": "865b8d3170d9a69eeb93",
+  "fingerprint": "3e976254ed2d6bebcd82",
   "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/es/catalogo/ansible-companion/": {
@@ -896,7 +896,7 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/de-pago/": {
-  "fingerprint": "156fa646432ea3ea4ea5",
+  "fingerprint": "027a1b9518a6771f7145",
   "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/es/catalogo/deadlock-lock-order-companion/": {
@@ -1192,8 +1192,8 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/openapi-companion/": {
-  "fingerprint": "bb4ff8d4196da8e83eca",
-  "lastmod": "2026-11-30"
+  "fingerprint": "7cc5f33edcc194ed4dcb",
+  "lastmod": "2026-12-31"
  },
  "https://gaphunterlabs.com/es/catalogo/otel-span-naming-companion/": {
   "fingerprint": "44f5463f2284e222414c",

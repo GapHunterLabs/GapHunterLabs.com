@@ -153,8 +153,8 @@
     {
       "xmlId": "dev.gaphunter.openapicompanion",
       "name": "OpenAPI Companion",
-      "pitch": "IntelliJ-family plugin. Reliable go-to-definition (Ctrl+Click / Ctrl+B) for `$ref` values in OpenAPI/Swagger specs written in JSON or YAML, resolved entirely against local files, plus a warning on any `$ref` that doesn't actually resolve.",
-      "why": "In an OpenAPI spec split across files, `$ref` is how paths, schemas and responses point at each other, and resolving external references reliably on large specs, without slowing the IDE, is the hard part. A broken `$ref` usually surfaces only when code generation or the docs build fails. This plugin adds Ctrl+Click / Ctrl+B go-to-definition for `$ref` values in JSON or YAML specs, resolved entirely against local files, and warns on any `$ref` that doesn't resolve.",
+      "pitch": "IntelliJ-family plugin. **Checks OpenAPI and Swagger specs while you write them**, in JSON and YAML. It flags a `$ref` that doesn't resolve, an example that contradicts its schema and a component that nothing in the project uses. Quick fixes change a `$ref` to the path its version uses, create the component it's missing or delete the unused one. Ctrl+Click follows a `$ref` across files.",
+      "why": "In an OpenAPI spec split across files, `$ref` is how paths, schemas and responses point at each other. A broken `$ref`, or an example that no longer matches its schema, usually surfaces late: when code generation, the docs build or an API consumer fails. This plugin shows both in the editor, checked against the files of your project, with no linter CLI to install and no network calls. It also grays out the components nothing uses. Alt+Enter offers the fix when there is one, and a component is added or deleted only if the rest of the spec stays the same.",
       "niche": "OpenAPI/Swagger Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/openapi-companion",
       "firstPublished": "2026-08-31",
