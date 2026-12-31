@@ -5,9 +5,9 @@
   "es": "Encuentra estados sin salida en un workflow de Jira, incluidos ciclos que nunca llegan a Done."
  },
  "jetbrains:ansible-companion": {
-  "src": "fb43bc573f",
-  "en": "Encrypt and decrypt Ansible Vault (1.1/AES256) in the editor, without installing ansible-vault.",
-  "es": "Cifra y descifra Ansible Vault (1.1/AES256) en el editor, sin instalar ansible-vault."
+  "src": "1a37ad38d4",
+  "en": "Nine free safety checks for Ansible YAML, plus Vault in the editor, without installing Ansible.",
+  "es": "Nueve comprobaciones de seguridad gratis para Ansible, más Vault en el editor, sin instalar Ansible."
  },
  "jetbrains:apache-httpclient-reuse-companion": {
   "src": "37439b6392",
