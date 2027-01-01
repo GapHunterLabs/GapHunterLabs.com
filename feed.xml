@@ -101,7 +101,7 @@
 <guid isPermaLink="true">https://gaphunterlabs.com/catalog/dependency-vulnerability-companion/</guid>
 <pubDate>Thu, 10 Sep 2026 00:00:00 +0000</pubDate>
 <category>JetBrains plugin · Security</category>
-<description>IntelliJ-family plugin. Flags known-vulnerable dependency versions directly in pom.xml, build.gradle(.kts), package.json, and requirements.txt, matched against a vulnerability database bundled inside the plugin — zero account, zero token, zero network call, ever.</description>
+<description>Flags known-vulnerable dependency versions in pom.xml, build.gradle(.kts), package.json and requirements.txt. Each warning names the CVE or advisory id, its severity and, when one is published, the version to upgrade to, and a Dependency Graph tab colors each dependency by severity. The database is bundled in the plugin: no account, no token, no network call.</description>
 </item>
 <item>
 <title>Circular Dependency Companion</title>

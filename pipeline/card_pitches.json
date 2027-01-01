@@ -130,9 +130,9 @@
   "es": "Marca ciclos en el orden de bloqueos de una clase Java antes de que haya un deadlock."
  },
  "jetbrains:dependency-vulnerability-companion": {
-  "src": "7cc029e93e",
-  "en": "Flags vulnerable dependency versions in Maven, Gradle, npm and pip files, using an offline database.",
-  "es": "Marca versiones vulnerables en archivos de Maven, Gradle, npm y pip, con una base sin conexión."
+  "src": "a1f19525a1",
+  "en": "Offline warnings for vulnerable Maven, Gradle, npm and pip versions, with a severity graph.",
+  "es": "Avisos sin conexión de versiones vulnerables en Maven, Gradle, npm y pip, y grafo de severidad."
  },
  "jetbrains:disposed-project-callback-companion": {
   "src": "2009a8b8fe",
