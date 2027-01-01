@@ -245,7 +245,7 @@
   "es": "Dibuja en capas el grafo dependsOn de tus tareas Gradle y señala los ciclos reales."
  },
  "jetbrains:graphql-companion": {
-  "src": "3aaf70458a",
+  "src": "0ad1d89cc7",
   "en": "Fast GraphQL syntax highlighting and multi-schema discovery, with or without .graphqlconfig.",
   "es": "Resaltado rápido de GraphQL y detección de varios esquemas, con o sin .graphqlconfig."
  },
@@ -468,6 +468,11 @@
   "src": "2a633bbb5f",
   "en": "Flags loops that read a lazy JPA association per element, the classic N+1 query.",
   "es": "Marca bucles que leen una asociación JPA lazy por cada elemento, la clásica consulta N+1."
+ },
+ "jetbrains:nginx-companion": {
+  "src": "ac2c96cc19",
+  "en": "Nginx config highlighting, and completion of 940 directives that names each module.",
+  "es": "Resaltado para la configuración de nginx y autocompletado de 940 directivas con su módulo."
  },
  "jetbrains:npm-peer-dependency-companion": {
   "src": "7a6bc0754e",
