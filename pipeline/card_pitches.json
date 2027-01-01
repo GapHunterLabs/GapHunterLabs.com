@@ -430,9 +430,9 @@
   "es": "Marca marcadores de conflictos de merge de Git que quedaron olvidados en cualquier archivo."
  },
  "jetbrains:mermaid-companion": {
-  "src": "2c24b239a2",
-  "en": "Live Mermaid preview with click-to-source and syntax checks. Pro adds Export on Save.",
-  "es": "Vista previa de Mermaid con salto al código y revisión de sintaxis. Pro exporta al guardar."
+  "src": "4a6c91c24e",
+  "en": "Live Mermaid preview with syntax checks. Pro exports on save and compares Git versions.",
+  "es": "Vista previa de Mermaid con revisión de sintaxis. Pro exporta al guardar y compara versiones."
  },
  "jetbrains:micrometer-timer-sample-companion": {
   "src": "934ae9dfa6",
