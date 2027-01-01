@@ -104,8 +104,8 @@
   "es": "Marca un ciclo real en el orden de adquisición de locks dentro de una sola clase Java, la forma clásica de un interbloqueo estático, antes de que ocurra en ejecución."
  },
  "jetbrains:dependency-vulnerability-companion": {
-  "en": "Flags known-vulnerable dependency versions directly in `pom.xml`, `build.gradle(.kts)`, `package.json`, and `requirements.txt`, matched against a vulnerability database bundled inside the plugin: zero account, zero token, zero network call, ever.",
-  "es": "Marca versiones de dependencias con vulnerabilidades conocidas directamente en `pom.xml`, `build.gradle(.kts)`, `package.json` y `requirements.txt`, comparándolas con una base de vulnerabilidades incluida en el plugin: sin cuenta, sin token y sin ninguna llamada de red, nunca."
+  "en": "Flags known-vulnerable dependency versions in `pom.xml`, `build.gradle(.kts)`, `package.json` and `requirements.txt`. Each warning names the CVE or advisory id, its severity and, when one is published, the version to upgrade to, and a Dependency Graph tab colors each dependency by severity. The database is bundled in the plugin: no account, no token, no network call.",
+  "es": "Marca versiones de dependencias con vulnerabilidades conocidas en `pom.xml`, `build.gradle(.kts)`, `package.json` y `requirements.txt`. Cada aviso indica el CVE o identificador, la severidad y, cuando hay una publicada, la versión a la que actualizar, y una pestaña Dependency Graph colorea cada dependencia por severidad. La base de datos viene dentro del plugin: sin cuenta, sin token y sin llamadas de red."
  },
  "jetbrains:disposed-project-callback-companion": {
   "en": "IntelliJ-family plugin, for people who write IntelliJ Platform plugins. Flags a callback that the IDE will run later when it uses a captured `Project` with no disposal guard and no expiry on the scheduling call: the shape behind the \"Already disposed\" errors users report against plugins.",
