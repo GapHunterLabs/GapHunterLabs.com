@@ -392,8 +392,8 @@
   "es": "Ícono de advertencia en el margen en un `OkHttpClient` creado con `new OkHttpClient()` o `new OkHttpClient.Builder().build()` dentro del cuerpo de un método normal: la documentación de OkHttp dice «OkHttp performs best when you create a single OkHttpClient instance and reuse it for all of your HTTP calls, because each client holds its own connection pool and thread pools... creating a client for each request wastes r…»"
  },
  "jetbrains:openapi-companion": {
-  "en": "Reliable go-to-definition (Ctrl+Click / Ctrl+B) for `$ref` values in OpenAPI/Swagger specs written in JSON or YAML, resolved entirely against local files, plus a warning on any `$ref` that doesn't actually resolve.",
-  "es": "Ir a la definición de forma confiable (Ctrl+clic / Ctrl+B) para los valores `$ref` de specs OpenAPI/Swagger escritas en JSON o YAML, resueltos por completo contra archivos locales, más una advertencia en cualquier `$ref` que no resuelve."
+  "en": "**Checks OpenAPI and Swagger specs while you write them**, in JSON and YAML. It flags a `$ref` that doesn't resolve, an example that contradicts its schema and a component that nothing in the project uses. Quick fixes change a `$ref` to the path its version uses, create the component it's missing or delete the unused one. Ctrl+Click follows a `$ref` across files.",
+  "es": "**Revisa specs OpenAPI y Swagger mientras las escribes**, en JSON y YAML. Marca un `$ref` que no resuelve, un ejemplo que contradice su esquema y un componente que nada en el proyecto usa. Los arreglos rápidos cambian un `$ref` a la ruta que usa su versión, crean el componente que le falta o borran el que nadie usa. Ctrl+clic sigue un `$ref` de un archivo a otro."
  },
  "jetbrains:otel-span-naming-companion": {
   "en": "Gutter warning icon on any Java/Kotlin `tracer.spanBuilder(...)`/ `tracer.startSpan(...)` call whose name argument is built from a dynamic value (string concatenation in Java, string template interpolation in Kotlin) instead of a static literal. Per OpenTelemetry's own documented naming guidance, each unique id/value becomes its own span name in the tracing backend instead of a low-cardinality a",

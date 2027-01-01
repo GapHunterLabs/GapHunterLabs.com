@@ -485,9 +485,9 @@
   "es": "Marca instancias OkHttpClient creadas dentro de un método común en vez de compartirse."
  },
  "jetbrains:openapi-companion": {
-  "src": "33612c92b2",
-  "en": "Go-to-definition for $ref values in OpenAPI specs, with a warning on any that do not resolve.",
-  "es": "Ir a la definición en valores $ref de specs OpenAPI, con aviso si alguno no se resuelve."
+  "src": "1aaa8e8738",
+  "en": "Finds broken $refs, wrong examples and unused components in OpenAPI specs while you write them.",
+  "es": "Encuentra $ref rotos, ejemplos incorrectos y componentes sin uso en specs OpenAPI mientras escribes."
  },
  "jetbrains:otel-span-naming-companion": {
   "src": "3ca4943632",
