@@ -430,9 +430,9 @@
   "es": "Marca marcadores de conflictos de merge de Git que quedaron olvidados en cualquier archivo."
  },
  "jetbrains:mermaid-companion": {
-  "src": "21bf15ed04",
-  "en": "Syntax highlighting and validation for Mermaid flowchart, sequence and class diagram files.",
-  "es": "Resaltado y validación de sintaxis para diagramas Mermaid de flujo, secuencia y clases."
+  "src": "2c24b239a2",
+  "en": "Live Mermaid preview with click-to-source and syntax checks. Pro adds Export on Save.",
+  "es": "Vista previa de Mermaid con salto al código y revisión de sintaxis. Pro exporta al guardar."
  },
  "jetbrains:micrometer-timer-sample-companion": {
   "src": "934ae9dfa6",
