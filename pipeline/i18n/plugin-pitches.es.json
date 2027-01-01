@@ -196,8 +196,8 @@
   "es": "Ventana de herramientas que visualiza el grafo real de `dependsOn` entre las tareas de Gradle de tu proyecto (el proyecto raíz y cada submódulo declarado en `settings.gradle(.kts)`), agrupado en capas de dependencia, con cualquier ciclo real señalado en rojo en su propia sección arriba."
  },
  "jetbrains:graphql-companion": {
-  "en": "Fast syntax highlighting for `.graphql`/`.graphqls` files, and multi-schema discovery that works out of the box: with or without a `.graphqlconfig` file.",
-  "es": "Resaltado de sintaxis rápido para archivos `.graphql`/`.graphqls` y descubrimiento de varios esquemas que funciona de entrada, con o sin archivo `.graphqlconfig`."
+  "en": "Fast syntax highlighting for `.graphql` and `.graphqls` files, and multi-schema discovery that works out of the box, with or without a `.graphqlconfig` file. Settings lists each group of schemas with the files it found.",
+  "es": "Resaltado de sintaxis rápido para archivos `.graphql` y `.graphqls`, y detección de varios esquemas que funciona de entrada, con o sin un archivo `.graphqlconfig`. En Settings aparece cada grupo de esquemas con los archivos que encontró."
  },
  "jetbrains:grpc-error-status-companion": {
   "en": "Gutter warning icon on a `streamObserver.onError(rawException)` call where the argument isn't converted through gRPC's own `Status` type: gRPC's own `StreamObserver.onError` javadoc states the parameter \"should be a StatusException or StatusRuntimeException, and callers should generally convert from a Status via Status.asException() or Status.asRuntimeException()\". Passing a raw exception means i",
@@ -376,8 +376,8 @@
   "es": "Ícono en el margen en cualquier bucle `for` de Java/Kotlin cuyo cuerpo accede a una asociación JPA de carga perezosa directamente sobre la variable del bucle: la forma clásica de la consulta N+1: traer una colección y luego disparar una consulta extra por cada elemento al recorrerla."
  },
  "jetbrains:nginx-companion": {
-  "en": "Syntax highlighting and directive completion for nginx config files.",
-  "es": "Resaltado de sintaxis y autocompletado de directivas para archivos de configuración de nginx."
+  "en": "Syntax highlighting and directive completion for nginx config files in the JetBrains IDEs. Completion offers the 940 directives of 94 modules in the nginx documentation and names the module of each one. It knows the usual file names and otherwise looks at the content, so it doesn't take over every `.conf` file of the project.",
+  "es": "Resaltado de sintaxis y autocompletado de directivas para archivos de configuración de nginx en los IDE de JetBrains. El autocompletado ofrece las 940 directivas de 94 módulos de la documentación de nginx y nombra el módulo de cada una. Conoce los nombres de archivo habituales y, en los demás casos, mira el contenido, así que no se apropia de todos los `.conf` del proyecto."
  },
  "jetbrains:npm-peer-dependency-companion": {
   "en": "Warning icon on a `package.json` `peerDependencies` entry whose real installed version (from `node_modules`) doesn't satisfy the declared semver range: or isn't installed at all. npm's own peer dependency model is opt-in and silent: since npm 7 it auto-installs a compatible peer if it can, but a version mismatch, an unresolved conflict, or a peer installed via a workspace/hoisting quirk all produ",

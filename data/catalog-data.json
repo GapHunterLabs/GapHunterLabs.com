@@ -723,8 +723,8 @@
     {
       "xmlId": "dev.gaphunter.nginxcompanion",
       "name": "Nginx Companion",
-      "pitch": "IntelliJ-family plugin. Syntax highlighting and directive completion for nginx config files.",
-      "why": "A typo in an nginx config file can take a site down, and without a plugin the IDE treats those files as plain text. This plugin adds syntax highlighting and directive completion for nginx config files.",
+      "pitch": "Syntax highlighting and directive completion for nginx config files in the JetBrains IDEs. Completion offers the 940 directives of 94 modules in the nginx documentation and names the module of each one. It knows the usual file names and otherwise looks at the content, so it doesn't take over every `.conf` file of the project.",
+      "why": "A misspelled directive in an nginx config stops the server from starting, and without a plugin the IDE treats those files as plain text. This plugin colors the directives it knows and completes them as you type, so a name that stays uncolored is worth a second look. It doesn't run nginx or check the values: `nginx -t` is still the last word before a reload.",
       "niche": "Nginx Config",
       "githubUrl": "https://github.com/GapHunterLabs/nginx-companion",
       "firstPublished": "2026-08-27",
@@ -875,8 +875,8 @@
     {
       "xmlId": "dev.gaphunter.graphqlcompanion",
       "name": "GraphQL Companion",
-      "pitch": "IntelliJ-family plugin. Fast syntax highlighting for `.graphql`/`.graphqls` files, and multi-schema discovery that works out of the box — with or without a `.graphqlconfig` file.",
-      "why": "Large schemas and projects with several schemas or endpoints are where GraphQL editor support gets hard: highlighting has to stay fast on files of 3,000+ lines, and schema discovery has to work without a hand-written `.graphqlconfig`. This plugin provides fast syntax highlighting for `.graphql` and `.graphqls` files and multi-schema discovery that works out of the box.",
+      "pitch": "Fast syntax highlighting for `.graphql` and `.graphqls` files, and multi-schema discovery that works out of the box, with or without a `.graphqlconfig` file. Settings lists each group of schemas with the files it found.",
+      "why": "A project with several services often has several GraphQL schemas, and some of those files run to thousands of lines. Two things get hard: keeping the highlighting fast, and knowing which files belong to which schema. This plugin reads a schema in a single pass, with an automated test on a generated file of 3,000 lines. It groups the schema files by folder, or by the projects of your `.graphqlconfig` when there is one.",
       "niche": "GraphQL Tooling",
       "githubUrl": "https://github.com/GapHunterLabs/graphql-companion",
       "firstPublished": "2026-08-03",

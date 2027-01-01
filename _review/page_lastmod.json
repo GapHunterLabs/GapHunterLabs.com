@@ -4,7 +4,7 @@
   "lastmod": "2026-12-19"
  },
  "https://gaphunterlabs.com/catalog/": {
-  "fingerprint": "f167b94ecd4df9302475",
+  "fingerprint": "4febe567754afcbd2ea4",
   "lastmod": "2027-01-01"
  },
  "https://gaphunterlabs.com/catalog/ansible-companion/": {
@@ -208,8 +208,8 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/catalog/graphql-companion/": {
-  "fingerprint": "2b29eb4264b83d3f14d4",
-  "lastmod": "2026-11-30"
+  "fingerprint": "f5c52b0c8fee24eca39c",
+  "lastmod": "2027-01-01"
  },
  "https://gaphunterlabs.com/catalog/grpc-error-status-companion/": {
   "fingerprint": "49df042306143073205e",
@@ -388,8 +388,8 @@
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/catalog/nginx-companion/": {
-  "fingerprint": "1d07178667f0d9d5004a",
-  "lastmod": "2026-11-30"
+  "fingerprint": "e17a266bc30cf87b05fc",
+  "lastmod": "2027-01-01"
  },
  "https://gaphunterlabs.com/catalog/npm-peer-dependency-companion/": {
   "fingerprint": "865652142845ba1e62ff",
@@ -788,7 +788,7 @@
   "lastmod": "2026-12-22"
  },
  "https://gaphunterlabs.com/es/catalogo/": {
-  "fingerprint": "d5104853545af76877a8",
+  "fingerprint": "2171642cf17956d4122b",
   "lastmod": "2027-01-01"
  },
  "https://gaphunterlabs.com/es/catalogo/ansible-companion/": {
@@ -996,8 +996,8 @@
   "lastmod": "2026-11-26"
  },
  "https://gaphunterlabs.com/es/catalogo/graphql-companion/": {
-  "fingerprint": "ab955fe74632fb7be805",
-  "lastmod": "2026-11-30"
+  "fingerprint": "e37b82cc283609411fa6",
+  "lastmod": "2027-01-01"
  },
  "https://gaphunterlabs.com/es/catalogo/grpc-error-status-companion/": {
   "fingerprint": "d877259aef121a27d6cb",
@@ -1176,8 +1176,8 @@
   "lastmod": "2026-11-30"
  },
  "https://gaphunterlabs.com/es/catalogo/nginx-companion/": {
-  "fingerprint": "6ffee7c08a0708967762",
-  "lastmod": "2026-11-30"
+  "fingerprint": "0a35dc20c696d4328cee",
+  "lastmod": "2027-01-01"
  },
  "https://gaphunterlabs.com/es/catalogo/npm-peer-dependency-companion/": {
   "fingerprint": "f1e433d49f09c4156afb",
