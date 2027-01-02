@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01 13:18:24 UTC",
+  "generatedAt": "2027-01-02 02:24:16 UTC",
   "totalPlugins": 147,
   "totalDownloads": 19768,
   "pending": 0,
@@ -7,10 +7,6 @@
   "totalReviews": 0,
   "avgRating": null,
   "trend7d": [
-    {
-      "date": "2026-12-26",
-      "totalDownloads": 19150
-    },
     {
       "date": "2026-12-27",
       "totalDownloads": 19306
@@ -34,45 +30,13 @@
     {
       "date": "2027-01-01",
       "totalDownloads": 19768
+    },
+    {
+      "date": "2027-01-02",
+      "totalDownloads": 19768
     }
   ],
-  "recentChanges": [
-    {
-      "date": "2027-01-01",
-      "type": "growth",
-      "name": "Ansible Companion",
-      "niche": "Ansible / DevOps",
-      "delta": 14
-    },
-    {
-      "date": "2027-01-01",
-      "type": "growth",
-      "name": "Mermaid Companion",
-      "niche": "Diagrams",
-      "delta": 8
-    },
-    {
-      "date": "2027-01-01",
-      "type": "growth",
-      "name": "OpenAPI Companion",
-      "niche": "OpenAPI/Swagger Tooling",
-      "delta": 7
-    },
-    {
-      "date": "2027-01-01",
-      "type": "growth",
-      "name": "Dependency Vulnerability Companion",
-      "niche": "Dependency / SCA Security",
-      "delta": 6
-    },
-    {
-      "date": "2027-01-01",
-      "type": "growth",
-      "name": "React Native Companion",
-      "niche": "React Native Tooling",
-      "delta": 3
-    }
-  ],
+  "recentChanges": [],
   "plugins": [
     {
       "xmlId": "dev.gaphunter.mermaidcompanion",
